@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('title', $service->meta_title ?: ($service->title . ' | Retrotech Digital'))
-@section('description', $service->meta_description ?: $service->short_description)
-@section('keywords', $service->meta_keywords)
+@section('description', $service->meta_description ?: $service->short_description ?: $service->title)
+@section('keywords', $service->meta_keywords ?? '')
 @section('canonical', route('webpages.show', ['section' => $service->page_section, 'slug' => $service->slug]))
 @section('og_image', $service->og_image ? (str_starts_with($service->og_image, 'http') ? $service->og_image : (str_starts_with($service->og_image, 'assets/') || str_starts_with($service->og_image, 'storage/') ? asset($service->og_image) : asset('storage/' . $service->og_image))) : asset('assets/images/enterprise.webp'))
 
@@ -70,9 +70,7 @@
 @endpush
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/seo-service.css') }}?v={{ filemtime(public_path('css/seo-service.css')) }}">
-<link rel="stylesheet" href="{{ asset('css/seo-landing.css') }}?v={{ filemtime(public_path('css/seo-landing.css')) }}">
-<link rel="stylesheet" href="{{ asset('css/service-page-vibrant.css') }}?v={{ filemtime(public_path('css/service-page-vibrant.css')) }}">
+@include('services.layouts.service-styles')
 @endpush
 
 @section('content')
@@ -97,6 +95,10 @@
     $pageModifier = $pageModifiers[$service->slug] ?? '';
 @endphp
 <main class="seo-service-page{{ $pageModifier ? ' seo-service-page--' . $pageModifier : '' }}">
-    @include('sections._render', ['sections' => $service->sections->where('is_active', true)])
+    @include('services.sections.service-sections', ['sections' => $service->sections->where('is_active', true)])
 </main>
 @endsection
+
+@push('scripts')
+<script defer src="{{ asset('js/service-cinematic.js') }}?v={{ filemtime(public_path('js/service-cinematic.js')) }}"></script>
+@endpush

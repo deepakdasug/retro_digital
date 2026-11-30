@@ -7,21 +7,22 @@
 function initRetrotech() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lenisEasing = (time) => 1 - Math.pow(1 - time, 3);
-  // Lenis is initialised globally in layouts/app.blade.php for every page.
   const lenis = window.retroLenis || null;
+
+  const homeMarquees = document.querySelectorAll('.home-page :is(.marquee-ticker-bar, .testi-marquee-stage)');
+  if (homeMarquees.length && 'IntersectionObserver' in window) {
+    const marqueeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        target.classList.toggle('is-motion-paused', !isIntersecting);
+      });
+    });
+    homeMarquees.forEach((marquee) => marqueeObserver.observe(marquee));
+  }
 
   /* =========================================================================
      0. SMOOTH ANCHOR SCROLL
      ========================================================================= */
-  document.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const clickedElement = event.target instanceof Element ? event.target : null;
-    const link = clickedElement?.closest('a[href^="#"]');
-    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-
-    const targetId = decodeURIComponent(link.getAttribute('href').slice(1));
-    if (!targetId) return;
+  function scrollToAnchor(event, targetId) {
     const target = document.getElementById(targetId);
     if (!target) return;
 
@@ -31,6 +32,23 @@ function initRetrotech() {
     const elementPosition = target.getBoundingClientRect().top;
     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
+    if (targetId === 'contact') {
+      const scrollEngine = window.retroLenis;
+      if (scrollEngine) {
+        scrollEngine.scrollTo(offsetPosition, { immediate: true, force: true });
+      } else {
+        window.scrollTo({ top: offsetPosition, behavior: 'instant' });
+      }
+
+      if (!prefersReducedMotion) {
+        target.animate([
+          { opacity: 0.65, scale: '0.985', transformOrigin: 'center top' },
+          { opacity: 1, scale: '1', transformOrigin: 'center top' }
+        ], { duration: 200, easing: 'ease-out' });
+      }
+      return;
+    }
+
     if (lenis) {
       lenis.scrollTo(offsetPosition, { duration: 0.9, easing: lenisEasing });
     } else {
@@ -39,6 +57,30 @@ function initRetrotech() {
         behavior: prefersReducedMotion ? 'auto' : 'smooth'
       });
     }
+  }
+
+  function followAnchor(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+    const href = link.getAttribute('href');
+    if (link.ownerDocument === document) {
+      if (href.startsWith('#')) scrollToAnchor(event, decodeURIComponent(href.slice(1)));
+      return;
+    }
+
+    const url = new URL(link.href);
+    if (href === '#contact' || (url.origin === location.origin && url.pathname === '/contact' && url.hash === '#contact' && !url.search)) {
+      scrollToAnchor(event, 'contact');
+    }
+  }
+
+  document.addEventListener('click', followAnchor);
+  document.querySelectorAll('.custom-section-frame').forEach((frame) => {
+    const bindFrameLinks = () => frame.contentDocument?.addEventListener('click', followAnchor);
+    frame.addEventListener('load', bindFrameLinks);
+    bindFrameLinks();
   });
 
   /* =========================================================================
@@ -275,11 +317,11 @@ function initRetrotech() {
       lastRadius = roundedRadius;
     }
 
-    // Fade dark overlay out to reveal bright video with zero GPU decode stall
+    // Keep the overlay inside the video frame while easing its intensity as it docks.
     if (videoDarkOverlay) {
-      const overlayOpacity = Math.max(0, 1 - p * 1.5);
-      if (Math.abs(overlayOpacity - (lastDarkOverlayOpacity ?? -1)) > 0.02) {
-        videoDarkOverlay.style.opacity = overlayOpacity.toFixed(2);
+      const overlayOpacity = (1 - p * 0.48).toFixed(2);
+      if (overlayOpacity !== lastDarkOverlayOpacity) {
+        videoDarkOverlay.style.opacity = overlayOpacity;
         lastDarkOverlayOpacity = overlayOpacity;
       }
     }
@@ -421,23 +463,36 @@ function initRetrotech() {
   });
 
   function openMobileDrawer() {
-    if (mobileNavDrawer) mobileNavDrawer.classList.add('active');
-    if (drawerBackdrop) drawerBackdrop.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    if (!mobileNavDrawer) return;
+    mobileNavDrawer.inert = false;
+    mobileNavDrawer.setAttribute('aria-hidden', 'false');
+    mobileNavDrawer.classList.add('active');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+    drawerBackdrop?.classList.add('active');
+    document.documentElement.classList.add('mobile-drawer-open');
+    drawerCloseBtn?.focus({ preventScroll: true });
   }
 
   function closeMobileDrawer() {
-    if (mobileNavDrawer) mobileNavDrawer.classList.remove('active');
-    if (drawerBackdrop) drawerBackdrop.classList.remove('active');
-    document.body.style.overflow = '';
+    if (!mobileNavDrawer?.classList.contains('active')) return;
+    if (mobileMenuBtn?.getClientRects().length) mobileMenuBtn.focus({ preventScroll: true });
+    mobileNavDrawer.inert = true;
+    mobileNavDrawer.setAttribute('aria-hidden', 'true');
+    mobileNavDrawer.classList.remove('active');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+    drawerBackdrop?.classList.remove('active');
+    document.documentElement.classList.remove('mobile-drawer-open');
   }
 
   if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileDrawer);
   if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeMobileDrawer);
   if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeMobileDrawer);
 
-  document.querySelectorAll('a.mobile-nav-link, .mobile-services-links a').forEach((link) => {
+  mobileNavDrawer?.querySelectorAll('a[href]:not([aria-disabled="true"])').forEach((link) => {
     link.addEventListener('click', closeMobileDrawer);
+  });
+  window.matchMedia('(min-width: 1025px)').addEventListener('change', (event) => {
+    if (event.matches) closeMobileDrawer();
   });
 
   document.addEventListener('keydown', (e) => {
@@ -601,6 +656,7 @@ function initRetrotech() {
   const card2 = document.querySelector('.why-cards-stage .why-stack-card[data-index="2"]');
 
   if (whyTrack && card0 && card1 && card2) {
+    const stackedLayout = window.matchMedia('(max-width: 1024px), (max-height: 700px)');
     let whyTrackDocTop = 0;
     let whyTrackHeight = 0;
     let whyStickyTop = 72;
@@ -652,6 +708,17 @@ function initRetrotech() {
     };
 
     const updateStackPhysics = (scrollY, w, h) => {
+      if (stackedLayout.matches) {
+        if (lastStackProgress !== -1) {
+          [card0, card1, card2].forEach((card) => {
+            card.style.removeProperty('transform');
+            card.style.removeProperty('opacity');
+            card.style.removeProperty('visibility');
+          });
+          lastStackProgress = -1;
+        }
+        return;
+      }
       if (whyTrackHeight === 0) return;
       const scrollDistance = whyTrackHeight - h;
       if (scrollDistance <= 0) return;

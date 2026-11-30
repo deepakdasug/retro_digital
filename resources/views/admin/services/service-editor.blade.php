@@ -1,4 +1,4 @@
-@extends('layouts.service-editor')
+@extends('services.layouts.service-editor-layout')
 
 @section('title', $service->title . ' Visual Editor')
 
@@ -39,6 +39,13 @@
         </div>
         <p>Edit the page sections below, change their order, or add another reusable layout.</p>
         <div class="seo-editor-url"><span>Page URL</span><code>/{{ $service->page_section }}/{{ $service->slug }}</code></div>
+        @if($service->page_section === 'services')
+            <details class="seo-editor-live-page">
+                <summary>Preview the saved page</summary>
+                <iframe src="{{ route('webpages.show', ['section' => $service->page_section, 'slug' => $service->slug]) }}"
+                    title="Saved {{ $service->title }} page" loading="lazy"></iframe>
+            </details>
+        @endif
     </div>
     @if(session('success'))<div class="seo-editor-flash seo-editor-content" role="status" aria-live="polite">{{ session('success') }}</div>@endif
     @if($errors->any())<div class="seo-editor-flash seo-editor-content" style="border-color:#e5b9b9;background:#fff3f3;color:#8f2727">Some section values need attention. Review the fields and save again.</div>@endif
@@ -71,7 +78,7 @@
 
                     <div class="seo-editor-section-content" id="section-content-{{ $section->id }}">
                     <div class="seo-editor-preview">
-                        @include('sections._service_section', ['data' => $data, 'section' => $section])
+                        @include('services.sections.service-section', ['data' => $data, 'section' => $section])
                     </div>
 
                     <details class="seo-editor-edit">
@@ -87,7 +94,7 @@
                                     <small>Position 1–{{ $service->sections->count() }}. Other sections shift to make room.</small>
                                 </div>
                                 @if($section->section_type === 'custom')
-                                    @include('admin.services._custom_section_fields', ['section' => $section, 'data' => $data])
+                                    @include('admin.services.service-custom-section-fields', ['section' => $section, 'data' => $data])
                                 @else
                                 @foreach($template['fields'] as $key => $field)
                                     @php($value = old('sections.' . $section->id . '.content.' . $key, data_get($data, $key, $field['default'] ?? '')))

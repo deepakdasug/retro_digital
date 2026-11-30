@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -30,6 +31,16 @@ class ServiceSection extends Model
     public function service(): BelongsTo
     {
         return $this->belongsTo(Service::class);
+    }
+
+    public static function excludedLayoutTypes(string $pageSection): array
+    {
+        return $pageSection === 'services' ? ['seo_proof', 'seo_technical'] : [];
+    }
+
+    public function scopeForPageLayout(Builder $query, string $pageSection): Builder
+    {
+        return $query->whereNotIn('section_type', self::excludedLayoutTypes($pageSection));
     }
 
     public function getSrcdocAttribute(): string
@@ -89,7 +100,7 @@ class ServiceSection extends Model
             .'#custom-section-root { display: flow-root; width: 100%; margin: 0; padding: 0; height: auto; }'
             .'img { max-width: 100%; height: auto; }'
             .(string) ($content['css'] ?? '')
-            .'</style><link rel="stylesheet" href="'.htmlspecialchars(asset('css/custom-section-theme.css'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'">'
+            .'</style><link rel="stylesheet" href="'.htmlspecialchars(asset('css/custom-section-theme.css').'?v='.filemtime(public_path('css/custom-section-theme.css')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'">'
             .'</head><body>'
             .'<div id="custom-section-root">'
             .$html
