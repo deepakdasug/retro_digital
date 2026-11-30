@@ -22,15 +22,7 @@ function initRetrotech() {
   /* =========================================================================
      0. SMOOTH ANCHOR SCROLL
      ========================================================================= */
-  document.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const clickedElement = event.target instanceof Element ? event.target : null;
-    const link = clickedElement?.closest('a[href^="#"]');
-    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-
-    const targetId = decodeURIComponent(link.getAttribute('href').slice(1));
-    if (!targetId) return;
+  function scrollToAnchor(event, targetId) {
     const target = document.getElementById(targetId);
     if (!target) return;
 
@@ -40,6 +32,23 @@ function initRetrotech() {
     const elementPosition = target.getBoundingClientRect().top;
     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
+    if (targetId === 'contact') {
+      const scrollEngine = window.retroLenis;
+      if (scrollEngine) {
+        scrollEngine.scrollTo(offsetPosition, { immediate: true, force: true });
+      } else {
+        window.scrollTo({ top: offsetPosition, behavior: 'instant' });
+      }
+
+      if (!prefersReducedMotion) {
+        target.animate([
+          { opacity: 0.65, scale: '0.985', transformOrigin: 'center top' },
+          { opacity: 1, scale: '1', transformOrigin: 'center top' }
+        ], { duration: 200, easing: 'ease-out' });
+      }
+      return;
+    }
+
     if (lenis) {
       lenis.scrollTo(offsetPosition, { duration: 0.9, easing: lenisEasing });
     } else {
@@ -48,6 +57,30 @@ function initRetrotech() {
         behavior: prefersReducedMotion ? 'auto' : 'smooth'
       });
     }
+  }
+
+  function followAnchor(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+    const href = link.getAttribute('href');
+    if (link.ownerDocument === document) {
+      if (href.startsWith('#')) scrollToAnchor(event, decodeURIComponent(href.slice(1)));
+      return;
+    }
+
+    const url = new URL(link.href);
+    if (href === '#contact' || (url.origin === location.origin && url.pathname === '/contact' && url.hash === '#contact' && !url.search)) {
+      scrollToAnchor(event, 'contact');
+    }
+  }
+
+  document.addEventListener('click', followAnchor);
+  document.querySelectorAll('.custom-section-frame').forEach((frame) => {
+    const bindFrameLinks = () => frame.contentDocument?.addEventListener('click', followAnchor);
+    frame.addEventListener('load', bindFrameLinks);
+    bindFrameLinks();
   });
 
   /* =========================================================================
