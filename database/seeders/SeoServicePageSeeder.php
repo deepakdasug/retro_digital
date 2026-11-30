@@ -39,8 +39,6 @@ class SeoServicePageSeeder extends Seeder
         return [
             'page_section' => 'services',
             'title' => 'SEO Services That Turn Search Into Growth',
-            'short_description' => 'A thoughtful SEO program built around stronger visibility, useful content, and measurable business goals.',
-            'description' => 'Technical SEO, content strategy, local search, and ongoing optimization delivered as one connected growth plan.',
             'meta_title' => 'SEO Services | Technical SEO, Content & Growth Strategy',
             'meta_description' => 'Build sustainable organic visibility with technical SEO, search intent research, useful content, and clear reporting tailored to your business.',
             'meta_keywords' => 'SEO services, technical SEO, SEO strategy, content SEO, local SEO, organic growth',

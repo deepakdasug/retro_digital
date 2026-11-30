@@ -10,7 +10,7 @@
 @endphp
 
 @switch($sectionKey)
-    {{-- 01. UNIQUE PANORAMIC CURTAIN HERO --}}
+    {{-- 01. ASYMMETRIC VISUAL-LEFT / COMMAND-RIGHT EDITORIAL LANDING HERO --}}
     @case('hero')
         <section class="ind-u-hero">
             <div class="ind-u-hero-glow" aria-hidden="true"></div>
@@ -32,41 +32,37 @@
                     </span>
                 </div>
 
-                <div class="ind-u-hero-header">
-                    <h1 class="ind-u-h1">{{ $industry->hero_title ?: $industry->name }}</h1>
+                <div class="ind-u-hero-grid-main">
+                    <div class="ind-u-hero-stage" data-ind-parallax>
+                        <div class="ind-u-hero-media">
+                            @if($heroImage)
+                                <img src="{{ $heroImage }}" alt="{{ $industry->hero_title ?: $industry->name }}" loading="eager">
+                            @else
+                                <div class="ind-u-hero-fallback">
+                                    <i class="{{ $industry->icon ?: 'fa-solid fa-layer-group' }}" aria-hidden="true"></i>
+                                    <span>{{ $industry->name }}</span>
+                                </div>
+                            @endif
+                            <div class="ind-u-hero-scrim" aria-hidden="true"></div>
+                        </div>
 
-                    <dl class="ind-u-hero-facts">
-                        <div>
-                            <dt>SECTOR</dt>
-                            <dd>{{ $industry->name }}</dd>
-                        </div>
-                        <div>
-                            <dt>DELIVERY</dt>
-                            <dd>{{ $industry->intro_note_title ?: 'Full-Stack Team' }}</dd>
-                        </div>
-                        <div>
-                            <dt>OWNERSHIP</dt>
-                            <dd>100% Source IP</dd>
-                        </div>
-                    </dl>
-                </div>
-
-                <div class="ind-u-hero-stage" data-ind-parallax>
-                    <div class="ind-u-hero-media">
-                        @if($heroImage)
-                            <img src="{{ $heroImage }}" alt="{{ $industry->hero_title ?: $industry->name }}" loading="eager">
-                        @else
-                            <div class="ind-u-hero-fallback">
-                                <i class="{{ $industry->icon ?: 'fa-solid fa-layer-group' }}" aria-hidden="true"></i>
-                                <span>{{ $industry->name }}</span>
+                        <div class="ind-u-hero-frame-tag">
+                            <span class="ind-u-hero-frame-icon" aria-hidden="true">
+                                <i class="{{ $industry->icon ?: 'fa-solid fa-layer-group' }}"></i>
+                            </span>
+                            <div>
+                                <small>{{ strtoupper($industry->name) }}</small>
+                                <strong>{{ $industry->intro_note_title ?: 'Full-Stack Industry Architecture' }}</strong>
                             </div>
-                        @endif
-                        <div class="ind-u-hero-scrim" aria-hidden="true"></div>
+                        </div>
                     </div>
 
-                    <div class="ind-u-hero-dock">
+                    <div class="ind-u-hero-command">
+                        <span class="ind-u-kicker ind-u-kicker--light">{{ $industry->hero_eyebrow ?: ($industry->name . ' Practice') }}</span>
+                        <h1 class="ind-u-h1">{{ $industry->hero_title ?: $industry->name }}</h1>
+
                         @if($industry->hero_description ?: $industry->short_description)
-                            <p>{{ $industry->hero_description ?: $industry->short_description }}</p>
+                            <p class="ind-u-hero-desc">{{ $industry->hero_description ?: $industry->short_description }}</p>
                         @endif
 
                         <div class="ind-u-hero-actions">
@@ -82,6 +78,21 @@
                                 </a>
                             @endif
                         </div>
+
+                        <dl class="ind-u-hero-facts">
+                            <div>
+                                <dt>SECTOR</dt>
+                                <dd>{{ $industry->name }}</dd>
+                            </div>
+                            <div>
+                                <dt>DELIVERY</dt>
+                                <dd>{{ $industry->intro_note_title ?: 'Dedicated Engineering' }}</dd>
+                            </div>
+                            <div>
+                                <dt>OWNERSHIP</dt>
+                                <dd>100% Source IP</dd>
+                            </div>
+                        </dl>
                     </div>
                 </div>
 
@@ -283,7 +294,7 @@
         @endif
         @break
 
-    {{-- 05. TECHNICAL SHOWCASE — MINT ARENA WITH INTERACTIVE ARCHITECTURE PANEL --}}
+    {{-- 05. TECHNICAL SHOWCASE — OBSIDIAN COMPLIANCE VAULT + HORIZONTAL PIPELINE WORKSPACE --}}
     @case('spotlight')
         @if($isPreview || !empty($industry->spotlight_heading) || !empty($industry->spotlight_description))
             <section class="ind-u-spotlight" id="industry-standards">
@@ -299,48 +310,15 @@
                     </div>
 
                     <div class="ind-u-arch-board" data-ind-reveal>
-                        <div class="ind-u-arch-left">
-                            <div class="ind-u-arch-tabs" role="tablist" aria-label="System Architecture Layers">
-                                <button type="button" class="ind-u-arch-tab is-active" data-ind-arch-tab="edge" role="tab" aria-selected="true">
-                                    <span class="ind-u-arch-code">01</span>
-                                    <div>
-                                        <strong>Edge &amp; Presentation</strong>
-                                        <small>CDN · Core Web Vitals · TLS 1.3</small>
-                                    </div>
-                                </button>
-                                <button type="button" class="ind-u-arch-tab" data-ind-arch-tab="api" role="tab" aria-selected="false">
-                                    <span class="ind-u-arch-code">02</span>
-                                    <div>
-                                        <strong>API &amp; RBAC Gateway</strong>
-                                        <small>Role Permissions · Validation · Webhooks</small>
-                                    </div>
-                                </button>
-                                <button type="button" class="ind-u-arch-tab" data-ind-arch-tab="data" role="tab" aria-selected="false">
-                                    <span class="ind-u-arch-code">03</span>
-                                    <div>
-                                        <strong>Core Data &amp; Audit Vault</strong>
-                                        <small>Relational Storage · Logs · Backups</small>
-                                    </div>
-                                </button>
+                        <aside class="ind-u-arch-vault">
+                            <div class="ind-u-arch-vault-head">
+                                <span class="ind-u-arch-vault-badge">
+                                    <i class="ind-u-dot" aria-hidden="true"></i>
+                                    Verified Standard
+                                </span>
+                                <span class="ind-u-arch-vault-sector">{{ strtoupper($industry->name) }}</span>
                             </div>
 
-                            <div class="ind-u-arch-readout" aria-live="polite">
-                                <div class="ind-u-arch-detail is-active" data-ind-arch-detail="edge">
-                                    <span class="ind-u-arch-tag">LAYER 01 // PRESENTATION &amp; EDGE</span>
-                                    <p>Sub-second responsive interfaces, clean semantic HTML, automated Schema.org structured data, and edge-cached assets built for conversion.</p>
-                                </div>
-                                <div class="ind-u-arch-detail" data-ind-arch-detail="api">
-                                    <span class="ind-u-arch-tag">LAYER 02 // APPLICATION &amp; INTEGRATIONS</span>
-                                    <p>Least-privilege role permissions, server-side request validation, CSRF protection, and resilient connectors for ERPNext, Salesforce, payment gateways, and WhatsApp APIs.</p>
-                                </div>
-                                <div class="ind-u-arch-detail" data-ind-arch-detail="data">
-                                    <span class="ind-u-arch-tag">LAYER 03 // DATA &amp; GOVERNANCE</span>
-                                    <p>Normalized relational schemas, encrypted credential boundaries, audit-ready operational records, and 100% source-code IP handover.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="ind-u-arch-right">
                             <div class="ind-u-arch-frame">
                                 @if($spotlightImage)
                                     <img src="{{ $spotlightImage }}" alt="{{ $industry->spotlight_heading ?: ($industry->name . ' standards') }}" loading="lazy">
@@ -348,10 +326,120 @@
                                     <img src="{{ asset('assets/images/certificate.png') }}" alt="{{ $industry->spotlight_heading ?: 'Retrotech Digital delivery standards' }}" loading="lazy">
                                 @endif
                             </div>
-                            <div class="ind-u-arch-chips">
-                                <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Least-Privilege RBAC</span>
-                                <span><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Clean APIs</span>
-                                <span><i class="fa-solid fa-lock" aria-hidden="true"></i> Encrypted Transport</span>
+
+                            <ul class="ind-u-arch-guarantees">
+                                <li>
+                                    <span class="ind-u-arch-g-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                                    <div>
+                                        <strong>Least-Privilege RBAC</strong>
+                                        <small>Scoped team, vendor &amp; admin roles</small>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="ind-u-arch-g-icon" aria-hidden="true"><i class="fa-solid fa-code-branch"></i></span>
+                                    <div>
+                                        <strong>Resilient API Boundaries</strong>
+                                        <small>Validated payloads &amp; signed webhooks</small>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="ind-u-arch-g-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+                                    <div>
+                                        <strong>Encrypted Transport</strong>
+                                        <small>TLS 1.3 &amp; isolated credential vaults</small>
+                                    </div>
+                                </li>
+                            </ul>
+                        </aside>
+
+                        <div class="ind-u-arch-workspace">
+                            <div class="ind-u-arch-tabs" role="tablist" aria-label="System Architecture Layers">
+                                <button type="button" class="ind-u-arch-tab is-active" data-ind-arch-tab="edge" role="tab" aria-selected="true">
+                                    <span class="ind-u-arch-code">01</span>
+                                    <strong>Edge &amp; Presentation</strong>
+                                    <small>CDN · Web Vitals · TLS 1.3</small>
+                                </button>
+                                <button type="button" class="ind-u-arch-tab" data-ind-arch-tab="api" role="tab" aria-selected="false">
+                                    <span class="ind-u-arch-code">02</span>
+                                    <strong>API &amp; RBAC Gateway</strong>
+                                    <small>Permissions · Validation · Sync</small>
+                                </button>
+                                <button type="button" class="ind-u-arch-tab" data-ind-arch-tab="data" role="tab" aria-selected="false">
+                                    <span class="ind-u-arch-code">03</span>
+                                    <strong>Data &amp; Audit Vault</strong>
+                                    <small>Schemas · Backups · 100% IP</small>
+                                </button>
+                            </div>
+
+                            <div class="ind-u-arch-readout" aria-live="polite">
+                                <div class="ind-u-arch-detail is-active" data-ind-arch-detail="edge">
+                                    <div class="ind-u-arch-detail-head">
+                                        <span class="ind-u-arch-tag">LAYER 01 // PRESENTATION &amp; EDGE</span>
+                                        <span class="ind-u-arch-status">Edge Optimized</span>
+                                    </div>
+                                    <h3>Edge &amp; Presentation Layer</h3>
+                                    <p>Sub-second responsive interfaces, clean semantic HTML, automated Schema.org structured data, and edge-cached assets engineered for high organic discoverability and conversion.</p>
+                                    <div class="ind-u-arch-specs">
+                                        <div>
+                                            <span>Asset Delivery</span>
+                                            <strong>Edge CDN &amp; HTTP/3</strong>
+                                        </div>
+                                        <div>
+                                            <span>Search &amp; Schema</span>
+                                            <strong>JSON-LD &amp; SSR Meta</strong>
+                                        </div>
+                                        <div>
+                                            <span>Performance</span>
+                                            <strong>Core Web Vitals Ready</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ind-u-arch-detail" data-ind-arch-detail="api">
+                                    <div class="ind-u-arch-detail-head">
+                                        <span class="ind-u-arch-tag">LAYER 02 // APPLICATION &amp; INTEGRATIONS</span>
+                                        <span class="ind-u-arch-status">Access Guarded</span>
+                                    </div>
+                                    <h3>API &amp; RBAC Gateway</h3>
+                                    <p>Least-privilege role permissions, server-side request validation, CSRF protection, and resilient connectors for ERPNext, Salesforce, payment gateways, and WhatsApp Business APIs.</p>
+                                    <div class="ind-u-arch-specs">
+                                        <div>
+                                            <span>Authorization</span>
+                                            <strong>Granular Role Policies</strong>
+                                        </div>
+                                        <div>
+                                            <span>Integrations</span>
+                                            <strong>ERP, CRM &amp; Payment Sync</strong>
+                                        </div>
+                                        <div>
+                                            <span>Security Controls</span>
+                                            <strong>CSRF &amp; Signed Webhooks</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ind-u-arch-detail" data-ind-arch-detail="data">
+                                    <div class="ind-u-arch-detail-head">
+                                        <span class="ind-u-arch-tag">LAYER 03 // DATA &amp; GOVERNANCE</span>
+                                        <span class="ind-u-arch-status">Full Ownership</span>
+                                    </div>
+                                    <h3>Core Data &amp; Audit Vault</h3>
+                                    <p>Normalized relational schemas, encrypted credential boundaries, audit-ready operational logs, and complete source-code intellectual property handover without vendor lock-in.</p>
+                                    <div class="ind-u-arch-specs">
+                                        <div>
+                                            <span>Persistence</span>
+                                            <strong>Normalized Relational DB</strong>
+                                        </div>
+                                        <div>
+                                            <span>Governance</span>
+                                            <strong>Audit Trail &amp; Backups</strong>
+                                        </div>
+                                        <div>
+                                            <span>IP Handover</span>
+                                            <strong>100% Client Source Code</strong>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
