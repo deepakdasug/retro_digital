@@ -81,7 +81,7 @@
 @endpush
 
 @section('content')
-<main class="ind-layout" data-industry-slug="{{ $industry->slug }}">
+<main class="ind-page" data-industry-slug="{{ $industry->slug }}">
     @foreach(['hero', 'intro', 'features', 'reasons', 'spotlight', 'faq', 'cta'] as $sectionKey)
         @include('industries._section', [
             'industry' => $industry,
@@ -97,3 +97,7 @@
     @endforeach
 </main>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/industries.js') }}?v={{ filemtime(public_path('js/industries.js')) }}"></script>
+@endpush
