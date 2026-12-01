@@ -43,19 +43,6 @@
        ========================================================================= --}}
   <section class="so-masthead" aria-labelledby="services-page-heading">
     <div class="so-container so-masthead-inner">
-      <div class="so-microbar">
-        <nav class="so-breadcrumb" aria-label="Breadcrumb">
-          <a href="{{ route('home') }}"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
-          <span class="so-sep" aria-hidden="true">/</span>
-          <span class="so-current">Services</span>
-        </nav>
-
-        <div class="so-catalog-meta">
-          <span class="so-catalog-dot" aria-hidden="true"></span>
-          <span>{{ $allPracticeItems->count() }} Specialized Practices &bull; {{ count($studios) }} Core Studios</span>
-        </div>
-      </div>
-
       <div class="so-masthead-grid">
         <div class="so-masthead-copy">
           <span class="so-eyebrow">Service Architecture</span>
