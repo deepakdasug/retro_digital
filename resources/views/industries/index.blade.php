@@ -42,16 +42,6 @@
        ========================================================================= --}}
   <section class="io-banner" aria-labelledby="industries-page-heading">
     <div class="io-container">
-      <div class="io-banner-top">
-        <nav class="io-breadcrumb" aria-label="Breadcrumb">
-          <a href="{{ route('home') }}"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
-          <span aria-hidden="true">/</span>
-          <span class="io-current">Who We Serve</span>
-        </nav>
-
-        <span class="io-banner-tag">{{ count($industries) }} Industry Blueprints &bull; 3 Domain Clusters</span>
-      </div>
-
       <div class="io-banner-grid">
         <div>
           <span class="io-kicker">Domain Expertise</span>
