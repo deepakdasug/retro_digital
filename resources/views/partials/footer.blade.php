@@ -34,7 +34,7 @@
           <ul class="footer-nav">
             <li><a href="{{ route('home') }}">Home</a></li>
             <li><a href="{{ route('services.index') }}">Services</a></li>
-            <li><a href="#" aria-disabled="true" tabindex="-1" onclick="return false">Industries</a></li>
+            <li><a href="{{ route('industries.index') }}">Industries</a></li>
             <li><a href="{{ route('faqs') }}">Faqs</a></li>
             <li><a href="{{ route('blog') }}">Blog</a></li>
             <li><a href="{{ route('about') }}">About Us</a></li>

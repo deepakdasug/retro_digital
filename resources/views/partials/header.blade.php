@@ -74,7 +74,7 @@
 
         {{-- Industries dropdown --}}
         <li class="nav-item has-dropdown">
-          <a href="#" role="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+          <a href="{{ route('industries.index') }}" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
             Industries <i class="fa-solid fa-caret-down dropdown-arrow"></i>
           </a>
           <div class="dropdown-menu glass-panel services-mega-menu industries-mega-menu">
