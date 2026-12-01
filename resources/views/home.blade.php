@@ -13,7 +13,7 @@
   <main class="hero-section" id="home">
     <div class="hero-content hero-content-new">
       <h1 class="hero-title-main">
-        Business Made Easy<br><span class="hero-title-gradient">with Retrotech</span>
+        Business Made Easy<br><span class="hero-title-gradient"><span class="hero-word-with">with</span> <span class="hero-word-retrotech">Retrotech</span></span>
       </h1>
 
       
