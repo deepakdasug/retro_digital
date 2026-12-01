@@ -135,6 +135,9 @@ Route::get('/services/seo-services', [ServiceController::class, 'show'])
 
 Route::redirect('/industries', '/who-we-serve', 301);
 
+Route::get('/who-we-serve', [IndustryController::class, 'index'])
+    ->name('industries.index');
+
 Route::get('/who-we-serve/{slug}', [IndustryController::class, 'show'])
     ->name('industries.show');
 
