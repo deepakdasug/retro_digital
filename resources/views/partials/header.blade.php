@@ -14,7 +14,7 @@
 
         {{-- Services dropdown --}}
         <li class="nav-item has-dropdown">
-          <a href="#" role="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+          <a href="{{ route('services.index') }}" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
             Services <i class="fa-solid fa-caret-down dropdown-arrow"></i>
           </a>
           <div class="dropdown-menu glass-panel services-mega-menu">
@@ -51,7 +51,7 @@
 
               <section class="services-mega-group services-mega-platforms" aria-label="Platforms and solutions">
                 <article>
-                  <h2><a href="{{ route('home') }}#services">Our Services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
+                  <h2><a href="{{ route('services.index') }}">Our Services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
                   <p>Explore digital marketing and software development capabilities for your business.</p>
                 </article>
                 <article>
