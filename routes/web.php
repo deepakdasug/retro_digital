@@ -107,6 +107,22 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::put('/admin/faqs/{faq}', [AdminFaqController::class, 'update'])->name('admin.faqs.update')->middleware('permission:faqs.edit');
     Route::delete('/admin/faqs/{faq}', [AdminFaqController::class, 'destroy'])->name('admin.faqs.destroy')->middleware('permission:faqs.delete');
 
+    // Web Pages CRUD (Create, Read, Update, Delete)
+    Route::get('/admin/web-pages', [AdminWebPageController::class, 'index'])->name('admin.web-pages.index')->middleware('permission:webpages.view');
+    Route::get('/admin/web-pages/create', [AdminWebPageController::class, 'create'])->name('admin.web-pages.create')->middleware('permission:webpages.create');
+    Route::post('/admin/web-pages', [AdminWebPageController::class, 'store'])->name('admin.web-pages.store')->middleware('permission:webpages.create');
+    Route::get('/admin/web-pages/{webPage}/edit', [AdminWebPageController::class, 'edit'])->name('admin.web-pages.edit')->middleware('permission:webpages.edit');
+    Route::put('/admin/web-pages/{webPage}', [AdminWebPageController::class, 'update'])->name('admin.web-pages.update')->middleware('permission:webpages.edit');
+    Route::delete('/admin/web-pages/{webPage}', [AdminWebPageController::class, 'destroy'])->name('admin.web-pages.destroy')->middleware('permission:webpages.delete');
+
+    // Services & Tech Developments management
+    Route::get('/admin/services/{service}/edit', [AdminWebPageController::class, 'editService'])->name('admin.services.edit')->middleware('permission:services.edit');
+    Route::put('/admin/services/{service}', [AdminWebPageController::class, 'updateService'])->name('admin.services.update')->middleware('permission:services.edit');
+    Route::delete('/admin/services/{service}', [AdminWebPageController::class, 'destroyService'])->name('admin.services.destroy')->middleware('permission:services.delete');
+    Route::get('/admin/tech-developments/{techDevelopment}/edit', [AdminWebPageController::class, 'editTechDevelopment'])->name('admin.tech-developments.edit')->middleware('permission:tech_developments.edit|services.edit|webpages.edit');
+    Route::put('/admin/tech-developments/{techDevelopment}', [AdminWebPageController::class, 'updateTechDevelopment'])->name('admin.tech-developments.update')->middleware('permission:tech_developments.edit|services.edit|webpages.edit');
+    Route::delete('/admin/tech-developments/{techDevelopment}', [AdminWebPageController::class, 'destroyTechDevelopment'])->name('admin.tech-developments.destroy')->middleware('permission:tech_developments.delete');
+
     // Roles & Permissions Management CRUD
     Route::get('/admin/roles', [RolePermissionController::class, 'index'])->name('admin.roles.index')->middleware('permission:roles.view');
     Route::post('/admin/roles', [RolePermissionController::class, 'storeRole'])->name('admin.roles.store')->middleware('permission:roles.create');
