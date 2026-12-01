@@ -9,7 +9,7 @@
       <details>
         <summary class="mobile-nav-link">Services</summary>
         <ul class="mobile-services-links" data-lenis-prevent-wheel="true" data-lenis-prevent-touch="true">
-          <li class="mobile-overview-item"><a href="{{ route('home') }}#services" class="mobile-overview-link"><span>View All Services</span> <i class="fa-solid fa-arrow-right"></i></a></li>
+          <li class="mobile-overview-item"><a href="{{ route('services.index') }}" class="mobile-overview-link"><span>View All Services</span> <i class="fa-solid fa-arrow-right"></i></a></li>
           <li><a href="{{ route('services.seo') }}">Marketing Platform</a></li>
           <li><a href="{{ route('services.seo') }}">Search Engine Optimization</a></li>
           <li><a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'social-media-marketing']) }}">Social Media Marketing</a></li>

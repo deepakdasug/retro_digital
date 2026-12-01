@@ -141,6 +141,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/admin/industries/{industry}', [AdminIndustryController::class, 'destroy'])->name('admin.industries.destroy')->middleware('permission:industries.delete');
 });
 
+Route::get('/services', [ServiceController::class, 'index'])
+    ->name('services.index');
+
 Route::get('/services/seo-services', [ServiceController::class, 'show'])
     ->defaults('section', 'services')
     ->defaults('slug', 'seo-services')

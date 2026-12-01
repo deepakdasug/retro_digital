@@ -21,6 +21,7 @@ class GenerateSitemap extends Command
 
         foreach ([
             'home' => 1.0,
+            'services.index' => 0.9,
             'about' => 0.6,
             'careers' => 0.4,
             'faqs' => 0.6,
