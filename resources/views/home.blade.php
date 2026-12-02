@@ -15,9 +15,6 @@
       <h1 class="hero-title-main">
         Business Made Easy<br><span class="hero-title-gradient"><span class="hero-word-with">with</span> <span class="hero-word-retrotech">Retrotech</span></span>
       </h1>
-
-      
-
       <p class="hero-desc-main">
         Boost revenue through WhatsApp marketing and custom software
       </p>
@@ -1216,61 +1213,9 @@
         $testimonials = collect();
       }
     }
-    if (!isset($testimonials) || $testimonials->isEmpty()) {
-      $testimonials = collect([
-        (object) [
-          'id' => 1,
-          'name' => 'Aarav Mehta',
-          'location' => 'Founder & CEO, Zenith Retail • Gurugram',
-          'rating' => 5.0,
-          'content' => 'Retrotech completely redesigned our web platform and integrated automated customer messaging. Our organic traffic and leads jumped by 140% in just 60 days. Truly exceptional engineering!',
-          'image' => null,
-        ],
-        (object) [
-          'id' => 2,
-          'name' => 'Sarah Jenkins',
-          'location' => 'VP of Engineering, CloudSphere Global • London',
-          'rating' => 5.0,
-          'content' => 'Working with Retrotech on our multi-tenant SaaS architecture was a game changer. The APIs are lightning-fast, secure, and built for immense scale. Seamless collaboration from day one.',
-          'image' => null,
-        ],
-        (object) [
-          'id' => 3,
-          'name' => 'Vikram Singhania',
-          'location' => 'Managing Director, Apex Logistics • Mumbai',
-          'rating' => 4.9,
-          'content' => 'Their WhatsApp marketing tools and automated bot workflows transformed our sales pipeline. Customer response times dropped from hours to seconds, boosting conversions by over 45%.',
-          'image' => null,
-        ],
-        (object) [
-          'id' => 4,
-          'name' => 'Priya Sharma',
-          'location' => 'Product Lead, HealthPulse Tech • Bangalore',
-          'rating' => 5.0,
-          'content' => 'The mobile app Retrotech engineered for our healthcare ecosystem is fast, intuitive, and handles 50k+ active users effortlessly. Proactive support and flawless delivery!',
-          'image' => null,
-        ],
-        (object) [
-          'id' => 5,
-          'name' => 'David Miller',
-          'location' => 'Head of Growth, FinEdge Capital • New York',
-          'rating' => 4.9,
-          'content' => 'Retrotech’s performance marketing and technical SEO strategy helped us secure top rankings for our most lucrative keywords. We experienced a 3x increase in qualified inbound leads.',
-          'image' => null,
-        ],
-        (object) [
-          'id' => 6,
-          'name' => 'Neha Kapoor',
-          'location' => 'Operations Director, Nexus Systems • Delhi NCR',
-          'rating' => 5.0,
-          'content' => 'From modernizing legacy workflows to custom software integration, Retrotech delivered our complete enterprise portal on schedule with zero downtime. Honest, transparent, and highly skilled!',
-          'image' => null,
-        ],
-      ]);
-    }
   @endphp
 
-  @if($testimonials->isNotEmpty())
+  @if($testimonials->count() >= 3)
     {{-- =========================================================================
     8. SOCIAL PROOF & CUSTOMER EXPERIENCES (2026 World-Class Showcase)
     ========================================================================= --}}
@@ -1315,9 +1260,6 @@
 
         {{-- Marquee Showcase Stage with Left/Right Gradient Fades & Manual Controls --}}
         <div class="testi-marquee-stage" id="testiStage" data-anim="up">
-          <div class="testi-fade-mask testi-fade-left" aria-hidden="true"></div>
-          <div class="testi-fade-mask testi-fade-right" aria-hidden="true"></div>
-
           <div class="testi-marquee-track" id="testiTrack">
             @foreach($testimonials as $index => $t)
               @php
