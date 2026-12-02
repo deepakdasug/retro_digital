@@ -5237,25 +5237,6 @@ body.home-page .acred-card--expertise:hover {
   padding: 1rem 0 1.75rem;
 }
 
-.testi-fade-mask {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 120px;
-  z-index: 5;
-  pointer-events: none;
-}
-
-.testi-fade-left {
-  left: 0;
-  background: linear-gradient(to right, #ffffff 15%, rgba(255, 255, 255, 0));
-}
-
-.testi-fade-right {
-  right: 0;
-  background: linear-gradient(to left, #ffffff 15%, rgba(255, 255, 255, 0));
-}
-
 .testi-marquee-track {
   display: flex;
   gap: 1.5rem;
@@ -5621,10 +5602,6 @@ body.home-page .acred-card--expertise:hover {
   .mid-cta-btn {
     width: 100%;
     justify-content: center;
-  }
-
-  .testi-fade-mask {
-    width: 40px;
   }
 
   .testi-card-item {

@@ -1321,11 +1321,8 @@
           </div>
         </div>
 
-        {{-- Marquee Showcase Stage with Left/Right Gradient Fades & Manual Controls --}}
+        {{-- Marquee Showcase Stage & Manual Controls --}}
         <div class="testi-marquee-stage" id="testiStage" data-anim="up">
-          <div class="testi-fade-mask testi-fade-left" aria-hidden="true"></div>
-          <div class="testi-fade-mask testi-fade-right" aria-hidden="true"></div>
-
           <div class="testi-marquee-track" id="testiTrack">
             @foreach($testimonials as $index => $t)
               @php
