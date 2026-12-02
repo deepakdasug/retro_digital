@@ -1022,8 +1022,6 @@ class TechDevelopmentServicePagesSeeder extends Seeder
             'page_section' => 'services',
             'slug' => $page['slug'],
             'title' => $pageTitle,
-            'short_description' => $page['short'],
-            'description' => $page['description'],
             'meta_title' => $page['meta_title'],
             'meta_description' => $page['meta_description'],
             'meta_keywords' => $page['keywords'],

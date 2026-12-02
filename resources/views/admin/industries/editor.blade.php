@@ -6,14 +6,22 @@
     <link rel="stylesheet" href="{{ asset('css/industries.css') }}?v={{ filemtime(public_path('css/industries.css')) }}">
     <style>
         /* Keep hero preview compact inside admin editor without extra fixed-header clearance */
-        .seo-editor-preview .ind-hero {
-            padding-top: 44px;
+        .seo-editor-preview .ind-u-hero {
+            padding-top: 40px !important;
         }
-        .seo-editor-preview .ind-faq-aside {
+        .seo-editor-preview .ind-u-cap-spotlight-wrap,
+        .seo-editor-preview .ind-u-reasons-aside,
+        .seo-editor-preview .ind-u-faq-aside {
             position: static;
         }
-        .seo-editor-preview .ind-layout {
+        .seo-editor-preview .ind-page {
             overflow-x: clip;
+        }
+        .seo-editor-preview [data-ind-reveal],
+        .seo-editor-preview [data-ind-reveal="wipe"] .ind-u-intro-photo img {
+            opacity: 1 !important;
+            transform: none !important;
+            clip-path: none !important;
         }
         .ind-editor-repeater-2col {
             grid-template-columns: 1fr 2fr auto;
@@ -108,7 +116,7 @@
         </div>
 
         <div class="seo-editor-stage">
-            <div class="ind-layout">
+            <div class="ind-page">
                 @foreach($sectionsMeta as $sectionKey => $sectionTitle)
                     <section class="seo-editor-section" id="section-{{ $sectionKey }}">
                         <div class="seo-editor-section-bar">
@@ -502,4 +510,5 @@ savePageForm?.addEventListener('submit', () => {
     if (saveStatus) saveStatus.textContent = 'Saving your page…';
 });
 </script>
+<script src="{{ asset('js/industries.js') }}?v={{ filemtime(public_path('js/industries.js')) }}"></script>
 @endpush

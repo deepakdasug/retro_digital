@@ -13,10 +13,9 @@
   <main class="hero-section" id="home">
     <div class="hero-content hero-content-new">
       <h1 class="hero-title-main">
-        Business Made Easy<br><span class="hero-title-gradient"><span class="hero-word-with">with</span> <span class="hero-word-retrotech">Retrotech</span></span>
+        Business Made Easy<br><span class="hero-title-gradient"><span class="hero-word-with">with</span> <span
+            class="hero-word-retrotech">Retrotech</span></span>
       </h1>
-
-      
 
       <p class="hero-desc-main">
         Boost revenue through WhatsApp marketing and custom software
@@ -28,7 +27,7 @@
             <span>Get a Free Consultation</span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
-          <a href="#services" class="hero-secondary-btn">
+          <a href="{{ route('services.index') }}" class="hero-secondary-btn">
             <span>Explore Services</span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
@@ -121,7 +120,8 @@
               <div class="pillar-tile-item" data-anim="right">
                 <div class="pti-thumb-wrap">
                   <picture>
-                    <source srcset="{{ asset('assets/images/tech-development/custom-application.webp') }}" type="image/webp">
+                    <source srcset="{{ asset('assets/images/tech-development/custom-application.webp') }}"
+                      type="image/webp">
                     <img src="{{ asset('assets/images/tech-development/custom-application.jpg') }}"
                       alt="End-to-End Solutions" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
@@ -164,8 +164,8 @@
                 <div class="pti-thumb-wrap">
                   <picture>
                     <source srcset="{{ asset('assets/images/tech-development/business-growth.webp') }}" type="image/webp">
-                    <img src="{{ asset('assets/images/tech-development/business-growth.jpg') }}" alt="Business Growth Focus"
-                      width="600" height="400" loading="lazy" decoding="async">
+                    <img src="{{ asset('assets/images/tech-development/business-growth.jpg') }}"
+                      alt="Business Growth Focus" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
                   <span class="pti-number">03</span>
                 </div>
@@ -184,7 +184,8 @@
               <div class="pillar-tile-item" data-anim="up">
                 <div class="pti-thumb-wrap">
                   <picture>
-                    <source srcset="{{ asset('assets/images/tech-development/clients-success-strategies.webp') }}" type="image/webp">
+                    <source srcset="{{ asset('assets/images/tech-development/clients-success-strategies.webp') }}"
+                      type="image/webp">
                     <img src="{{ asset('assets/images/tech-development/clients-success-strategies.jpg') }}"
                       alt="Client Success Strategy" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
@@ -289,7 +290,8 @@
           </div>
           <div class="sc-content">
             <h3 class="sc-title">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}">Web Development &amp; Architecture</a>
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}">Web
+                Development &amp; Architecture</a>
             </h3>
             <p class="sc-desc">
               High-performance, responsive websites and dynamic web applications built with modern frameworks, sub-80ms
@@ -301,7 +303,8 @@
               <span class="sc-tag">REST &amp; GraphQL</span>
             </div>
             <div class="sc-footer">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}" class="sc-action-btn">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}"
+                class="sc-action-btn">
                 <span>Explore Service</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </a>
@@ -323,7 +326,8 @@
           </div>
           <div class="sc-content">
             <h3 class="sc-title">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'mobile-app-development']) }}">Mobile App Development</a>
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'mobile-app-development']) }}">Mobile
+                App Development</a>
             </h3>
             <p class="sc-desc">
               Native and cross-platform iOS and Android mobile apps engineered for fluid 120Hz gesture response, offline
@@ -335,7 +339,8 @@
               <span class="sc-tag">iOS &amp; Android</span>
             </div>
             <div class="sc-footer">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'mobile-app-development']) }}" class="sc-action-btn">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'mobile-app-development']) }}"
+                class="sc-action-btn">
                 <span>Explore Service</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </a>
@@ -353,7 +358,8 @@
           </div>
           <div class="sc-content">
             <h3 class="sc-title">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'custom-application']) }}">Custom Software Development</a>
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'custom-application']) }}">Custom
+                Software Development</a>
             </h3>
             <p class="sc-desc">
               Tailored enterprise software designed to eliminate manual bottlenecks, automate operational workflows, and
@@ -365,7 +371,8 @@
               <span class="sc-tag">Microservices</span>
             </div>
             <div class="sc-footer">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'custom-application']) }}" class="sc-action-btn">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'custom-application']) }}"
+                class="sc-action-btn">
                 <span>Explore Service</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </a>
@@ -386,7 +393,8 @@
           </div>
           <div class="sc-content">
             <h3 class="sc-title">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'saas-application']) }}">SaaS &amp; Cloud Applications</a>
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'saas-application']) }}">SaaS &amp;
+                Cloud Applications</a>
             </h3>
             <p class="sc-desc">
               Scalable multi-tenant cloud software platforms built for recurring revenue, featuring automated billing,
@@ -398,7 +406,8 @@
               <span class="sc-tag">Stripe Billing</span>
             </div>
             <div class="sc-footer">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'saas-application']) }}" class="sc-action-btn">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'saas-application']) }}"
+                class="sc-action-btn">
                 <span>Explore Service</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </a>
@@ -447,7 +456,8 @@
           </div>
           <div class="sc-content">
             <h3 class="sc-title">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'whatsapp-integration']) }}">WhatsApp Automation &amp; CRM Bot</a>
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'whatsapp-integration']) }}">WhatsApp
+                Automation &amp; CRM Bot</a>
             </h3>
             <p class="sc-desc">
               Automate 24/7 customer support, qualify inbound sales leads, and run verified broadcasts using the official
@@ -459,7 +469,8 @@
               <span class="sc-tag">Chatbots</span>
             </div>
             <div class="sc-footer">
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'whatsapp-integration']) }}" class="sc-action-btn">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'whatsapp-integration']) }}"
+                class="sc-action-btn">
                 <span>Explore Service</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </a>
@@ -572,8 +583,7 @@
                 <div class="wsc-media">
                   <div class="wsc-img-backdrop">
                     <x-home-photo photo="1522071820081-009f0129c71c" fallback="tech-development/custom-application.webp"
-                      alt="Experienced IT Professionals"
-                      class="wsc-bleed-img" sizes="(max-width: 860px) 90vw, 50vw" />
+                      alt="Experienced IT Professionals" class="wsc-bleed-img" sizes="(max-width: 860px) 90vw, 50vw" />
                     <div class="wsc-floating-pill wsc-pill-top">
                       <span class="wsc-fp-icon"><i class="fa-solid fa-circle-check"></i></span>
                       <span>Senior Devs (L5+)</span>
@@ -637,8 +647,7 @@
                 <div class="wsc-media">
                   <div class="wsc-img-backdrop">
                     <x-home-photo photo="1552664730-d307ca884978" fallback="tech-development/custom-application.webp"
-                      alt="Customised Business Solutions"
-                      class="wsc-bleed-img" sizes="(max-width: 860px) 90vw, 50vw" />
+                      alt="Customised Business Solutions" class="wsc-bleed-img" sizes="(max-width: 860px) 90vw, 50vw" />
                     <div class="wsc-floating-pill wsc-pill-top">
                       <span class="wsc-fp-icon"><i class="fa-solid fa-circle-check"></i></span>
                       <span>100% Bespoke Code</span>
@@ -702,8 +711,7 @@
                 <div class="wsc-media">
                   <div class="wsc-img-backdrop">
                     <x-home-photo photo="1531482615713-2afd69097998" fallback="tech-development/business-growth.webp"
-                      alt="On-Time Project Delivery & SLA"
-                      class="wsc-bleed-img" sizes="(max-width: 860px) 90vw, 50vw" />
+                      alt="On-Time Project Delivery & SLA" class="wsc-bleed-img" sizes="(max-width: 860px) 90vw, 50vw" />
                     <div class="wsc-floating-pill wsc-pill-top">
                       <span class="wsc-fp-icon"><i class="fa-solid fa-circle-check"></i></span>
                       <span>99.98% Uptime SLA</span>
@@ -951,8 +959,8 @@
       <div class="ind-slider-viewport" id="indSliderViewport">
         <div class="industries-pro-grid ind-slider-track" id="indSliderTrack">
           {{-- Industry 1 --}}
-          <a href="{{ route('industries.show', ['slug' => 'ecommerce-multivendor']) }}" class="industry-card-pro" data-anim="left"
-            data-industry-cat="commerce">
+          <a href="{{ route('industries.show', ['slug' => 'ecommerce-multivendor']) }}" class="industry-card-pro"
+            data-anim="left" data-industry-cat="commerce">
             {{-- Image 19: E-Commerce Storefronts --}}
             <div class="icp-img-wrap">
               <img src="{{ asset('assets/images/tech-development/web-development.jpg') }}" alt="E-Commerce &amp; Retail"
@@ -979,8 +987,8 @@
           </a>
 
           {{-- Industry 2 --}}
-          <a href="{{ route('industries.show', ['slug' => 'medical-and-healthcare']) }}" class="industry-card-pro" data-anim="up"
-            data-industry-cat="fintech">
+          <a href="{{ route('industries.show', ['slug' => 'medical-and-healthcare']) }}" class="industry-card-pro"
+            data-anim="up" data-industry-cat="fintech">
             {{-- Image 20: Healthcare & Telemedicine --}}
             <div class="icp-img-wrap">
               <picture>
@@ -1011,8 +1019,8 @@
           </a>
 
           {{-- Industry 3 --}}
-          <a href="{{ route('industries.show', ['slug' => 'finance-and-insurance']) }}" class="industry-card-pro" data-anim="down"
-            data-industry-cat="fintech">
+          <a href="{{ route('industries.show', ['slug' => 'finance-and-insurance']) }}" class="industry-card-pro"
+            data-anim="down" data-industry-cat="fintech">
             {{-- Image 21: Banking & FinTech --}}
             <div class="icp-img-wrap">
               <x-home-photo photo="1559526324-c1f275fbfa32" fallback="tech-development/crm-development.jpg"
@@ -1067,8 +1075,8 @@
           </a>
 
           {{-- Industry 5 --}}
-          <a href="{{ route('industries.show', ['slug' => 'edtech-and-e-learning']) }}" class="industry-card-pro" data-anim="left"
-            data-industry-cat="enterprise">
+          <a href="{{ route('industries.show', ['slug' => 'edtech-and-e-learning']) }}" class="industry-card-pro"
+            data-anim="left" data-industry-cat="enterprise">
             {{-- Image 23: Education & EdTech --}}
             <div class="icp-img-wrap">
               <img src="{{ asset('assets/images/tech-development/saas-application.jpg') }}" alt="Education &amp; EdTech"
@@ -1095,8 +1103,8 @@
           </a>
 
           {{-- Industry 6 --}}
-          <a href="{{ route('industries.show', ['slug' => 'other-industries']) }}" class="industry-card-pro" data-anim="up"
-            data-industry-cat="enterprise">
+          <a href="{{ route('industries.show', ['slug' => 'other-industries']) }}" class="industry-card-pro"
+            data-anim="up" data-industry-cat="enterprise">
             {{-- Image 24: SaaS & Tech Startups --}}
             <div class="icp-img-wrap">
               <img src="{{ asset('assets/images/tech-development/api-development.jpg') }}" alt="SaaS &amp; Tech Startups"
@@ -1151,8 +1159,8 @@
           </a>
 
           {{-- Industry 8 --}}
-          <a href="{{ route('industries.show', ['slug' => 'travel-and-hospitality']) }}" class="industry-card-pro" data-anim="right"
-            data-industry-cat="commerce">
+          <a href="{{ route('industries.show', ['slug' => 'travel-and-hospitality']) }}" class="industry-card-pro"
+            data-anim="right" data-industry-cat="commerce">
             {{-- Image 26: Travel & Hospitality --}}
             <div class="icp-img-wrap">
               <x-home-photo photo="1621293954908-907159247fc8" fallback="enterprise-clients.jpg"
@@ -1313,11 +1321,8 @@
           </div>
         </div>
 
-        {{-- Marquee Showcase Stage with Left/Right Gradient Fades & Manual Controls --}}
+        {{-- Marquee Showcase Stage & Manual Controls --}}
         <div class="testi-marquee-stage" id="testiStage" data-anim="up">
-          <div class="testi-fade-mask testi-fade-left" aria-hidden="true"></div>
-          <div class="testi-fade-mask testi-fade-right" aria-hidden="true"></div>
-
           <div class="testi-marquee-track" id="testiTrack">
             @foreach($testimonials as $index => $t)
               @php

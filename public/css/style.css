@@ -5237,25 +5237,6 @@ body.home-page .acred-card--expertise:hover {
   padding: 1rem 0 1.75rem;
 }
 
-.testi-fade-mask {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 120px;
-  z-index: 5;
-  pointer-events: none;
-}
-
-.testi-fade-left {
-  left: 0;
-  background: linear-gradient(to right, #ffffff 15%, rgba(255, 255, 255, 0));
-}
-
-.testi-fade-right {
-  right: 0;
-  background: linear-gradient(to left, #ffffff 15%, rgba(255, 255, 255, 0));
-}
-
 .testi-marquee-track {
   display: flex;
   gap: 1.5rem;
@@ -5621,10 +5602,6 @@ body.home-page .acred-card--expertise:hover {
   .mid-cta-btn {
     width: 100%;
     justify-content: center;
-  }
-
-  .testi-fade-mask {
-    width: 40px;
   }
 
   .testi-card-item {
@@ -12040,52 +12017,6 @@ body.home-page .site-footer,
 /* ==========================================================================
    FEATURE 5: CONTACT SECTION MODERNIZATION & PROJECT BUDGET CHIPS
    ========================================================================== */
-.contact-live-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.4rem 0.85rem;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  border-radius: 9999px;
-  margin-bottom: 1.25rem;
-}
-
-.clsp-ping {
-  position: relative;
-  display: inline-flex;
-  width: 8px;
-  height: 8px;
-}
-
-.clsp-ping-dot {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #10b981;
-}
-
-.clsp-text {
-  font-size: 0.78rem;
-  color: #065f46;
-}
-
-.clsp-text strong {
-  font-weight: 750;
-  color: #047857;
-}
-
-.clsp-sla {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding-left: 0.5rem;
-  border-left: 1px solid rgba(16, 185, 129, 0.25);
-  font-size: 0.72rem;
-  font-weight: 750;
-  color: #059669;
-}
-
 .contact-budget-chips {
   display: flex;
   flex-wrap: wrap;
@@ -13859,7 +13790,6 @@ body.home-page .services-kicker,
 body.home-page .bento-kicker-badge,
 body.home-page .bento-kicker,
 body.home-page .rvs-badge,
-body.home-page .contact-live-status-pill,
 body.home-page .contact-inc-badge {
   display: none !important;
 }

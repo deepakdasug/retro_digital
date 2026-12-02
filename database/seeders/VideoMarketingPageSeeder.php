@@ -39,8 +39,6 @@ class VideoMarketingPageSeeder extends Seeder
         return [
             'page_section' => 'services',
             'title' => 'Video Marketing Services That Turn Attention Into Action',
-            'short_description' => 'Strategy, production, editing, and distribution for video content that helps the right audience find and choose your brand.',
-            'description' => 'A connected video marketing program spanning creative strategy, filming, post-production, social video, and measurement.',
             'meta_title' => 'Video Marketing Services | Strategy, Production & Social Video',
             'meta_description' => 'Plan, produce, and distribute video content that earns attention and drives action with strategy, brand films, short-form social clips, and clear measurement.',
             'meta_keywords' => 'video marketing, video production, social video, brand films, video SEO, motion graphics, video strategy',
