@@ -500,7 +500,7 @@
 
         {{-- 8. CTA BANNER --}}
         @if ($sType === 'cta')
-            <section id="contact" class="py-20 bg-[#eaf4eb] border-y border-[#c8dfcc]">
+            <section class="py-20 bg-[#eaf4eb] border-y border-[#c8dfcc]">
                 <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
                     <div class="bg-gradient-to-br from-[#1e3326] to-[#285d3a] rounded-3xl p-10 md:p-14 text-white shadow-2xl">
                         @if(!empty($c['image']))

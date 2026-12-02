@@ -6,12 +6,6 @@
         {{-- Left: Concise Info Card --}}
         <div class="contact-inc-info-card" data-anim="left">
             @unless(request()->routeIs('home', 'industries.*'))
-            <div class="contact-live-status-pill">
-                <span class="clsp-ping"><span class="clsp-ping-dot"></span></span>
-                <span class="clsp-text">Engineering Desk: <strong>Available for New Sprints</strong></span>
-                <span class="clsp-sla"><i class="fa-solid fa-clock"></i> &lt; 2h Response</span>
-            </div>
-
             <span class="contact-inc-badge">
                 <span class="contact-inc-dot" aria-hidden="true"></span>
                 Get in Touch
