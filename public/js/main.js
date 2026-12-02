@@ -389,6 +389,17 @@ function initRetrotech() {
   /* =========================================================================
      3. CONTACT PAGE POP TRANSITION
      ========================================================================= */
+  let leaveTransitionTimer = null;
+  const resetPageLeaveState = () => {
+    if (leaveTransitionTimer !== null) {
+      window.clearTimeout(leaveTransitionTimer);
+      leaveTransitionTimer = null;
+    }
+    document.body.classList.remove('contact-page-leaving');
+  };
+
+  resetPageLeaveState();
+
   document.querySelectorAll('.contact-page-link').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -398,10 +409,32 @@ function initRetrotech() {
       if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return;
 
       event.preventDefault();
+      resetPageLeaveState();
       document.body.classList.add('contact-page-leaving');
-      const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
-      window.setTimeout(() => window.location.assign(destination.href), delay);
+      const delay = prefersReducedMotion ? 0 : 220;
+      leaveTransitionTimer = window.setTimeout(() => {
+        leaveTransitionTimer = null;
+        window.location.assign(destination.href);
+      }, delay);
     });
+  });
+
+  window.addEventListener('pagehide', resetPageLeaveState);
+  window.addEventListener('pageshow', (event) => {
+    resetPageLeaveState();
+
+    if (event.persisted) {
+      closeMobileDrawer();
+      closeDropdownMenus();
+      if (window.retroLenis && typeof window.retroLenis.resize === 'function') {
+        window.retroLenis.resize();
+      }
+      measureLayout();
+      dispatchScroll();
+      if (heroVideo && heroVideo.paused && !videoIsOffscreen) {
+        heroVideo.play().catch(() => {});
+      }
+    }
   });
 
   /* =========================================================================
@@ -497,7 +530,7 @@ function initRetrotech() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeModal();
+      if (typeof closeModal === 'function') closeModal();
       closeMobileDrawer();
       closeDropdownMenus();
     }
