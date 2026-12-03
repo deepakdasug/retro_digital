@@ -178,5 +178,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin/webpages')->name('admin.webp
 });
 
 Route::get('/{section}/{slug}', [ServiceController::class, 'show'])
-    ->whereIn('section', ['services', 'insights'])
+    ->whereIn('section', ['services', 'insights', 'others'])
     ->name('webpages.show');

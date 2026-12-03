@@ -4,12 +4,52 @@ namespace Tests\Feature;
 
 use App\Models\Industry;
 use App\Models\Service;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ServicesPageTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_webpage_creation_selects_service_industry_or_other_page_layout(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($admin);
+        $this->get(route('admin.webpages.create'))
+            ->assertOk()
+            ->assertSee('value="industries"', false)
+            ->assertSee('value="others"', false);
+
+        $industryResponse = $this->post(route('admin.webpages.store'), [
+            'title' => 'Custom Industry',
+            'slug' => 'custom-industry',
+            'page_section' => 'industries',
+        ]);
+
+        $industry = Industry::where('slug', 'custom-industry')->firstOrFail();
+        $industryResponse->assertRedirect(route('admin.industries.editor', $industry));
+        $this->assertTrue($industry->is_published);
+
+        $otherResponse = $this->post(route('admin.webpages.store'), [
+            'title' => 'Other Landing Page',
+            'slug' => 'other-landing-page',
+            'page_section' => 'others',
+        ]);
+
+        $otherPage = Service::where('slug', 'other-landing-page')->firstOrFail();
+        $otherResponse->assertRedirect(route('admin.webpages.editor', $otherPage));
+        $this->assertSame('others', $otherPage->page_section);
+
+        $serviceResponse = $this->post(route('admin.webpages.store'), [
+            'title' => 'Custom Service',
+            'slug' => 'custom-service',
+            'page_section' => 'services',
+        ]);
+        $serviceResponse->assertRedirect(route('admin.webpages.editor', Service::where('slug', 'custom-service')->firstOrFail()));
+
+        $this->assertSame('services.layouts.service-default-layout', config('page_layouts.others.show'));
+    }
 
     public function test_services_index_page_renders_all_studios_and_practices_with_fallback_catalog(): void
     {

@@ -5242,11 +5242,25 @@ body.home-page .acred-card--expertise:hover {
   padding: 1rem 0 1.75rem;
 }
 
+.testi-marquee-stage.is-static {
+  overflow: visible;
+}
+
 .testi-marquee-track {
   display: flex;
   gap: 1.5rem;
   width: max-content;
   will-change: transform;
+}
+
+.testi-marquee-track.is-static {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.testi-marquee-track.is-static .testi-card-item {
+  flex: 0 1 390px;
 }
 
 .testi-marquee-track.is-animated {

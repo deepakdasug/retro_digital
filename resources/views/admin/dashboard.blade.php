@@ -304,16 +304,31 @@
       <div class="admin-section-heading admin-blog-section-heading">
         <div><span class="admin-section-eyebrow">CONTENT LIBRARY</span><h2>Webpages</h2><p>Manage website pages, their URL sections, and editable content.</p></div>
         <div style="display:flex;align-items:center;gap:0.75rem;">
-          <span class="admin-section-total"><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> {{ $servicePages->count() }} total</span>
+          <span class="admin-section-total"><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> {{ $servicePages->count() + $industriesCount }} total</span>
           <a href="{{ route('admin.webpages.create') }}" class="admin-action-button" aria-label="Create webpage" title="Create webpage"><i class="fa-solid fa-plus" aria-hidden="true" style="margin-right: 0.45rem;"></i>Create webpage</a>
         </div>
       </div>
       @if(session('success'))<p class="admin-success-message">{{ session('success') }}</p>@endif
 
-      <div class="admin-table-scroll"><table class="admin-data-table">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;flex-wrap:wrap;">
+        <div style="display:flex;gap:0.5rem;" role="tablist" aria-label="Webpage record types">
+          <button type="button" class="admin-inline-link webpage-record-tab is-active" data-webpage-record="services" role="tab" aria-selected="true" aria-controls="webpage-record-services" style="border:1px solid #cfe0d3;background:#27623c;color:#fff;padding:0.55rem 0.85rem;border-radius:8px;"><i class="fa-solid fa-screwdriver-wrench" style="margin-right:0.4rem;"></i>Services <span>({{ $servicePages->where('page_section', 'services')->count() }})</span></button>
+          @can('industries.view')
+          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="industries" role="tab" aria-selected="false" aria-controls="webpage-record-industries" style="border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0.55rem 0.85rem;border-radius:8px;"><i class="fa-solid fa-industry" style="margin-right:0.4rem;"></i>Industries <span>({{ $industriesCount }})</span></button>
+          @endcan
+          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="others" role="tab" aria-selected="false" aria-controls="webpage-record-others" style="border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0.55rem 0.85rem;border-radius:8px;"><i class="fa-solid fa-layer-group" style="margin-right:0.4rem;"></i>Others <span>({{ $servicePages->where('page_section', '!=', 'services')->count() }})</span></button>
+        </div>
+        <label style="position:relative;width:min(320px,100%);" for="webpage-record-search">
+          <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:0.85rem;top:50%;transform:translateY(-50%);color:#789081;"></i>
+          <input id="webpage-record-search" type="search" placeholder="Search pages and industries..." aria-label="Search current page records" style="width:100%;box-sizing:border-box;padding:0.65rem 0.85rem 0.65rem 2.35rem;border:1px solid #cfe0d3;border-radius:8px;background:#fff;color:#173622;">
+        </label>
+      </div>
+
+      <div id="webpage-record-services" class="webpage-record-panel">
+      <div class="admin-table-scroll"><table class="admin-data-table" data-search-table="webpage-record-services">
         <thead><tr><th>Webpage</th><th>Section</th><th>URL</th><th>Updated</th><th>Actions</th></tr></thead>
         <tbody>
-          @forelse($servicePages as $page)
+          @forelse($servicePages->where('page_section', 'services') as $page)
             <tr>
               <td><div class="admin-article-cell"><x-service-thumbnail :page="$page" /><div class="admin-article-title-wrap"><strong class="admin-article-name" title="{{ $page->title }}">{{ $page->display_name }}</strong><button class="admin-article-title-button" type="button" aria-label="Toggle details for {{ $page->display_name }}" title="Toggle webpage details" aria-expanded="false" aria-controls="webpage-detail-{{ $page->id }}" onclick="toggleAdminDetails(this, 'webpage-detail-{{ $page->id }}')"><span>Details</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div></div></td>
               <td>{{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</td>
@@ -327,104 +342,62 @@
           @endforelse
         </tbody>
       </table></div>
-    </section>
+      </div>
 
-    @can('industries.view')
-    <section id="section-industries" class="admin-dashboard-section" role="tabpanel" aria-label="Industries" hidden>
-      <div class="admin-section-heading admin-blog-section-heading">
-        <div>
-          <span class="admin-section-eyebrow">SHARED INDUSTRY LAYOUT</span>
-          <h2>Industries</h2>
-          <p>Manage industry landing pages rendered via <code>industries.layout</code> and <code>industries.css</code>.</p>
+      <div id="webpage-record-others" class="webpage-record-panel" role="tabpanel" aria-label="Other page records" hidden>
+        <div class="admin-section-heading" style="margin:0.25rem 0 1rem;padding:0;border:0;">
+          <div><span class="admin-section-eyebrow">OTHER PAGE RECORDS</span><h2 style="font-size:1.15rem;">Others</h2><p>Insights and other non-service pages are listed here.</p></div>
         </div>
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <span class="admin-section-total"><i class="fa-solid fa-industry" aria-hidden="true"></i> {{ $industriesCount }} total</span>
-          @can('industries.create')
-          <a href="{{ route('admin.industries.create') }}" class="admin-action-button" aria-label="Add Industry" title="Add Industry">
-            <i class="fa-solid fa-plus" aria-hidden="true" style="margin-right: 0.45rem;"></i>Add Industry
-          </a>
-          @endcan
+        <div class="admin-table-scroll">
+          <table class="admin-data-table" data-search-table="webpage-record-others">
+            <thead><tr><th>Page</th><th>Section</th><th>URL</th><th>Updated</th><th>Actions</th></tr></thead>
+            <tbody>
+              @forelse($servicePages->where('page_section', '!=', 'services') as $page)
+                <tr>
+                  <td><div class="admin-article-cell"><x-service-thumbnail :page="$page" /><div class="admin-article-title-wrap"><strong class="admin-article-name" title="{{ $page->title }}">{{ $page->display_name }}</strong><button class="admin-article-title-button" type="button" aria-label="Toggle details for {{ $page->display_name }}" title="Toggle webpage details" aria-expanded="false" aria-controls="webpage-detail-other-{{ $page->id }}" onclick="toggleAdminDetails(this, 'webpage-detail-other-{{ $page->id }}')"><span>Details</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div></div></td>
+                  <td>{{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</td>
+                  <td><code>/{{ $page->page_section }}/{{ $page->slug }}</code></td>
+                  <td><strong class="admin-date-primary">{{ $page->updated_at?->format('M d, Y') }}</strong><span class="admin-date-secondary">{{ $page->updated_at?->diffForHumans() }}</span></td>
+                  <td><div class="admin-row-actions"><a href="{{ route('webpages.show', ['section' => $page->page_section, 'slug' => $page->slug]) }}" class="admin-secondary-button" target="_blank" rel="noopener" aria-label="View {{ $page->title }}" title="View page"><i class="fa-regular fa-eye" aria-hidden="true"></i>View</a><a href="{{ route('admin.webpages.edit', $page) }}" class="admin-secondary-button" aria-label="Edit {{ $page->title }} settings" title="Edit page"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>Edit</a><a href="{{ route('admin.webpages.editor', $page) }}" class="admin-secondary-button" aria-label="Edit {{ $page->title }} sections" title="Edit page sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Sections</a><form action="{{ route('admin.webpages.destroy', $page) }}" method="POST" onsubmit="return confirm('Delete this webpage and all its sections? This cannot be undone.');">@csrf @method('DELETE')<button type="submit" class="admin-delete-button" aria-label="Delete {{ $page->title }}" title="Delete page"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete</button></form></div></td>
+                </tr>
+                <tr id="webpage-detail-other-{{ $page->id }}" class="admin-detail-row" hidden><td colspan="5"><div class="admin-blog-detail"><p class="admin-blog-detail-excerpt">{{ $page->meta_description }}</p><div class="admin-blog-detail-meta"><span>URL: /{{ $page->page_section }}/{{ $page->slug }}</span><span>Section: {{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</span><span>{{ $page->sections_count }} content sections</span><span>Page title: {{ $page->title }}</span>@if($page->meta_title)<span>Meta title: {{ $page->meta_title }}</span>@endif @if($page->meta_description)<span>Meta description: {{ $page->meta_description }}</span>@endif @if($page->meta_keywords)<span>Meta keywords: {{ $page->meta_keywords }}</span>@endif</div></div></td></tr>
+              @empty
+                <tr><td colspan="5" class="admin-table-empty">No other pages have been created yet.</td></tr>
+              @endforelse
+            </tbody>
+          </table>
         </div>
       </div>
 
+      @can('industries.view')
+      <div id="webpage-record-industries" class="webpage-record-panel" hidden>
+      <div class="admin-section-heading" style="margin:0.25rem 0 1rem;padding:0;border:0;">
+        <div><span class="admin-section-eyebrow">INDUSTRY PAGE RECORDS</span><h2 style="font-size:1.15rem;">Industries</h2><p>Manage industry landing pages and their visual sections.</p></div>
+        @can('industries.create')
+        <a href="{{ route('admin.industries.create') }}" class="admin-action-button" aria-label="Add Industry" title="Add Industry"><i class="fa-solid fa-plus" style="margin-right:0.45rem;"></i>Add Industry</a>
+        @endcan
+      </div>
       <div class="admin-table-scroll">
-        <table class="admin-data-table">
-          <thead>
-            <tr>
-              <th>Industry</th>
-              <th>Live URL</th>
-              <th>Status</th>
-              <th>Updated</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
+        <table class="admin-data-table" data-search-table="webpage-record-industries">
+          <thead><tr><th>Industry</th><th>Live URL</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
           <tbody>
             @forelse($industries as $industry)
               <tr>
-                <td>
-                  <div class="admin-person-cell">
-                    <span class="admin-person-avatar" style="background:#eaf6ec; color:#2f6f46; font-weight:700;">
-                      <i class="{{ $industry->icon ?: 'fa-solid fa-industry' }}" aria-hidden="true"></i>
-                    </span>
-                    <div>
-                      <strong>{{ $industry->name }}</strong>
-                      @if($industry->short_description)
-                        <span style="display:block; font-size:0.8rem; color:#64748b; max-width:340px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $industry->short_description }}</span>
-                      @endif
-                    </div>
-                  </div>
-                </td>
+                <td><div class="admin-person-cell"><span class="admin-person-avatar" style="background:#eaf6ec;color:#2f6f46;"><i class="{{ $industry->icon ?: 'fa-solid fa-industry' }}"></i></span><div><strong>{{ $industry->name }}</strong>@if($industry->short_description)<span style="display:block;font-size:0.8rem;color:#64748b;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $industry->short_description }}</span>@endif</div></div></td>
                 <td><code>/who-we-serve/{{ $industry->slug }}</code></td>
-                <td>
-                  <span class="admin-status-badge {{ $industry->is_published ? '' : 'is-draft' }}">
-                    <span></span>{{ $industry->is_published ? 'Published' : 'Draft' }}
-                  </span>
-                </td>
-                <td>
-                  <strong class="admin-date-primary">{{ $industry->updated_at?->format('M d, Y') ?? '—' }}</strong>
-                  <span class="admin-date-secondary">{{ $industry->updated_at?->diffForHumans() }}</span>
-                </td>
-                <td>
-                  <div class="admin-row-actions">
-                    @if($industry->is_published)
-                      <a href="{{ route('industries.show', ['slug' => $industry->slug]) }}" target="_blank" rel="noopener" class="admin-secondary-button">
-                        <i class="fa-regular fa-eye" aria-hidden="true"></i>View
-                      </a>
-                    @endif
-                    @can('industries.edit')
-                      <a href="{{ route('admin.industries.edit', $industry) }}" class="admin-secondary-button" title="Edit industry settings">
-                        <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>Edit
-                      </a>
-                      <a href="{{ route('admin.industries.editor', $industry) }}" class="admin-secondary-button" title="Open visual sections editor">
-                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>Sections
-                      </a>
-                    @endcan
-                    @can('industries.delete')
-                      <form action="{{ route('admin.industries.destroy', $industry) }}" method="POST" onsubmit="return confirm('Delete this industry? This cannot be undone.');" style="display:inline-block; margin:0;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="admin-delete-button">
-                          <i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete
-                        </button>
-                      </form>
-                    @endcan
-                  </div>
-                </td>
+                <td><span class="admin-status-badge {{ $industry->is_published ? '' : 'is-draft' }}"><span></span>{{ $industry->is_published ? 'Published' : 'Draft' }}</span></td>
+                <td><strong class="admin-date-primary">{{ $industry->updated_at?->format('M d, Y') ?? '—' }}</strong><span class="admin-date-secondary">{{ $industry->updated_at?->diffForHumans() }}</span></td>
+                <td><div class="admin-row-actions">@if($industry->is_published)<a href="{{ route('industries.show', ['slug' => $industry->slug]) }}" target="_blank" rel="noopener" class="admin-secondary-button"><i class="fa-regular fa-eye"></i>View</a>@endif @can('industries.edit')<a href="{{ route('admin.industries.edit', $industry) }}" class="admin-secondary-button"><i class="fa-regular fa-pen-to-square"></i>Edit</a><a href="{{ route('admin.industries.editor', $industry) }}" class="admin-secondary-button"><i class="fa-solid fa-layer-group"></i>Sections</a>@endcan @can('industries.delete')<form action="{{ route('admin.industries.destroy', $industry) }}" method="POST" onsubmit="return confirm('Delete this industry? This cannot be undone.');">@csrf @method('DELETE')<button type="submit" class="admin-delete-button"><i class="fa-regular fa-trash-can"></i>Delete</button></form>@endcan</div></td>
               </tr>
             @empty
-              <tr>
-                <td colspan="5" class="admin-table-empty">
-                  <span class="admin-empty-icon"><i class="fa-solid fa-industry"></i></span>
-                  <strong>No industries yet</strong>
-                  <span>Select “Add Industry” or run <code>IndustrySeeder</code>.</span>
-                </td>
-              </tr>
+              <tr><td colspan="5" class="admin-table-empty"><strong>No industries yet</strong><span>Select “Add Industry” to create a page.</span></td></tr>
             @endforelse
           </tbody>
         </table>
       </div>
+      </div>
+      @endcan
     </section>
-    @endcan
 
     <section id="section-testimonials" class="admin-dashboard-section" role="tabpanel" aria-label="Testimonials" hidden>
       <div class="admin-section-heading admin-blog-section-heading">
@@ -861,6 +834,56 @@
     @endcan
     
 <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const recordButtons = document.querySelectorAll('.webpage-record-tab');
+    const searchInput = document.getElementById('webpage-record-search');
+
+    function showWebpageRecord(recordName) {
+      recordButtons.forEach((button) => {
+        const selected = button.dataset.webpageRecord === recordName;
+        button.classList.toggle('is-active', selected);
+        button.style.background = selected ? '#27623c' : '#fff';
+        button.style.color = selected ? '#fff' : '#27623c';
+        button.setAttribute('aria-selected', String(selected));
+      });
+
+      document.querySelectorAll('.webpage-record-panel').forEach((panel) => {
+        panel.hidden = panel.id !== `webpage-record-${recordName}`;
+      });
+
+      if (searchInput) {
+        searchInput.value = '';
+        filterWebpageRecords('');
+      }
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('record', recordName);
+      window.history.replaceState({}, '', url);
+    }
+
+    function filterWebpageRecords(query) {
+      const visiblePanel = document.querySelector('.webpage-record-panel:not([hidden])');
+      if (!visiblePanel) return;
+      const table = visiblePanel.querySelector('[data-search-table]');
+      if (!table) return;
+
+      const term = query.trim().toLowerCase();
+      table.querySelectorAll('tbody tr').forEach((row) => {
+        if (row.classList.contains('admin-detail-row')) return;
+        row.hidden = term !== '' && !row.textContent.toLowerCase().includes(term);
+      });
+    }
+
+    recordButtons.forEach((button) => button.addEventListener('click', () => showWebpageRecord(button.dataset.webpageRecord)));
+    if (searchInput) searchInput.addEventListener('input', (event) => filterWebpageRecords(event.target.value));
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedRecord = ['industries', 'others'].includes(urlParams.get('record')) || urlParams.get('record') === 'services'
+      ? urlParams.get('record')
+      : (urlParams.get('tab') === 'industries' ? 'industries' : 'services');
+    showWebpageRecord(requestedRecord);
+  });
+
   function initializeAdminActivityChart() {
     const svg = document.getElementById('adminActivityChart');
     const dataElement = document.getElementById('adminChartData');

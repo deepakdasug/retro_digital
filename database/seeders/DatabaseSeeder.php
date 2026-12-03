@@ -17,13 +17,14 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
+            AdminSeeder::class,
+            RolesAndPermissionsSeeder::class,
             SeoServicePageSeeder::class,
             SocialMediaMarketingSectionsSeeder::class,
             VideoMarketingPageSeeder::class,
             IndustrySeeder::class,
             MarketingServicePagesSeeder::class,
             TechDevelopmentServicePagesSeeder::class,
-            TestimonialSeeder::class,
             FaqSeeder::class,
             BlogSeeder::class,
         ]);

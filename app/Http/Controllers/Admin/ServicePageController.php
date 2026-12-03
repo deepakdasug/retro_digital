@@ -3,16 +3,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Industry;
 use App\Models\Service;
 use App\Models\ServiceSection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class ServicePageController extends Controller
 {
     private const PAGE_SECTIONS = [
         'services' => 'Services',
         'insights' => 'Insights',
+        'industries' => 'Industries',
+        'others' => 'Others',
+    ];
+
+    private const SERVICE_PAGE_SECTIONS = [
+        'services' => 'Services',
+        'insights' => 'Insights',
+        'others' => 'Others',
     ];
 
     public function index()
@@ -27,6 +37,9 @@ class ServicePageController extends Controller
     {
         $service = new Service(['page_section' => 'services']);
         $sectionOptions = self::PAGE_SECTIONS;
+        if (! request()->user()?->can('industries.create')) {
+            unset($sectionOptions['industries']);
+        }
         $isCreate = true;
 
         return view('admin.services.service-settings', compact('service', 'sectionOptions', 'isCreate'));
@@ -34,10 +47,23 @@ class ServicePageController extends Controller
 
     public function store(Request $request)
     {
+        $pageSection = $request->input('page_section', 'services');
+        abort_unless(in_array($pageSection, array_keys(self::PAGE_SECTIONS), true), 422);
+
+        if ($pageSection === 'industries') {
+            abort_unless($request->user()?->can('industries.create'), 403);
+        }
+
         $validated = $request->validate([
             'title' => 'required|string|max:200',
-            'slug' => 'required|string|max:120|regex:/^[a-z0-9-]+$/|unique:services,slug',
-            'page_section' => 'required|string|in:' . implode(',', array_keys(self::PAGE_SECTIONS)),
+            'slug' => [
+                'required',
+                'string',
+                'max:120',
+                'regex:/^[a-z0-9-]+$/',
+                Rule::unique($pageSection === 'industries' ? 'industries' : 'services', 'slug'),
+            ],
+            'page_section' => ['required', 'string', Rule::in(array_keys(self::PAGE_SECTIONS))],
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:1000',
             'meta_keywords' => 'nullable|string|max:1000',
@@ -45,6 +71,30 @@ class ServicePageController extends Controller
             'og_image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:5120',
             'schema_markup' => 'nullable|string',
         ]);
+
+        if ($pageSection === 'industries') {
+            $ogImage = $validated['og_image'] ?? null;
+            if ($request->hasFile('og_image_file')) {
+                $ogImage = $request->file('og_image_file')->store('industries/seo', 'public');
+            }
+
+            $industry = Industry::create([
+                'name' => $validated['title'],
+                'slug' => $validated['slug'],
+                'icon' => 'fa-solid fa-industry',
+                'sort_order' => (Industry::max('sort_order') ?? 0) + 1,
+                'is_published' => true,
+                'meta_title' => $validated['meta_title'] ?? null,
+                'meta_description' => $validated['meta_description'] ?? null,
+                'meta_keywords' => $validated['meta_keywords'] ?? null,
+                'og_image' => $ogImage,
+                'schema_markup' => $validated['schema_markup'] ?? null,
+            ]);
+
+            return redirect()
+                ->route('admin.industries.editor', $industry)
+                ->with('success', 'Industry page created with the industries layout. Add its sections in the visual editor.');
+        }
 
         if ($request->hasFile('og_image_file')) {
             $validated['og_image'] = $request->file('og_image_file')->store('services/seo', 'public');
@@ -58,7 +108,7 @@ class ServicePageController extends Controller
 
     public function edit(Service $service)
     {
-        $sectionOptions = self::PAGE_SECTIONS;
+        $sectionOptions = self::SERVICE_PAGE_SECTIONS;
         $isCreate = false;
 
         return view('admin.services.service-settings', compact('service', 'sectionOptions', 'isCreate'));
@@ -69,7 +119,7 @@ class ServicePageController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:200',
             'slug' => 'required|string|max:120|regex:/^[a-z0-9-]+$/|unique:services,slug,' . $service->id,
-            'page_section' => 'required|string|in:' . implode(',', array_keys(self::PAGE_SECTIONS)),
+            'page_section' => ['required', 'string', Rule::in(array_keys(self::SERVICE_PAGE_SECTIONS))],
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:1000',
             'meta_keywords' => 'nullable|string|max:1000',

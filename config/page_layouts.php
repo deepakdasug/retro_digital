@@ -56,4 +56,12 @@ return [
             ],
         ],
     ],
+    'insights' => [
+        'show' => 'services.layouts.service-default-layout',
+        'editor' => 'admin.services.service-editor',
+    ],
+    'others' => [
+        'show' => 'services.layouts.service-default-layout',
+        'editor' => 'admin.services.service-editor',
+    ],
 ];

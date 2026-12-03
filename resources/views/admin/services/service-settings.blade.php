@@ -98,7 +98,7 @@
         <div class="webpages-form-intro">
             <span class="seo-eyebrow">STEP 1 · PAGE DETAILS &amp; SEARCH ENGINE SETTINGS</span>
             <h2>{{ $isCreate ? 'Create a New Webpage' : 'Webpage Settings' }}</h2>
-            <p>Configure page identity, website section, and URL slug, then build and rearrange content components in the visual sections editor.</p>
+            <p>Choose the page type to select its URL and layout, then build and rearrange its content in the visual sections editor.</p>
         </div>
 
         @if($errors->any())
@@ -115,7 +115,7 @@
             </div>
             
             <div class="seo-settings-field">
-                <label for="page_section">Category *</label>
+                <label for="page_section">Page Type / Layout *</label>
                 <select id="page_section" name="page_section" required>
                     @foreach($sectionOptions as $key => $label)
                         <option value="{{ $key }}" @selected(old('page_section', $service->page_section ?: 'services') === $key)>{{ $label }}</option>
@@ -132,7 +132,7 @@
 
             <div class="seo-settings-field full seo-url-preview">
                 <label>Live URL Preview</label>
-                <code id="pageUrlPreview" style="font-size: 0.92rem; padding: 0.75rem 1rem;">/{{ old('page_section', $service->page_section ?: 'services') }}/{{ old('slug', $service->slug ?: 'your-page') }}</code>
+                <code id="pageUrlPreview" style="font-size: 0.92rem; padding: 0.75rem 1rem;">{{ old('page_section', $service->page_section ?: 'services') === 'industries' ? '/who-we-serve' : '/' . old('page_section', $service->page_section ?: 'services') }}/{{ old('slug', $service->slug ?: 'your-page') }}</code>
             </div>
 
             <div class="seo-settings-field full">
@@ -188,7 +188,8 @@ const slugInput = document.getElementById('slug');
 const urlPreview = document.getElementById('pageUrlPreview');
 function updatePageUrlPreview() {
     if (urlPreview && sectionInput && slugInput) {
-        urlPreview.textContent = `/${sectionInput.value}/${slugInput.value || 'your-page'}`;
+        const prefix = sectionInput.value === 'industries' ? '/who-we-serve' : `/${sectionInput.value}`;
+        urlPreview.textContent = `${prefix}/${slugInput.value || 'your-page'}`;
     }
 }
 sectionInput?.addEventListener('change', updatePageUrlPreview);

@@ -1216,16 +1216,11 @@
   8. TESTIMONIALS SECTION: Trusted by Businesses, Empowered by Results
   ========================================================================= --}}
   @php
-    if (!isset($testimonials) || $testimonials->isEmpty()) {
-      try {
-        $testimonials = \App\Models\Testimonial::latest()->get();
-      } catch (\Throwable $e) {
-        $testimonials = collect();
-      }
-    }
+    $testimonialCount = isset($testimonials) ? $testimonials->count() : 0;
+    $testimonialsCanMove = $testimonialCount >= 4;
   @endphp
 
-  @if($testimonials->count() >= 3)
+  @if($testimonialCount > 0)
     {{-- =========================================================================
     8. SOCIAL PROOF & CUSTOMER EXPERIENCES (2026 World-Class Showcase)
     ========================================================================= --}}
@@ -1269,8 +1264,8 @@
         </div>
 
         {{-- Marquee Showcase Stage & Manual Controls --}}
-        <div class="testi-marquee-stage" id="testiStage" data-anim="up">
-          <div class="testi-marquee-track" id="testiTrack">
+        <div class="testi-marquee-stage {{ $testimonialsCanMove ? '' : 'is-static' }}" id="testiStage" data-anim="up">
+          <div class="testi-marquee-track {{ $testimonialsCanMove ? '' : 'is-static' }}" id="testiTrack">
             @foreach($testimonials as $index => $t)
               @php
                 $rating = (float) $t->rating;
@@ -1361,24 +1356,28 @@
         </div>
 
         {{-- Interactive Navigation Controls --}}
-        <div class="testi-controls-bar">
-          <div class="ind-carousel-ctrls">
-            <button type="button" class="ind-nav-btn" id="testiPrevBtn" aria-label="Scroll testimonials left">
-              <i class="fa-solid fa-arrow-left"></i>
-            </button>
-            <div class="ind-nav-dots" id="testiNavDots">
-              <button type="button" class="ind-dot active" data-index="0" aria-label="Slide 1"></button>
-              <button type="button" class="ind-dot" data-index="1" aria-label="Slide 2"></button>
-              <button type="button" class="ind-dot" data-index="2" aria-label="Slide 3"></button>
+        @if($testimonialsCanMove)
+          <div class="testi-controls-bar">
+            <div class="ind-carousel-ctrls">
+              <button type="button" class="ind-nav-btn" id="testiPrevBtn" aria-label="Scroll testimonials left">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div class="ind-nav-dots" id="testiNavDots">
+                @foreach($testimonials as $index => $testimonial)
+                  <button type="button" class="ind-dot {{ $index === 0 ? 'active' : '' }}"
+                    data-index="{{ $index }}" aria-label="Slide {{ $index + 1 }}"></button>
+                @endforeach
+              </div>
+              <button type="button" class="ind-nav-btn" id="testiNextBtn" aria-label="Scroll testimonials right">
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
-            <button type="button" class="ind-nav-btn" id="testiNextBtn" aria-label="Scroll testimonials right">
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
           </div>
-        </div>
+        @endif
       </div>
     </section>
 
+    @if($testimonialsCanMove)
     <script>
       document.addEventListener('DOMContentLoaded', function () {
         const stage = document.getElementById('testiStage');
@@ -1441,6 +1440,7 @@
         });
       });
     </script>
+    @endif
   @endif
 
   {{-- =========================================================================

@@ -6,6 +6,7 @@ use Illuminate\Console\Command;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 use App\Models\BlogPost;
+use App\Models\Industry;
 use App\Models\Service;
 use App\Support\SeoCanonical;
 use Illuminate\Support\Str;
@@ -37,7 +38,11 @@ class GenerateSitemap extends Command
             $sitemap->add(Url::create($url)->setLastModificationDate($page->updated_at)->setPriority(0.75));
         });
 
-
+        Industry::published()->get()->each(function (Industry $industry) use ($sitemap): void {
+            $sitemap->add(Url::create(route('industries.show', ['slug' => $industry->slug]))
+                ->setLastModificationDate($industry->updated_at)
+                ->setPriority(0.75));
+        });
 
         BlogPost::where('is_published', true)->get()
             ->each(function (BlogPost $post) use ($sitemap): void {
