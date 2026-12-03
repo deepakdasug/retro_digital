@@ -519,7 +519,6 @@
   ========================================================================= --}}
   <section class="why-choose-section" id="why-choose-us">
     <div class="bento-container">
-      {{-- Pinned Scroll Track: Locks view on screen while cards change in exact place --}}
       <div class="why-scroll-pin-track" id="whyScrollTrack">
         <div class="why-pinned-viewport" id="whyPinnedViewport">
           <div class="bento-header" data-anim="down">
@@ -530,7 +529,7 @@
               for performance, velocity, and measurable growth.</p>
           </div>
 
-          {{-- The Cards Stage: Seamless Edge-Bleed Stacking Cards (Paytm Style) --}}
+          {{-- The Cards Stage --}}
           <div class="why-cards-stage" id="whyCardsStage">
             {{-- Card 1 --}}
             <div class="why-stack-card" data-index="0">
