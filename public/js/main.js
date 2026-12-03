@@ -725,7 +725,7 @@ function initRetrotech() {
       card0.style.opacity = op0.toFixed(3);
 
       // Card 1 physics (middle card)
-      const y1 = (1 - p1) * 105;
+      const y1 = (1 - p1) * 125;
       const scale1 = 1 - (p2 * 0.05);
       const op1 = p1 > 0 ? (1 - (p2 * 0.35)) : 0;
       card1.style.visibility = p1 > 0 ? 'visible' : 'hidden';
@@ -733,7 +733,7 @@ function initRetrotech() {
       card1.style.opacity = op1.toFixed(3);
 
       // Card 2 physics (top-most card)
-      const y2 = (1 - p2) * 105;
+      const y2 = (1 - p2) * 125;
       const op2 = p2 > 0 ? 1 : 0;
       card2.style.visibility = p2 > 0 ? 'visible' : 'hidden';
       card2.style.transform = `translate3d(0, ${y2.toFixed(2)}%, 0) scale(1)`;

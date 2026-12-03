@@ -543,11 +543,6 @@
                   <h3 class="wsc-title">
                     Experienced IT Professionals <span class="wsc-title-accent">Built for Scale</span>
                   </h3>
-                  <p class="wsc-desc">
-                    Battle-tested developers, system architects, and technology leads delivering mission-critical digital
-                    products using modern best practices and strict code quality standards.
-                  </p>
-
                   <div class="wsc-deliverables-grid">
                     <div class="wsc-deliv-item">
                       <i class="fa-solid fa-circle-check"></i>
@@ -607,11 +602,6 @@
                   <h3 class="wsc-title">
                     Customised Business Solutions <span class="wsc-title-accent">Engineered for You</span>
                   </h3>
-                  <p class="wsc-desc">
-                    We architect and develop tailored applications, web portals, software, and digital solutions
-                    engineered precisely around your specific business processes and operational goals.
-                  </p>
-
                   <div class="wsc-deliverables-grid">
                     <div class="wsc-deliv-item">
                       <i class="fa-solid fa-circle-check"></i>
@@ -671,11 +661,6 @@
                   <h3 class="wsc-title">
                     On-Time Project Delivery <span class="wsc-title-accent">&amp; Guaranteed SLAs</span>
                   </h3>
-                  <p class="wsc-desc">
-                    We leverage modern engineering workflows, automated CI/CD deployment pipelines, and live staging
-                    environments to guarantee predictable release schedules and contractual uptime SLAs.
-                  </p>
-
                   <div class="wsc-deliverables-grid">
                     <div class="wsc-deliv-item">
                       <i class="fa-solid fa-circle-check"></i>
