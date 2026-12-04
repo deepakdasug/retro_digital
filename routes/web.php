@@ -137,6 +137,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/industries/{industry}/edit', [AdminIndustryController::class, 'edit'])->name('admin.industries.edit')->middleware('permission:industries.edit');
     Route::put('/admin/industries/{industry}', [AdminIndustryController::class, 'update'])->name('admin.industries.update')->middleware('permission:industries.edit');
     Route::get('/admin/industries/{industry}/editor', [AdminIndustryController::class, 'editor'])->name('admin.industries.editor')->middleware('permission:industries.edit');
+    Route::match(['get', 'post'], '/admin/industries/{industry}/sections/preview/{type}', [AdminIndustryController::class, 'previewSection'])->name('admin.industries.sections.preview')->middleware('permission:industries.edit');
+    Route::post('/admin/industries/{industry}/sections', [AdminIndustryController::class, 'storeSection'])->name('admin.industries.sections.store')->middleware('permission:industries.edit');
     Route::post('/admin/industries/{industry}/save', [AdminIndustryController::class, 'savePage'])->name('admin.industries.save')->middleware('permission:industries.edit');
     Route::delete('/admin/industries/{industry}', [AdminIndustryController::class, 'destroy'])->name('admin.industries.destroy')->middleware('permission:industries.delete');
 });

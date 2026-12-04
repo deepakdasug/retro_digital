@@ -111,6 +111,7 @@ class IndustryController extends Controller
     public function show(string $slug)
     {
         $industry = Industry::published()
+            ->with(['sections' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
             ->where('slug', $slug)
             ->firstOrFail();
 

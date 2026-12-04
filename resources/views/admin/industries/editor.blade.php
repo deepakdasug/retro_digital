@@ -4,6 +4,7 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/industries.css') }}?v={{ filemtime(public_path('css/industries.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/service-page-vibrant.css') }}?v={{ filemtime(public_path('css/service-page-vibrant.css')) }}">
     <style>
         /* Keep hero preview compact inside admin editor without extra fixed-header clearance */
         .seo-editor-preview .ind-u-hero {
@@ -83,12 +84,12 @@
                 <span class="seo-eyebrow">Page 2 of 2 · Industry visual editor</span>
                 <h1>{{ $industry->name }}</h1>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-                <button id="toggle-all-sections" type="button" class="seo-toggle-all-btn"><i class="fa-solid fa-compress" aria-hidden="true"></i> <span>Collapse all</span></button>
-                <span class="seo-editor-section-count"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> {{ count($sectionsMeta) }} sections</span>
-            </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button id="toggle-all-sections" type="button" class="seo-toggle-all-btn"><i class="fa-solid fa-compress" aria-hidden="true"></i> <span>Collapse all</span></button>
+            <span class="seo-editor-section-count"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> {{ count($orderedTokens) }} sections</span>
         </div>
-        <p>Preview and edit every section of the shared <code>industries.layout</code> template below, then click Save page to publish changes to the database.</p>
+    </div>
+    <p>Edit the industry sections below, change their order, or add another reusable layout.</p>
         <div class="seo-editor-url">
             <span>Page URL</span>
             <code>/who-we-serve/{{ $industry->slug }}</code>
@@ -117,36 +118,46 @@
 
         <div class="seo-editor-stage">
             <div class="ind-page">
-                @foreach($sectionsMeta as $sectionKey => $sectionTitle)
-                    <section class="seo-editor-section" id="section-{{ $sectionKey }}">
-                        <div class="seo-editor-section-bar">
-                            <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> <span>Section {{ $loop->iteration }}</span> · {{ $sectionTitle }}</span>
-                            <div class="seo-editor-section-actions">
-                                <button class="seo-editor-collapse" type="button" data-toggle-section aria-expanded="true" aria-controls="section-content-{{ $sectionKey }}">
-                                    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i> <span>Collapse</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="seo-editor-section-content" id="section-content-{{ $sectionKey }}">
-                            <div class="seo-editor-preview">
-                                @include('industries._section', [
-                                    'industry' => $industry,
-                                    'sectionKey' => $sectionKey,
-                                    'heroImage' => $heroImage,
-                                    'introImage' => $introImage,
-                                    'spotlightImage' => $spotlightImage,
-                                    'features' => $features,
-                                    'reasons' => $reasons,
-                                    'faqs' => $faqs,
-                                    'isPreview' => true,
-                                ])
+                @php($totalSections = count($orderedTokens))
+                @foreach($orderedTokens as $index => $token)
+                    @php($position = $index + 1)
+                    @if(str_starts_with($token, 'builtin:'))
+                        @php($sectionKey = substr($token, strlen('builtin:')))
+                        @php($sectionTitle = $sectionsMeta[$sectionKey] ?? ucfirst($sectionKey))
+                        <section class="seo-editor-section" id="section-{{ $sectionKey }}" data-section-token="{{ $token }}">
+                            <div class="seo-editor-section-bar">
+                                <span><i class="fa-solid fa-grip-lines" aria-hidden="true"></i> <span data-section-position>Section {{ $position }}</span> · {{ $sectionTitle }}</span>
+                                <div class="seo-editor-section-actions">
+                                    <button class="seo-editor-collapse" type="button" data-toggle-section aria-expanded="true" aria-controls="section-content-{{ $sectionKey }}">
+                                        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i> <span>Collapse</span>
+                                    </button>
+                                </div>
                             </div>
 
-                            <details class="seo-editor-edit">
-                                <summary><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Edit this section</summary>
-                                <div class="seo-editor-fields">
-                                    @switch($sectionKey)
+                            <div class="seo-editor-section-content" id="section-content-{{ $sectionKey }}">
+                                <div class="seo-editor-preview">
+                                    @include('industries._section', [
+                                        'industry' => $industry,
+                                        'sectionKey' => $sectionKey,
+                                        'heroImage' => $heroImage,
+                                        'introImage' => $introImage,
+                                        'spotlightImage' => $spotlightImage,
+                                        'features' => $features,
+                                        'reasons' => $reasons,
+                                        'faqs' => $faqs,
+                                        'isPreview' => true,
+                                    ])
+                                </div>
+
+                                <details class="seo-editor-edit">
+                                    <summary><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Edit this section</summary>
+                                    <div class="seo-editor-fields">
+                                        <div class="seo-field seo-field-full">
+                                            <label for="section-order-{{ $sectionKey }}">Display order</label>
+                                            <input id="section-order-{{ $sectionKey }}" type="number" value="{{ $position }}" min="1" max="{{ $totalSections }}" data-section-order>
+                                            <small>Position 1–{{ $totalSections }}. Other sections shift to make room.</small>
+                                        </div>
+                                        @switch($sectionKey)
                                         @case('hero')
                                             <div class="seo-field">
                                                 <label for="hero_eyebrow">Eyebrow badge</label>
@@ -440,75 +451,76 @@
                                                 <input id="cta_whatsapp_link" name="cta_whatsapp_link" value="{{ old('cta_whatsapp_link', $industry->cta_whatsapp_link) }}" placeholder="https://wa.me/919910836538">
                                             </div>
                                             @break
-                                    @endswitch
+                                        @endswitch
+                                    </div>
+                                </details>
+                            </div>
+                        </section>
+                    @elseif(str_starts_with($token, 'section:'))
+                        @php($addedId = (int) substr($token, strlen('section:')))
+                        @php($addedSection = $sectionsById->get($addedId))
+                        @php($template = $addedSection ? ($templates[$addedSection->section_type] ?? null) : null)
+                        @continue(!$addedSection || !$template)
+                        @php($data = is_array($addedSection->content) ? $addedSection->content : [])
+                        <section class="seo-editor-section {{ $addedSection->is_active ? '' : 'is-hidden' }}" id="section-{{ $addedSection->id }}" data-section-token="{{ $token }}">
+                            <div class="seo-editor-section-bar">
+                                <span><i class="fa-solid fa-grip-lines" aria-hidden="true"></i> <span data-section-position>Section {{ $position }}</span> · {{ $template['name'] }}{{ $addedSection->is_active ? '' : ' · Hidden from visitors' }} <em data-pending-label hidden>· Marked for removal; not live until saved</em></span>
+                                <div class="seo-editor-section-actions">
+                                    <button class="seo-editor-collapse" type="button" data-toggle-section aria-expanded="true" aria-controls="section-content-{{ $addedSection->id }}"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i> <span>Collapse</span></button>
+                                    <button class="seo-editor-remove" type="button" data-remove-section="{{ $addedSection->id }}" aria-pressed="false"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Remove</button>
                                 </div>
-                            </details>
-                        </div>
-                    </section>
+                            </div>
+
+                            <div class="seo-editor-section-content" id="section-content-{{ $addedSection->id }}">
+                                <div class="seo-editor-preview">
+                                    <div class="seo-service-page">
+                                        @include('services.sections.service-section', ['data' => $data, 'section' => $addedSection, 'sectionType' => $addedSection->section_type])
+                                    </div>
+                                </div>
+
+                                <details class="seo-editor-edit">
+                                    <summary><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Edit this section</summary>
+                                    <div class="seo-editor-fields">
+                                        @include('admin.partials.reusable-section-fields', [
+                                            'section' => $addedSection,
+                                            'template' => $template,
+                                            'data' => $data,
+                                            'position' => $position,
+                                            'totalSections' => $totalSections,
+                                        ])
+                                    </div>
+                                </details>
+                            </div>
+                        </section>
+                    @endif
                 @endforeach
+                <section class="seo-editor-section seo-editor-insertion-preview" data-insertion-preview hidden>
+                    <div class="seo-editor-section-bar">
+                        <span><i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i> New section preview · Position <strong data-insertion-position></strong></span>
+                    </div>
+                    <div class="seo-editor-preview seo-service-page" data-insertion-content>
+                        <p class="seo-editor-insertion-empty">Choose a layout, then select Preview layout to see it here.</p>
+                    </div>
+                </section>
             </div>
         </div>
     </form>
+
+    @include('admin.partials.add-section-card', [
+        'storeUrl' => route('admin.industries.sections.store', $industry),
+        'previewUrl' => route('admin.industries.sections.preview', ['industry' => $industry, 'type' => '__template__']),
+        'templates' => $templates,
+        'newSectionPosition' => count($orderedTokens) + 1,
+    ])
 </main>
 @endif
 @endsection
 
 @push('scripts')
-<script>
-document.querySelectorAll('[data-repeater]').forEach((group) => {
-    const list = group.querySelector('.seo-repeater-items');
-    const template = group.querySelector('[data-repeater-template]');
-    let nextIndex = list?.querySelectorAll('.seo-repeater-item').length || 0;
-
-    group.querySelector('[data-add-item]')?.addEventListener('click', () => {
-        if (!list || !template) return;
-        list.insertAdjacentHTML('beforeend', template.innerHTML.replaceAll('__INDEX__', nextIndex++));
-    });
-
-    group.addEventListener('click', (event) => {
-        if (event.target.closest('[data-remove-item]')) {
-            event.target.closest('.seo-repeater-item')?.remove();
-        }
-    });
-});
-
-document.querySelectorAll('[data-toggle-section]').forEach((button) => {
-    button.addEventListener('click', () => {
-        const section = button.closest('.seo-editor-section');
-        const collapsed = section?.classList.toggle('is-collapsed');
-        button.setAttribute('aria-expanded', String(!collapsed));
-        button.querySelector('span').textContent = collapsed ? 'Expand' : 'Collapse';
-        button.querySelector('i').className = collapsed ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-up';
-    });
-});
-
-const toggleAllBtn = document.getElementById('toggle-all-sections');
-if (toggleAllBtn) {
-    let allCollapsed = false;
-    toggleAllBtn.addEventListener('click', () => {
-        allCollapsed = !allCollapsed;
-        document.querySelectorAll('.seo-editor-section').forEach((sec) => {
-            sec.classList.toggle('is-collapsed', allCollapsed);
-            const btn = sec.querySelector('[data-toggle-section]');
-            if (btn) {
-                btn.setAttribute('aria-expanded', String(!allCollapsed));
-                const span = btn.querySelector('span');
-                if (span) span.textContent = allCollapsed ? 'Expand' : 'Collapse';
-                const icon = btn.querySelector('i');
-                if (icon) icon.className = allCollapsed ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-up';
-            }
-        });
-        toggleAllBtn.innerHTML = allCollapsed
-            ? '<i class="fa-solid fa-expand" aria-hidden="true"></i> <span>Expand all</span>'
-            : '<i class="fa-solid fa-compress" aria-hidden="true"></i> <span>Collapse all</span>';
-    });
-}
-
-const savePageForm = document.getElementById('save-page-form');
-savePageForm?.addEventListener('submit', () => {
-    const saveStatus = savePageForm.querySelector('[data-save-status]');
-    if (saveStatus) saveStatus.textContent = 'Saving your page…';
-});
-</script>
+@include('admin.partials.reusable-section-editor-scripts', [
+    'stageContainerSelector' => '.seo-editor-stage .ind-page',
+    'uploadMediaUrl' => route('admin.webpages.upload_media'),
+    'hasExistingFaq' => false,
+])
 <script src="{{ asset('js/industries.js') }}?v={{ filemtime(public_path('js/industries.js')) }}"></script>
 @endpush
