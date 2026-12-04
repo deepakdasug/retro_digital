@@ -40,11 +40,21 @@
         <p>Edit the page sections below, change their order, or add another reusable layout.</p>
         <div class="seo-editor-url"><span>Page URL</span><code>/{{ $service->page_section }}/{{ $service->slug }}</code></div>
         @if($service->page_section === 'services')
-            <details class="seo-editor-live-page">
-                <summary>Preview the saved page</summary>
-                <iframe src="{{ route('webpages.show', ['section' => $service->page_section, 'slug' => $service->slug]) }}"
-                    title="Saved {{ $service->title }} page" loading="lazy"></iframe>
-            </details>
+            <button type="button" class="seo-section-preview-button seo-editor-live-page-trigger" data-open-saved-page-preview>
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview the saved page
+            </button>
+            <dialog class="seo-section-preview-dialog seo-saved-page-dialog" data-saved-page-preview aria-label="Saved page preview">
+                <div class="seo-section-preview-dialog-header">
+                    <button type="button" class="seo-section-preview-close" data-close-saved-page-preview aria-label="Close saved page preview">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="seo-section-preview-dialog-content seo-saved-page-preview-content">
+                    <iframe data-saved-page-preview-frame
+                        data-src="{{ route('webpages.show', ['section' => $service->page_section, 'slug' => $service->slug]) }}"
+                        title="Saved {{ $service->title }} page" loading="lazy"></iframe>
+                </div>
+            </dialog>
         @endif
     </div>
     @if(session('success'))<div class="seo-editor-flash seo-editor-content" role="status" aria-live="polite">{{ session('success') }}</div>@endif

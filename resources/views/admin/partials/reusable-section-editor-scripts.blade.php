@@ -41,7 +41,20 @@ const hasExistingFaq = @json((bool) ($hasExistingFaq ?? false));
 const sectionPreviewButton = document.querySelector('[data-preview-section]');
 const insertionPreview = document.querySelector('[data-insertion-preview]');
 const insertionPreviewContent = insertionPreview?.querySelector('[data-insertion-content]');
+const sectionPreviewDialog = document.querySelector('[data-section-preview-modal]');
+const sectionPreviewDialogContent = sectionPreviewDialog?.querySelector('[data-section-preview-content]');
+const sectionPreviewDialogTitle = sectionPreviewDialog?.querySelector('[data-section-preview-title]');
+const sectionPreviewDialogPosition = sectionPreviewDialog?.querySelector('[data-section-preview-position]');
+let sectionPreviewRequestId = 0;
 let sectionFieldId = 0;
+
+const updatePreviewDialogPosition = () => {
+    if (sectionPreviewDialog?.open && sectionPreviewDialogPosition) {
+        sectionPreviewDialogPosition.textContent = `Insert at position ${sectionPositionInput?.value || '1'}`;
+    }
+};
+sectionPositionInput?.addEventListener('input', updatePreviewDialogPosition);
+sectionPositionInput?.addEventListener('change', updatePreviewDialogPosition);
 
 const customPresets = {
     hero: {
@@ -862,6 +875,8 @@ const renderSectionFields = (fields, defaults) => {
 
 sectionTypeSelect?.addEventListener('change', async () => {
     const type = sectionTypeSelect.value;
+    sectionPreviewRequestId++;
+    if (sectionPreviewDialog?.open) sectionPreviewDialog.close();
     sectionFieldsContainer.replaceChildren();
     sectionFieldsContainer.hidden = !type;
     sectionFieldsContainer.textContent = type ? 'Loading fields…' : '';
@@ -901,10 +916,15 @@ sectionTypeSelect?.addEventListener('change', async () => {
 
 sectionPreviewButton?.addEventListener('click', async () => {
     const selectedType = sectionTypeSelect?.value;
-    if (!selectedType || !insertionPreview || !insertionPreviewContent) return;
+    if (!selectedType || !sectionPreviewDialog || !sectionPreviewDialogContent) return;
 
-    insertionPreview.hidden = false;
-    insertionPreviewContent.textContent = 'Loading preview…';
+    const requestId = ++sectionPreviewRequestId;
+    const selectedLabel = sectionTypeSelect.selectedOptions[0]?.textContent?.trim() || 'Section';
+    sectionPreviewDialogTitle.textContent = `${selectedLabel} preview`;
+    sectionPreviewDialogPosition.textContent = `Insert at position ${sectionPositionInput?.value || '1'}`;
+    sectionPreviewDialogContent.textContent = 'Loading preview…';
+    if (!sectionPreviewDialog.open) sectionPreviewDialog.showModal();
+    sectionPreviewButton.disabled = true;
     placeInsertionPreview();
 
     try {
@@ -916,12 +936,46 @@ sectionPreviewButton?.addEventListener('click', async () => {
         });
         if (!response.ok) throw new Error('Preview could not be loaded.');
         const result = await response.json();
-        insertionPreview.querySelector('[data-insertion-position]').textContent = sectionPositionInput?.value || '1';
-        insertionPreviewContent.innerHTML = result.html;
-        insertionPreview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (requestId !== sectionPreviewRequestId || sectionTypeSelect.value !== selectedType) return;
+        sectionPreviewDialogPosition.textContent = `Insert at position ${sectionPositionInput?.value || '1'}`;
+        sectionPreviewDialogContent.innerHTML = result.html;
+        if (insertionPreview) {
+            insertionPreview.querySelector('[data-insertion-position]').textContent = sectionPositionInput?.value || '1';
+            insertionPreviewContent.innerHTML = '<p class="seo-editor-insertion-empty">The section preview is open in the preview window.</p>';
+        }
     } catch (error) {
-        insertionPreviewContent.textContent = 'Preview could not be loaded. Please try again.';
+        if (requestId === sectionPreviewRequestId) {
+            sectionPreviewDialogContent.textContent = 'Preview could not be loaded. Please try again.';
+        }
+    } finally {
+        if (requestId === sectionPreviewRequestId) sectionPreviewButton.disabled = false;
     }
+});
+
+sectionPreviewDialog?.querySelector('[data-close-section-preview]')?.addEventListener('click', () => {
+    sectionPreviewDialog.close();
+});
+sectionPreviewDialog?.addEventListener('click', (event) => {
+    if (event.target === sectionPreviewDialog) sectionPreviewDialog.close();
+});
+
+const savedPagePreviewDialog = document.querySelector('[data-saved-page-preview]');
+const savedPagePreviewFrame = savedPagePreviewDialog?.querySelector('[data-saved-page-preview-frame]');
+document.querySelector('[data-open-saved-page-preview]')?.addEventListener('click', () => {
+    if (!savedPagePreviewDialog || !savedPagePreviewFrame) return;
+    if (!savedPagePreviewFrame.hasAttribute('src')) {
+        savedPagePreviewFrame.src = savedPagePreviewFrame.dataset.src;
+    }
+    savedPagePreviewDialog.showModal();
+});
+savedPagePreviewDialog?.querySelector('[data-close-saved-page-preview]')?.addEventListener('click', () => {
+    savedPagePreviewDialog.close();
+});
+savedPagePreviewDialog?.addEventListener('click', (event) => {
+    if (event.target === savedPagePreviewDialog) savedPagePreviewDialog.close();
+});
+savedPagePreviewDialog?.addEventListener('close', () => {
+    savedPagePreviewFrame?.removeAttribute('src');
 });
 
 const savePageForm = document.getElementById('save-page-form');

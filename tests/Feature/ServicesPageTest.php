@@ -46,7 +46,12 @@ class ServicesPageTest extends TestCase
             'slug' => 'custom-service',
             'page_section' => 'services',
         ]);
-        $serviceResponse->assertRedirect(route('admin.webpages.editor', Service::where('slug', 'custom-service')->firstOrFail()));
+        $service = Service::where('slug', 'custom-service')->firstOrFail();
+        $serviceResponse->assertRedirect(route('admin.webpages.editor', $service));
+        $this->get(route('admin.webpages.edit', $service))
+            ->assertOk()
+            ->assertSee('id="og_image_file" type="file"', false)
+            ->assertSee('accept="image/jpeg,image/png,image/webp,image/gif"', false);
 
         $this->assertSame('services.layouts.service-default-layout', config('page_layouts.others.show'));
     }

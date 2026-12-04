@@ -36,6 +36,9 @@ class SectionLibraryTest extends TestCase
         $response->assertSee('value="hero"', false);
         $response->assertSee('title="Open a service page with a headline and CTA."', false);
         $response->assertSee('data-layout-recommendation', false);
+        $response->assertSee('data-section-preview-modal', false);
+        $response->assertSee('data-open-saved-page-preview', false);
+        $response->assertSee('data-saved-page-preview-frame', false);
     }
 
     public function test_industry_editor_exposes_library_layouts_and_industry_hero_only(): void
@@ -55,6 +58,7 @@ class SectionLibraryTest extends TestCase
         }
         $response->assertDontSee('value="hero"', false);
         $response->assertSee('title="Open an industry landing page."', false);
+        $response->assertSee('data-section-preview-modal', false);
     }
 
     public function test_every_library_layout_previews_and_stores_on_service_pages(): void

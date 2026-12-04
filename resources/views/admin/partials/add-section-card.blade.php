@@ -36,4 +36,18 @@
             </div>
         </form>
     </section>
+    <dialog class="seo-section-preview-dialog" data-section-preview-modal aria-labelledby="section-preview-title">
+        <div class="seo-section-preview-dialog-header">
+            <div>
+                <h2 id="section-preview-title" data-section-preview-title>Section preview</h2>
+                <p data-section-preview-position></p>
+            </div>
+            <button type="button" class="seo-section-preview-close" data-close-section-preview aria-label="Close preview">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="seo-section-preview-dialog-content" data-section-preview-content aria-live="polite">
+            <p class="seo-editor-insertion-empty">Choose a layout, fill its fields, then preview it here.</p>
+        </div>
+    </dialog>
 </div>
