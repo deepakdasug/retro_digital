@@ -116,6 +116,7 @@ class BlogEditorTest extends TestCase
 
     public function test_admin_can_create_blog_post_with_rich_content(): void
     {
+        config(['seo.indexable_hosts' => ['localhost', 'retrotechdigital.com', 'www.retrotechdigital.com']]);
         $admin = $this->createAdminUser();
 
         $richHtml = '<h2>The Future of IT Asset Management</h2>'
@@ -266,6 +267,7 @@ class BlogEditorTest extends TestCase
 
     public function test_saved_draft_can_be_previewed_from_dashboard_without_becoming_public(): void
     {
+        config(['seo.indexable_hosts' => ['localhost', 'retrotechdigital.com', 'www.retrotechdigital.com']]);
         $admin = $this->createAdminUser();
         $this->actingAs($admin)->post(route('admin.blog.store'), [
             'title' => 'Previewable Draft',

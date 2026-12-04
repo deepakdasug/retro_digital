@@ -9,6 +9,7 @@ use App\Models\BlogPost;
 use App\Models\Industry;
 use App\Models\Service;
 use App\Support\SeoCanonical;
+use App\Support\SeoIndexing;
 use Illuminate\Support\Str;
 
 class GenerateSitemap extends Command
@@ -18,6 +19,16 @@ class GenerateSitemap extends Command
 
     public function handle(): void
     {
+        $path = $this->option('path') ?: storage_path('app/sitemap.xml');
+        $appHost = parse_url((string) config('app.url'), PHP_URL_HOST);
+
+        if (SeoIndexing::shouldNoindex(is_string($appHost) ? $appHost : null)) {
+            Sitemap::create()->writeToFile($path);
+            $this->info('An empty sitemap was generated because indexing is disabled for this host.');
+
+            return;
+        }
+
         $sitemap = Sitemap::create();
 
         foreach ([
@@ -61,7 +72,6 @@ class GenerateSitemap extends Command
                     ->setPriority(0.6));
             });
 
-        $path = $this->option('path') ?: public_path('sitemap.xml');
         $sitemap->writeToFile($path);
 
         $this->info('Sitemap generated successfully at: ' . $path);

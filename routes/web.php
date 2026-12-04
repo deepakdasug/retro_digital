@@ -16,12 +16,42 @@ use App\Http\Controllers\Admin\WebPageController as AdminWebPageController;
 use App\Http\Controllers\IndustryController;
 use App\Http\Controllers\Admin\IndustryController as AdminIndustryController;
 use App\Http\Controllers\Admin\IndustrySectionController;
+use App\Support\SeoIndexing;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 
 /*
 |--------------------------------------------------------------------------
 | 1. PUBLIC WEBSITE ROUTES (No login required)
 |--------------------------------------------------------------------------
 */
+
+Route::get('/robots.txt', function (Request $request) {
+    $rules = SeoIndexing::shouldNoindex($request->getHost())
+        ? "User-agent: *\nDisallow: /\n"
+        : "User-agent: *\nDisallow: /admin/\nSitemap: {$request->getSchemeAndHttpHost()}/sitemap.xml\n";
+
+    return response($rules, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+})->name('robots');
+
+Route::get('/sitemap.xml', function (Request $request) {
+    if (SeoIndexing::shouldNoindex($request->getHost())) {
+        return response(
+            '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>',
+            200,
+            ['Content-Type' => 'application/xml; charset=UTF-8']
+        );
+    }
+
+    $path = storage_path('app/sitemap.xml');
+    if (! is_file($path)) {
+        Artisan::call('sitemap:generate');
+    }
+
+    abort_unless(is_file($path), 404);
+
+    return response()->file($path, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
 
 Route::get('/', function () {
     $testimonials = \App\Models\Testimonial::latest()->get();

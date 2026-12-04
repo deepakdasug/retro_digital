@@ -4,10 +4,16 @@
   $seoBaseUrl = rtrim(config('app.url'), '/');
   $seoPath = trim(request()->path(), '/');
   $defaultCanonical = $seoBaseUrl . '/' . ($seoPath === '' ? '' : $seoPath);
-  $defaultRobots = request()->routeIs('admin.*')
-      || request()->is('login', 'register', 'forgot-password', 'reset-password/*', 'two-factor-challenge')
-      ? 'noindex, nofollow'
-      : 'index, follow, max-image-preview:large';
+  $seoNoindex = \App\Support\SeoIndexing::shouldNoindex(request()->getHost());
+  $defaultRobots = $seoNoindex
+      ? 'noindex, nofollow, noarchive, nosnippet'
+      : (request()->routeIs('admin.*')
+          || request()->is('login', 'register', 'forgot-password', 'reset-password/*', 'two-factor-challenge')
+          ? 'noindex, nofollow'
+          : 'index, follow, max-image-preview:large');
+  $robotsMeta = $seoNoindex
+      ? $defaultRobots
+      : $__env->yieldContent('robots', $defaultRobots);
   $seoGraph = [
     '@context' => 'https://schema.org',
     '@graph' => [
@@ -41,7 +47,7 @@
   <title>@yield('title', 'Retrotech Digital | 360° IT, Software & Digital Solutions')</title>
   <meta name="description" content="@yield('description', 'Retrotech Digital delivers enterprise web development, mobile apps, custom SaaS architecture, and automated WhatsApp marketing engines.')">
   @hasSection('keywords')<meta name="keywords" content="@yield('keywords')">@endif
-  <meta name="robots" content="@yield('robots', $defaultRobots)">
+  <meta name="robots" content="{{ $robotsMeta }}">
   <link rel="canonical" href="@yield('canonical', $defaultCanonical)">
 
   {{-- Open Graph / Facebook / LinkedIn / WhatsApp --}}

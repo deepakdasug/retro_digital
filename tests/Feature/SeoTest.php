@@ -15,9 +15,29 @@ class SeoTest extends TestCase
 
     public function test_dynamic_pages_emit_indexing_directives_and_safe_canonicals(): void
     {
+        config(['seo.indexable_hosts' => ['localhost', 'retrotechdigital.com', 'www.retrotechdigital.com']]);
+
         $legalResponse = $this->get(route('privacy-policy'));
         $legalResponse->assertOk();
         $legalResponse->assertSee('<meta name="robots" content="noindex, follow">', false);
+    }
+
+    public function test_unapproved_preview_host_is_blocked_from_search_indexing(): void
+    {
+        $page = $this->get('https://preview.retrotechdigital.com/');
+        $page->assertOk();
+        $page->assertHeader('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
+        $page->assertSee('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">', false);
+
+        $robots = $this->get('https://preview.retrotechdigital.com/robots.txt');
+        $robots->assertOk();
+        $robots->assertSee("Disallow: /\n", false);
+        $robots->assertDontSee('Sitemap:');
+
+        $sitemap = $this->get('https://preview.retrotechdigital.com/sitemap.xml');
+        $sitemap->assertOk();
+        $sitemap->assertSee('<urlset', false);
+        $sitemap->assertDontSee('<loc>', false);
     }
 
     public function test_canonical_urls_reject_http_variants_and_query_strings(): void
@@ -106,6 +126,26 @@ class SeoTest extends TestCase
             }
             URL::forceRootUrl(null);
             URL::forceScheme(null);
+        }
+    }
+
+    public function test_sitemap_generation_is_empty_for_an_unapproved_host(): void
+    {
+        config(['app.url' => 'https://preview.retrotechdigital.com']);
+
+        $path = tempnam(sys_get_temp_dir(), 'seo-empty-sitemap-');
+        try {
+            $this->assertNotFalse($path);
+            Artisan::call('sitemap:generate', ['--path' => $path]);
+            $sitemap = file_get_contents($path);
+
+            $this->assertIsString($sitemap);
+            $this->assertStringContainsString('<urlset', $sitemap);
+            $this->assertStringNotContainsString('<loc>', $sitemap);
+        } finally {
+            if (is_string($path) && file_exists($path)) {
+                unlink($path);
+            }
         }
     }
 }
