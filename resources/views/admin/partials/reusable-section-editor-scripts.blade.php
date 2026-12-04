@@ -1,4 +1,20 @@
 <script>
+document.querySelectorAll('[data-layout-select]').forEach((select) => {
+    const recommendation = document.getElementById(select.getAttribute('aria-describedby'));
+    const updateRecommendation = (option = select.selectedOptions[0]) => {
+        if (recommendation) {
+            recommendation.textContent = option?.dataset.recommendation || 'Hover over a layout for a quick recommendation.';
+        }
+    };
+
+    select.addEventListener('change', () => updateRecommendation());
+    select.addEventListener('input', () => updateRecommendation());
+    select.addEventListener('focus', () => updateRecommendation());
+    select.addEventListener('mouseover', (event) => {
+        if (event.target instanceof HTMLOptionElement) updateRecommendation(event.target);
+    });
+});
+
 document.querySelectorAll('[data-repeater]').forEach((group) => {
     const list = group.querySelector('.seo-repeater-items');
     const template = group.querySelector('[data-repeater-template]');

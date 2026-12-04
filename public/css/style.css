@@ -14035,3 +14035,97 @@ body.home-page .home-blog-card-pro.is-compact .hbcp-meta-row {
     max-width: 18rem;
   }
 }
+
+/* ==========================================================================
+   SECTION LIBRARY: REUSABLE HOME & INDUSTRY PATTERN LAYOUTS
+   Scoped under .section-library so the live home page is never affected.
+   ========================================================================== */
+.section-library {
+  position: relative;
+}
+
+.section-library .pillar-tile-item {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.home-pillars-section {
+  position: relative;
+  padding: 2.75rem 1.5rem 2.75rem;
+  background: var(--theme-page-bg, #f8faf8);
+}
+
+.section-library-head {
+  margin-bottom: 2.25rem;
+}
+
+.section-library-mosaic {
+  margin: 0 auto;
+  max-width: 980px;
+}
+
+.section-library-media-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 220px;
+  height: 100%;
+  background: linear-gradient(145deg, #e7f1eb 0%, #d8ecdd 100%);
+  color: var(--theme-green-brand, #2f6f46);
+  font-size: 2rem;
+}
+
+.hbcp-img-wrap .section-library-media-fallback {
+  min-height: 0;
+}
+
+.wsc-img-backdrop .section-library-media-fallback {
+  min-height: 100%;
+}
+
+.section-library-trust {
+  padding-top: 2.75rem;
+}
+
+.section-library-comparison {
+  position: relative;
+  padding: 2.75rem 1.5rem;
+  background: var(--theme-page-bg, #f8faf8);
+}
+
+.section-library-comparison .rvs-section-heading {
+  white-space: normal;
+}
+
+.section-library-comparison .retrotech-vs-agency-card {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.section-library-blog {
+  padding-top: 2.75rem;
+}
+
+.section-library-industry .ind-u-intro,
+.section-library-industry .ind-u-reasons,
+.section-library-industry .ind-u-hero {
+  scroll-margin-top: 0;
+}
+
+.section-library-faq {
+  padding-top: 2.75rem;
+}
+
+@media (max-width: 991px) {
+  .section-library .faq-split-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .section-library .faq-help-desk {
+    position: static;
+  }
+}
+

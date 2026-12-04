@@ -12,12 +12,14 @@
             <div class="seo-add-section-control-row seo-add-section-top-row">
                 <div class="seo-add-section-layout">
                     <label for="add-section-type">Section layout</label>
-                    <select id="add-section-type" name="section_type" required>
+                    <select id="add-section-type" name="section_type" data-layout-select aria-describedby="add-section-layout-recommendation" required>
                         <option value="" selected disabled>Choose a reusable section layout</option>
                         @foreach($templates as $type => $template)
-                            <option value="{{ $type }}">{{ str_replace(['SEO — ', 'SEO - '], '', $template['name']) }}</option>
+                            @continue(!in_array($templateContext ?? 'services', $template['contexts'] ?? ['services', 'industries'], true))
+                            <option value="{{ $type }}" title="{{ $template['recommendation'] ?? 'Use this layout for a focused page section.' }}" data-recommendation="{{ $template['recommendation'] ?? 'Use this layout for a focused page section.' }}">{{ str_replace(['SEO — ', 'SEO - '], '', $template['name']) }}</option>
                         @endforeach
                     </select>
+                    <small id="add-section-layout-recommendation" class="seo-add-section-recommendation" data-layout-recommendation aria-live="polite">Hover over a layout for a quick recommendation.</small>
                 </div>
                 <button class="seo-section-preview-button seo-add-section-preview-button" type="button" data-preview-section data-preview-url="{{ $previewUrl }}" disabled>Preview layout</button>
             </div>

@@ -510,6 +510,7 @@
         'storeUrl' => route('admin.industries.sections.store', $industry),
         'previewUrl' => route('admin.industries.sections.preview', ['industry' => $industry, 'type' => '__template__']),
         'templates' => $templates,
+        'templateContext' => 'industries',
         'newSectionPosition' => count($orderedTokens) + 1,
     ])
 </main>

@@ -114,6 +114,7 @@
         'storeUrl' => route('admin.webpages.sections.store', $service),
         'previewUrl' => route('admin.webpages.sections.preview', ['service' => $service, 'type' => '__template__']),
         'templates' => $templates,
+        'templateContext' => 'services',
         'newSectionPosition' => $service->sections->count() + 1,
     ])
 </main>

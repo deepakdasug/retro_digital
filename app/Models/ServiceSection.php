@@ -36,7 +36,9 @@ class ServiceSection extends Model
 
     public static function excludedLayoutTypes(string $pageSection): array
     {
-        return $pageSection === 'services' ? ['seo_proof', 'seo_technical'] : [];
+        return $pageSection === 'services'
+            ? ['seo_proof', 'seo_technical', 'industry_hero']
+            : ['industry_hero'];
     }
 
     public function scopeForPageLayout(Builder $query, string $pageSection): Builder

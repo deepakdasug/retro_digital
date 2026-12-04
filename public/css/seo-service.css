@@ -44,7 +44,7 @@ body.seo-editor-layout{--seo-green:#218847;--seo-forest:#153a24;--seo-soft:#eff8
 .seo-editor-edit{border-top:0;background:#f8fbf8}.seo-editor-edit summary{background:#eff7f0;color:#176b35}.seo-editor-edit[open] summary{border-bottom:2px solid #d5e7d8}
 .seo-add-section form{grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);align-items:start;gap:20px 24px}
 .seo-add-section-layout{grid-column:1;display:flex;flex-direction:column;gap:8px}.seo-add-section-layout>label,.seo-add-section-order>label{color:#173d25;font-size:.88rem;font-weight:800;line-height:1.35}
-.seo-add-section-layout>select{width:100%;min-height:48px;padding:11px 14px;border:1px solid #91bf9a;border-radius:10px;background:#fff;color:#173d25;font:650 .95rem Inter,Arial,sans-serif}
+.seo-add-section-layout>select{width:100%;min-height:48px;padding:11px 14px;border:1px solid #91bf9a;border-radius:10px;background:#fff;color:#173d25;font:650 .95rem Inter,Arial,sans-serif}.seo-add-section-recommendation{min-height:1.35em;color:#58705d;font-size:.78rem;line-height:1.4}
 .seo-add-section-order{grid-column:2;display:flex;flex-direction:column;gap:8px}.seo-add-section-order input{min-height:48px;border-color:#91bf9a;border-radius:10px;padding:11px 14px;font-size:.95rem}.seo-add-section-order small{min-height:1.4em;color:#58705d;font-size:.77rem}
 .seo-add-section-fields:not([hidden]){grid-column:1/-1;grid-row:auto;margin:0;padding:22px;border:1px solid #bddbc2;border-radius:12px;background:#fff}
 .seo-add-section-actions{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding-top:4px;border-top:1px solid #cfe2d2}.seo-add-section-actions button{min-height:46px;padding:11px 18px;border-radius:10px}
