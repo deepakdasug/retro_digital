@@ -54,7 +54,7 @@
                             
                             <!-- Rating -->
                             <td>
-                                <span class="admin-status-badge" style="background-color: #fff7ed; color: #ea580c; border-color: #fed7aa;">
+                                <span class="admin-status-badge" style="background-color: #dcfce7; color: #047857; border-color: #86efac;">
                                     <i class="fa-solid fa-star" style="font-size: 0.75rem;"></i> {{ number_format($testimonial->rating, 1) }} / 5
                                 </span>
                             </td>

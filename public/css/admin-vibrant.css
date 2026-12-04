@@ -1,0 +1,935 @@
+/* ==========================================================================
+   Retrotech Admin — Vibrant Green Workspace Theme
+   Loaded only on admin screens (layouts.admin). Single-hue palette:
+   deep forest -> emerald -> bright green -> mint. No other hues.
+   ========================================================================== */
+
+.admin-dashboard-page {
+  --av-ink: #052e1b;
+  --av-forest: #064e3b;
+  --av-emerald: #10b981;
+  --av-emerald-deep: #047857;
+  --av-green: #16a34a;
+  --av-green-bright: #22c55e;
+  --av-mint: #6ee7b7;
+  --av-mint-soft: #d1fae5;
+  --av-line: rgba(6, 95, 70, 0.14);
+  --av-line-strong: rgba(6, 95, 70, 0.26);
+  --av-glow: 0 18px 46px -26px rgba(4, 120, 87, 0.6);
+
+  background:
+    radial-gradient(1150px 640px at -6% -12%, rgba(16, 185, 129, 0.2), transparent 62%),
+    radial-gradient(880px 540px at 104% -6%, rgba(4, 120, 87, 0.14), transparent 60%),
+    radial-gradient(920px 580px at 52% 112%, rgba(34, 197, 94, 0.16), transparent 64%),
+    linear-gradient(180deg, #f5fbf6 0%, #eef8f1 44%, #f6fbf3 100%);
+}
+
+/* ---------------------------------------------------------------- Sidebar */
+.admin-dashboard-page .admin-sidebar {
+  position: sticky;
+  border: 1px solid var(--av-line);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f7fdf9 58%, #effaf2 100%);
+  box-shadow:
+    0 26px 60px -34px rgba(4, 120, 87, 0.5),
+    inset 0 1px 0 #ffffff;
+  overflow: hidden;
+}
+
+.admin-dashboard-page .admin-sidebar::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--av-emerald-deep), var(--av-green-bright) 55%, var(--av-mint));
+}
+
+.admin-dashboard-page .admin-brand {
+  margin-bottom: 1.1rem;
+}
+
+.admin-dashboard-page .admin-sidebar-caption {
+  color: #5f8a6f;
+  letter-spacing: 0.16em;
+}
+
+.admin-dashboard-page .admin-sidebar-link {
+  border-radius: 12px;
+  color: #4f6b5b;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-dashboard-page .admin-sidebar-link>i,
+.admin-dashboard-page .admin-sidebar-link>svg {
+  color: #75907e;
+  transition: color 0.2s ease, stroke 0.2s ease, transform 0.2s ease;
+}
+
+.admin-dashboard-page .admin-sidebar-link:not(.is-active):hover {
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.12), rgba(34, 197, 94, 0.12));
+  color: var(--av-emerald-deep);
+  transform: translateX(3px);
+}
+
+.admin-dashboard-page .admin-sidebar-link:not(.is-active):hover>i {
+  color: var(--av-emerald-deep);
+  transform: scale(1.08);
+}
+
+.admin-dashboard-page .admin-sidebar-link:not(.is-active):hover>svg {
+  stroke: var(--av-emerald-deep);
+}
+
+.admin-dashboard-page .admin-sidebar-link.is-active {
+  background: linear-gradient(120deg, #064e3b 0%, #059669 48%, #22c55e 100%);
+  color: #ffffff;
+  font-weight: 750;
+  box-shadow:
+    0 14px 26px -12px rgba(16, 185, 129, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.admin-dashboard-page .admin-sidebar-link.is-active>i {
+  color: #ffffff;
+}
+
+.admin-dashboard-page .admin-sidebar-link.is-active>svg {
+  stroke: #ffffff;
+}
+
+.admin-dashboard-page .admin-sidebar-link.is-active b {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.admin-dashboard-page .admin-sidebar-nav {
+  scrollbar-color: #a7d8b8 transparent;
+}
+
+.admin-dashboard-page .admin-sidebar-nav::-webkit-scrollbar-thumb {
+  background: #a7d8b8;
+}
+
+.admin-dashboard-page .admin-sidebar-bottom {
+  border-top-color: rgba(6, 95, 70, 0.1);
+  background: transparent;
+}
+
+.admin-dashboard-page .admin-sidebar-bottom>a {
+  border-radius: 10px;
+  color: #4f6b5b;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-dashboard-page .admin-sidebar-bottom>a:hover {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--av-emerald-deep);
+}
+
+.admin-dashboard-page .admin-sidebar-user {
+  border-top-color: rgba(6, 95, 70, 0.1);
+}
+
+.admin-dashboard-page .admin-user-avatar,
+.admin-dashboard-page .admin-topbar-avatar {
+  background: linear-gradient(135deg, #047857 0%, #10b981 52%, #4ade80 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -8px rgba(16, 185, 129, 0.9);
+}
+
+.admin-dashboard-page .admin-sidebar-collapse-btn {
+  border-color: var(--av-line);
+  background: rgba(255, 255, 255, 0.75);
+  color: #4f6b5b;
+}
+
+.admin-dashboard-page .admin-sidebar-collapse-btn:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.12), rgba(34, 197, 94, 0.14));
+  color: var(--av-emerald-deep);
+}
+
+/* ----------------------------------------------------------------- Topbar */
+.admin-dashboard-page .admin-topbar {
+  border: 1px solid var(--av-line);
+  border-radius: 18px;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 253, 244, 0.94) 58%, rgba(220, 252, 231, 0.6) 100%);
+  box-shadow:
+    0 20px 46px -30px rgba(4, 120, 87, 0.6),
+    inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.admin-dashboard-page .admin-dashboard-kicker {
+  color: var(--av-emerald-deep);
+  font-weight: 800;
+}
+
+.admin-dashboard-page .admin-pulse-dot {
+  background: var(--av-emerald);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+  animation: avPulse 2.4s ease-in-out infinite;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .admin-dashboard-page .admin-topbar-title h1 {
+    background: linear-gradient(92deg, #052e1b 0%, #047857 48%, #22c55e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.admin-dashboard-page .admin-dashboard-date {
+  border-color: rgba(16, 185, 129, 0.24);
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+  color: var(--av-emerald-deep);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.admin-dashboard-page .admin-dashboard-date i {
+  color: var(--av-emerald);
+}
+
+.admin-dashboard-page .admin-topbar-site-link {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: #ffffff;
+  color: var(--av-emerald-deep);
+  box-shadow: 0 4px 12px -8px rgba(4, 120, 87, 0.5);
+}
+
+.admin-dashboard-page .admin-topbar-site-link:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+  color: #065f46;
+}
+
+.admin-dashboard-page .admin-topbar-user {
+  border-color: rgba(16, 185, 129, 0.22);
+  background: linear-gradient(135deg, #ffffff, #f7fdf9);
+  box-shadow: 0 4px 14px -10px rgba(4, 120, 87, 0.6);
+}
+
+.admin-dashboard-page .admin-topbar-user-name {
+  color: #0f3b25;
+}
+
+.admin-dashboard-page .admin-topbar-user-role {
+  color: #5f8a6f;
+}
+
+.admin-dashboard-page .admin-topbar-actions .admin-dashboard-logout {
+  border: 1px solid rgba(6, 95, 70, 0.32);
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  color: #065f46;
+  box-shadow: 0 6px 16px -12px rgba(4, 120, 87, 0.8);
+}
+
+.admin-dashboard-page .admin-topbar-actions .admin-dashboard-logout:hover {
+  border-color: rgba(6, 95, 70, 0.6);
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  color: #064e3b;
+}
+
+/* --------------------------------------------------------- Metric cards */
+.admin-dashboard-page .admin-metric-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--av-line);
+  border-radius: 16px;
+  background: linear-gradient(165deg, #ffffff 32%, #f4fdf7 100%);
+  box-shadow: 0 14px 34px -26px rgba(4, 120, 87, 0.65);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.admin-dashboard-page .admin-metric-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #047857, #22c55e);
+}
+
+.admin-dashboard-page .admin-metric-card:nth-child(4n + 2)::before {
+  background: linear-gradient(90deg, #065f46, #34d399);
+}
+
+.admin-dashboard-page .admin-metric-card:nth-child(4n + 3)::before {
+  background: linear-gradient(90deg, #059669, #6ee7b7);
+}
+
+.admin-dashboard-page .admin-metric-card:nth-child(4n + 4)::before {
+  background: linear-gradient(90deg, #064e3b, #16a34a);
+}
+
+.admin-dashboard-page .admin-metric-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--av-line-strong);
+  box-shadow: 0 26px 50px -28px rgba(4, 120, 87, 0.72);
+}
+
+.admin-dashboard-page .admin-metric-label {
+  color: #557063;
+}
+
+.admin-dashboard-page .admin-metric-card strong {
+  color: #0b2e1e;
+}
+
+.admin-dashboard-page .admin-metric-card small {
+  color: #7b9083;
+}
+
+.admin-dashboard-page .admin-metric-icon {
+  border-radius: 12px;
+  color: #ffffff;
+  box-shadow: 0 10px 20px -12px rgba(4, 120, 87, 0.9);
+}
+
+.admin-dashboard-page .admin-metric-icon.is-green {
+  background: linear-gradient(135deg, #047857, #10b981 55%, #4ade80);
+}
+
+.admin-dashboard-page .admin-metric-icon.is-blue {
+  background: linear-gradient(135deg, #065f46, #16a34a);
+}
+
+.admin-dashboard-page .admin-metric-icon.is-violet {
+  background: linear-gradient(135deg, #064e3b, #22c55e);
+}
+
+.admin-dashboard-page .admin-metric-icon.is-amber {
+  background: linear-gradient(135deg, #059669, #6ee7b7);
+}
+
+.admin-dashboard-page .admin-metric-icon.is-teal {
+  background: linear-gradient(135deg, #047857, #34d399);
+}
+
+.admin-dashboard-page .admin-metric-icon.is-orange {
+  background: linear-gradient(135deg, #14532d, #4ade80);
+}
+
+/* ------------------------------------------------------ Traffic / charts */
+.admin-dashboard-page .admin-traffic-panel {
+  border: 1px solid var(--av-line);
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, #047857, #22c55e 55%, #6ee7b7) top / 100% 4px no-repeat,
+    radial-gradient(ellipse at 94% 0%, rgba(34, 197, 94, 0.18), transparent 42%),
+    linear-gradient(145deg, #ffffff 0%, #f5fdf8 100%);
+  box-shadow: 0 20px 46px -32px rgba(4, 120, 87, 0.6);
+}
+
+.admin-dashboard-page .admin-traffic-heading h2 {
+  color: #0d3522;
+}
+
+.admin-dashboard-page .admin-traffic-summary>span {
+  border-color: rgba(16, 185, 129, 0.22);
+  background: rgba(255, 255, 255, 0.9);
+  color: #4f6b5b;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.admin-dashboard-page .admin-traffic-summary i {
+  background: linear-gradient(135deg, #047857, #22c55e);
+}
+
+.admin-dashboard-page .admin-traffic-summary>span:last-child i {
+  background: linear-gradient(135deg, #065f46, #34d399);
+}
+
+.admin-dashboard-page .admin-chart-ranges {
+  border-color: rgba(16, 185, 129, 0.18);
+  background: linear-gradient(135deg, #f2fbf5, #ecfdf5);
+}
+
+.admin-dashboard-page .admin-chart-ranges button[aria-pressed="true"] {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, #047857, #10b981);
+  color: #ffffff;
+  box-shadow: 0 8px 16px -10px rgba(16, 185, 129, 0.9);
+}
+
+.admin-dashboard-page .admin-chart-series button {
+  border-color: rgba(16, 185, 129, 0.18);
+}
+
+.admin-dashboard-page .admin-chart-series button[aria-pressed="true"] {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+  color: var(--av-emerald-deep);
+}
+
+.admin-dashboard-page .admin-chart-grid-line {
+  stroke: #e2f0e6;
+}
+
+.admin-dashboard-page .admin-chart-line {
+  filter: drop-shadow(0 6px 8px rgba(16, 185, 129, 0.22));
+}
+
+/* ---------------------------------------------------------- Insight cards */
+.admin-dashboard-page .admin-insight-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--av-line);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #ffffff 40%, #f6fdf8 100%);
+  box-shadow: 0 16px 36px -30px rgba(4, 120, 87, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.admin-dashboard-page .admin-insight-panel:hover {
+  transform: translateY(-3px);
+  border-color: var(--av-line-strong);
+  box-shadow: 0 24px 46px -30px rgba(4, 120, 87, 0.68);
+}
+
+.admin-dashboard-page .admin-insight-heading h2 {
+  color: #0d3522;
+}
+
+.admin-dashboard-page .admin-insight-icon {
+  border-radius: 13px;
+  background: linear-gradient(135deg, #047857, #10b981 60%, #4ade80);
+  color: #ffffff;
+  box-shadow: 0 10px 20px -12px rgba(16, 185, 129, 0.9);
+}
+
+.admin-dashboard-page .admin-insight-icon.is-violet {
+  background: linear-gradient(135deg, #065f46, #16a34a);
+  box-shadow: 0 10px 20px -12px rgba(5, 150, 105, 0.9);
+}
+
+.admin-dashboard-page .admin-insight-icon.is-blue {
+  background: linear-gradient(135deg, #064e3b, #22c55e);
+  box-shadow: 0 10px 20px -12px rgba(22, 163, 74, 0.9);
+}
+
+.admin-dashboard-page .admin-insight-icon.is-amber {
+  background: linear-gradient(135deg, #059669, #6ee7b7);
+  box-shadow: 0 10px 20px -12px rgba(5, 150, 105, 0.9);
+}
+
+.admin-dashboard-page .admin-breakdown-track {
+  height: 0.45rem;
+  background: #e8f5ec;
+}
+
+.admin-dashboard-page .admin-breakdown-track span {
+  background: linear-gradient(90deg, #047857, #16a34a 55%, #4ade80);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+}
+
+.admin-dashboard-page .admin-insight-foot {
+  border-top-color: rgba(6, 95, 70, 0.1);
+}
+
+.admin-dashboard-page .admin-insight-empty {
+  background: linear-gradient(135deg, #f2fbf5, #ecfdf5);
+  color: #5f7a69;
+}
+
+/* --------------------------------------------------------------- Tabs etc */
+.admin-dashboard-page .admin-dashboard-tab {
+  border-radius: 10px 10px 0 0;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.admin-dashboard-page .admin-dashboard-tab:hover {
+  color: var(--av-emerald-deep);
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.admin-dashboard-page .admin-dashboard-tab.is-active {
+  border-bottom-color: transparent;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(34, 197, 94, 0.04));
+  color: var(--av-emerald-deep);
+  position: relative;
+}
+
+.admin-dashboard-page .admin-dashboard-tab.is-active::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #047857, #22c55e);
+}
+
+.admin-dashboard-page .admin-dashboard-tab.is-active span {
+  background: linear-gradient(135deg, #047857, #22c55e);
+  color: #ffffff;
+}
+
+.admin-dashboard-page .admin-section-total {
+  border-color: rgba(16, 185, 129, 0.24);
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+  color: #3f6350;
+}
+
+.admin-dashboard-page .admin-section-total i {
+  color: var(--av-emerald);
+}
+
+/* ---------------------------------------------------------- Buttons/badges */
+.admin-dashboard-page .admin-action-button {
+  border-radius: 10px;
+  background: linear-gradient(125deg, #064e3b 0%, #059669 55%, #22c55e 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 24px -12px rgba(16, 185, 129, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.admin-dashboard-page .admin-action-button:hover {
+  background: linear-gradient(125deg, #043d2e 0%, #047857 55%, #16a34a 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -14px rgba(16, 185, 129, 0.95);
+}
+
+.admin-dashboard-page .admin-secondary-button {
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffffff, #f0fdf4);
+  color: var(--av-emerald-deep);
+  box-shadow: 0 4px 12px -10px rgba(4, 120, 87, 0.7);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-dashboard-page .admin-secondary-button:hover {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+  color: #065f46;
+  transform: translateY(-1px);
+}
+
+.admin-dashboard-page .admin-data-table td a.admin-secondary-button {
+  display: inline-flex;
+  color: var(--av-emerald-deep);
+}
+
+.admin-dashboard-page .admin-delete-button {
+  border: 1px solid rgba(6, 95, 70, 0.32);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  color: #166534;
+  box-shadow: 0 4px 12px -10px rgba(6, 95, 70, 0.7);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.admin-dashboard-page .admin-delete-button:hover {
+  border-color: rgba(6, 95, 70, 0.6);
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #14532d;
+  transform: translateY(-1px);
+}
+
+.admin-dashboard-page .admin-status-badge {
+  background: linear-gradient(135deg, #d1fae5, #dcfce7);
+  color: #047857;
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.16);
+}
+
+.admin-dashboard-page .admin-status-badge.is-draft {
+  background: linear-gradient(135deg, #f0fdf4, #e2e8e4);
+  color: #4b6b57;
+  box-shadow: inset 0 0 0 1px rgba(75, 107, 87, 0.14);
+}
+
+.admin-dashboard-page .admin-service-tag {
+  background: linear-gradient(135deg, #d1fae5, #bbf7d0);
+  color: #065f46;
+}
+
+.admin-dashboard-page .admin-person-avatar {
+  background: linear-gradient(135deg, #d1fae5, #bbf7d0);
+  color: #047857;
+}
+
+/* ---------------------------------------------------------------- Tables */
+.admin-dashboard-page .admin-table-scroll {
+  border-color: var(--av-line);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px -32px rgba(4, 120, 87, 0.6);
+}
+
+.admin-dashboard-page .admin-data-table th {
+  background: linear-gradient(90deg, #ecfdf5 0%, #f0fdf4 55%, #dcfce7 100%);
+  color: #047857;
+  font-weight: 800;
+}
+
+.admin-dashboard-page .admin-data-table tbody tr {
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.admin-dashboard-page .admin-data-table tbody tr:hover {
+  background: linear-gradient(90deg, rgba(236, 253, 245, 0.85), rgba(220, 252, 231, 0.55));
+  box-shadow: inset 3px 0 0 var(--av-emerald);
+}
+
+.admin-dashboard-page .admin-data-table td strong {
+  color: #123b27;
+}
+
+.admin-dashboard-page .admin-data-table td a {
+  color: var(--av-emerald-deep);
+}
+
+.admin-dashboard-page .admin-empty-icon {
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+  color: var(--av-emerald);
+}
+
+/* ------------------------------------------------------ Forms / settings */
+.admin-dashboard-page .webpages-admin-card {
+  border: 1px solid var(--av-line);
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, #047857, #22c55e) top / 100% 4px no-repeat,
+    linear-gradient(165deg, #ffffff 45%, #f7fdf9 100%);
+  box-shadow: 0 20px 44px -34px rgba(4, 120, 87, 0.65);
+}
+
+.admin-dashboard-page .webpages-add-btn,
+.admin-dashboard-page .webpages-sub-link.primary {
+  border: 0;
+  background: linear-gradient(125deg, #064e3b, #059669 55%, #22c55e) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 24px -14px rgba(16, 185, 129, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-dashboard-page .webpages-add-btn:hover,
+.admin-dashboard-page .webpages-sub-link.primary:hover {
+  background: linear-gradient(125deg, #043d2e, #047857 55%, #16a34a) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -16px rgba(16, 185, 129, 0.95);
+}
+
+.admin-dashboard-page .webpages-sub-link {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: #ffffff;
+  color: #146c43;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-dashboard-page .webpages-sub-link:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+  color: #065f46;
+}
+
+.admin-dashboard-page .form-control {
+  border-color: rgba(6, 95, 70, 0.2);
+  background: #fbfefc;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.admin-dashboard-page .form-control:focus,
+.admin-dashboard-page .seo-field input:focus,
+.admin-dashboard-page .seo-field textarea:focus,
+.admin-dashboard-page .seo-field select:focus,
+.admin-dashboard-page .seo-settings-field input:focus,
+.admin-dashboard-page .seo-settings-field textarea:focus {
+  border-color: var(--av-emerald) !important;
+  background: #ffffff;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+}
+
+.admin-dashboard-page .form-label {
+  color: #2c4b38;
+  font-weight: 700;
+}
+
+.admin-dashboard-page .admin-dashboard-success {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: linear-gradient(120deg, #ecfdf5, #dcfce7);
+  color: #046c4e;
+  box-shadow: 0 10px 24px -20px rgba(4, 120, 87, 0.6);
+}
+
+.admin-dashboard-page .admin-dashboard-error {
+  border-color: rgba(6, 95, 70, 0.32);
+  background: linear-gradient(120deg, #ecfdf5, #dcfce7);
+  color: #14532d;
+  box-shadow: 0 10px 24px -20px rgba(6, 95, 70, 0.6);
+}
+
+/* ---------------------------------------------------------- Misc polish */
+.admin-dashboard-page ::selection {
+  background: rgba(16, 185, 129, 0.28);
+  color: #052e1b;
+}
+
+.admin-dashboard-page .admin-section-eyebrow {
+  color: #5f8a6f;
+}
+
+.admin-dashboard-page .admin-rating-number {
+  background: linear-gradient(135deg, #047857, #22c55e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.admin-dashboard-page .admin-inline-link {
+  color: var(--av-emerald-deep);
+}
+
+/* Force remaining legacy accent variants into the green palette */
+.admin-dashboard-page .admin-chart-series button:last-child i {
+  color: #16a34a;
+}
+
+.admin-dashboard-page .admin-breakdown-track.is-violet span {
+  background: linear-gradient(90deg, #047857, #22c55e 55%, #4ade80);
+}
+
+.admin-dashboard-page .admin-activity-icon.is-violet {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.admin-dashboard-page .admin-activity-icon.is-green {
+  background: #d1fae5;
+  color: #166534;
+}
+
+.admin-dashboard-page .admin-activity-icon.is-blue {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+/* ==========================================================================
+   Visual editor shell (industry / service editors) — same vibrant language
+   ========================================================================== */
+
+.seo-editor-layout {
+  background:
+    radial-gradient(1000px 560px at 0% -10%, rgba(16, 185, 129, 0.16), transparent 62%),
+    radial-gradient(820px 500px at 100% 0%, rgba(4, 120, 87, 0.12), transparent 58%),
+    linear-gradient(180deg, #f4fbf6 0%, #eef8f1 100%);
+}
+
+.seo-editor-layout .seo-editor-topbar {
+  border-bottom: 1px solid rgba(6, 95, 70, 0.14);
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.98), rgba(240, 253, 244, 0.95) 62%, rgba(220, 252, 231, 0.6));
+  box-shadow:
+    0 14px 34px -28px rgba(4, 120, 87, 0.6),
+    inset 0 1px 0 #ffffff;
+}
+
+.seo-editor-layout .seo-editor-brand {
+  color: #0d3b25;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .seo-editor-layout .seo-editor-brand span {
+    background: linear-gradient(92deg, #052e1b, #047857 55%, #22c55e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.seo-editor-layout .seo-editor-actions a,
+.seo-editor-layout .seo-editor-actions button {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: #ffffff;
+  color: #047857;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.seo-editor-layout .seo-editor-actions a:hover,
+.seo-editor-layout .seo-editor-actions button:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+  transform: translateY(-1px);
+}
+
+.seo-editor-layout .seo-editor-intro {
+  border: 1px solid rgba(6, 95, 70, 0.14);
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, #047857, #22c55e 55%, #6ee7b7) top / 100% 4px no-repeat,
+    linear-gradient(150deg, #ffffff 40%, #f5fdf8 100%);
+  box-shadow: 0 20px 44px -34px rgba(4, 120, 87, 0.6);
+}
+
+.seo-editor-layout .seo-editor-intro h1 {
+  color: #0d3522;
+}
+
+.seo-editor-layout .seo-editor-section-count {
+  border-color: rgba(16, 185, 129, 0.26);
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+  color: #047857;
+}
+
+.seo-editor-layout .seo-toggle-all-btn {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: #ffffff;
+  color: #047857;
+}
+
+.seo-editor-layout .seo-toggle-all-btn:hover {
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+}
+
+.seo-editor-layout .seo-save-page-form {
+  border-color: #0b7a4b;
+  background: linear-gradient(120deg, #042e1f 0%, #047857 45%, #16a34a 100%);
+  box-shadow: 0 20px 40px -24px rgba(4, 120, 87, 0.85);
+}
+
+.seo-editor-layout .seo-save-page-form .seo-editor-save {
+  border-color: #86efac;
+  background: linear-gradient(135deg, #bbf7d0, #86efac);
+  color: #052e1b;
+  box-shadow: 0 10px 22px -12px rgba(134, 239, 172, 0.9);
+}
+
+.seo-editor-layout .seo-save-page-form .seo-editor-save:hover {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+}
+
+.seo-editor-layout .seo-editor-section {
+  border-color: rgba(6, 95, 70, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 16px 36px -30px rgba(4, 120, 87, 0.6);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.seo-editor-layout .seo-editor-section:hover {
+  border-color: rgba(16, 185, 129, 0.34);
+  box-shadow: 0 22px 44px -30px rgba(4, 120, 87, 0.7);
+}
+
+.seo-editor-layout .seo-editor-section-bar {
+  border-bottom-color: rgba(6, 95, 70, 0.12);
+  background: linear-gradient(90deg, #e8f8ed 0%, #dcfce7 100%);
+  color: #0d3b25;
+}
+
+.seo-editor-layout .seo-editor-section-bar>span>i {
+  color: #10b981;
+}
+
+.seo-editor-layout .seo-editor-collapse {
+  border-color: rgba(16, 185, 129, 0.32);
+  background: #ffffff;
+  color: #047857;
+}
+
+.seo-editor-layout .seo-editor-collapse:hover {
+  background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+}
+
+.seo-editor-layout .seo-editor-edit summary {
+  color: #047857;
+}
+
+.seo-editor-layout .seo-editor-save {
+  background: linear-gradient(125deg, #064e3b, #059669 55%, #22c55e);
+  color: #ffffff;
+  box-shadow: 0 12px 24px -14px rgba(16, 185, 129, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seo-editor-layout .seo-editor-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 30px -16px rgba(16, 185, 129, 0.95);
+}
+
+.seo-editor-layout .seo-add-section {
+  border-color: rgba(16, 185, 129, 0.32);
+  background:
+    linear-gradient(90deg, #047857, #22c55e) left / 5px 100% no-repeat,
+    linear-gradient(135deg, #f2fdf6, #dcfce7 100%);
+  box-shadow: 0 16px 34px -30px rgba(4, 120, 87, 0.6);
+}
+
+.seo-editor-layout .seo-add-section-icon {
+  background: linear-gradient(135deg, #047857, #10b981 55%, #4ade80);
+  box-shadow: 0 10px 22px -12px rgba(16, 185, 129, 0.9);
+}
+
+.seo-editor-layout .seo-add-section-heading h2 {
+  color: #0d3522;
+}
+
+.seo-editor-layout .seo-field input:focus,
+.seo-editor-layout .seo-field textarea:focus,
+.seo-editor-layout .seo-field select:focus,
+.seo-editor-layout .seo-settings-field input:focus,
+.seo-editor-layout .seo-settings-field textarea:focus {
+  border-color: #10b981;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+}
+
+.seo-editor-layout .seo-settings-card {
+  border-color: rgba(6, 95, 70, 0.14);
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, #047857, #22c55e) top / 100% 4px no-repeat,
+    linear-gradient(160deg, #ffffff 40%, #f6fdf8 100%);
+  box-shadow: 0 22px 48px -34px rgba(4, 120, 87, 0.6);
+}
+
+@keyframes avPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.02);
+  }
+}
+
+/* ---------------------------------------------------------- Responsive */
+@media (max-width: 900px) {
+  .admin-dashboard-page .admin-sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #f7fdf9 60%, #effaf2 100%) !important;
+    border-radius: 0 18px 18px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-dashboard-page .admin-topbar {
+    border-radius: 14px;
+  }
+
+  .admin-dashboard-page .admin-metric-card:hover,
+  .admin-dashboard-page .admin-insight-panel:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-dashboard-page *,
+  .admin-dashboard-page *::before,
+  .admin-dashboard-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

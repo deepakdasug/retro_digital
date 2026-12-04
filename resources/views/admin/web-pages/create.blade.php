@@ -1017,7 +1017,7 @@
         
         <div style="padding: 1rem 1.5rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
             <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <div id="modalIcon" style="width: 36px; height: 36px; border-radius: 8px; background: #eef2ff; color: #4f46e5; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+                <div id="modalIcon" style="width: 36px; height: 36px; border-radius: 8px; background: #dcfce7; color: #047857; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
                     <i class="fa-solid fa-star"></i>
                 </div>
                 <div>
@@ -1522,7 +1522,7 @@
         
         let html = `<div style="position:relative; padding:1.25rem; border:1px solid #e5e7eb; border-radius:0.5rem; background:#f9fafb;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; border-bottom:1px solid #e5e7eb; padding-bottom:0.4rem;">
-                <span style="font-size:0.75rem; font-weight:700; color:#4f46e5;">Item #${itemIndex + 1}</span>
+                <span style="font-size:0.75rem; font-weight:700; color:#047857;">Item #${itemIndex + 1}</span>
                 <button type="button" onclick="removeRepeaterItem(this)" style="color:#ef4444; background:none; border:none; cursor:pointer; font-size:0.75rem; font-weight:600;">
                     <i class="fa-solid fa-trash"></i> Remove Item
                 </button>

@@ -84,7 +84,7 @@
                     <tr>
                         <td>
                             <div style="display:flex; align-items:center; gap:0.55rem;">
-                                <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:6px; background:{{ in_array($role->name, ['super-admin', 'admin']) ? '#ecfdf5' : '#eff6ff' }}; color:{{ in_array($role->name, ['super-admin', 'admin']) ? '#059669' : '#2563eb' }}; font-size:0.85rem;">
+                                <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:6px; background:{{ in_array($role->name, ['super-admin', 'admin']) ? '#ecfdf5' : '#dcfce7' }}; color:{{ in_array($role->name, ['super-admin', 'admin']) ? '#059669' : '#047857' }}; font-size:0.85rem;">
                                     <i class="fa-solid {{ in_array($role->name, ['super-admin', 'admin']) ? 'fa-crown' : 'fa-user-tag' }}"></i>
                                 </span>
                                 <div>
@@ -106,7 +106,7 @@
                                         <i class="fa-solid fa-asterisk" style="font-size:0.65rem;"></i> All System Permissions (Wildcard)
                                     </span>
                                 @else
-                                    <span style="font-weight:700; color:#0f766e; background:#ccfbf1; padding:0.2rem 0.55rem; border-radius:9999px; font-size:0.75rem;">
+                                    <span style="font-weight:700; color:#047857; background:#d1fae5; padding:0.2rem 0.55rem; border-radius:9999px; font-size:0.75rem;">
                                         {{ $role->permissions->count() }} permissions
                                     </span>
                                     @foreach($role->permissions->take(4) as $perm)
@@ -151,7 +151,7 @@
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem;">
             <div>
                 <h3 style="margin:0; font-size:1.15rem; color:#1a2e20; font-weight:750;">
-                    <i class="fa-solid fa-users-gear" style="color:#2563eb; margin-right:0.4rem;"></i> User Role Assignment
+                    <i class="fa-solid fa-users-gear" style="color:#047857; margin-right:0.4rem;"></i> User Role Assignment
                 </h3>
                 <p style="margin:0.25rem 0 0; font-size:0.85rem; color:#64748b;">Assign roles to administrator staff to grant or restrict their panel capabilities.</p>
             </div>
@@ -187,7 +187,7 @@
                         </td>
                         <td>
                             @php($primaryRole = $usr->roles->pluck('name')->first() ?: ($usr->is_admin ? 'super-admin' : 'None'))
-                            <span style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:9999px; background:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#ecfdf5' : '#eff6ff' }}; color:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#059669' : '#1d4ed8' }}; border:1px solid {{ in_array($primaryRole, ['super-admin', 'admin']) ? '#a7f3d0' : '#bfdbfe' }};">
+                            <span style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:9999px; background:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#ecfdf5' : '#dcfce7' }}; color:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#059669' : '#047857' }}; border:1px solid {{ in_array($primaryRole, ['super-admin', 'admin']) ? '#a7f3d0' : '#86efac' }};">
                                 <i class="fa-solid fa-shield"></i> {{ ucwords(str_replace('-', ' ', $primaryRole)) }}
                             </span>
                         </td>

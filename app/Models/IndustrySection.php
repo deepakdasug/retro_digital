@@ -26,6 +26,14 @@ class IndustrySection extends Model
         'sort_order' => 'integer',
     ];
 
+    public static function availableTemplates(): array
+    {
+        $templates = config('section_templates', []);
+        unset($templates['custom']);
+
+        return $templates;
+    }
+
     public function industry(): BelongsTo
     {
         return $this->belongsTo(Industry::class);

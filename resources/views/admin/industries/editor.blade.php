@@ -94,7 +94,7 @@
             <span>Page URL</span>
             <code>/who-we-serve/{{ $industry->slug }}</code>
             @unless($industry->is_published)
-                <span style="padding:3px 9px;border-radius:999px;background:#fff4e5;color:#9a5b00;font-weight:700;font-size:.75rem;">Draft (not visible publicly)</span>
+                <span style="padding:3px 9px;border-radius:999px;background:#dcfce7;color:#047857;font-weight:700;font-size:.75rem;">Draft (not visible publicly)</span>
             @endunless
         </div>
     </div>

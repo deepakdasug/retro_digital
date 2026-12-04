@@ -17,6 +17,7 @@
     @endif
     @include('partials.smooth-scroll')
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/admin-vibrant.css') }}?v={{ filemtime(public_path('css/admin-vibrant.css')) }}">
 </head>
 <body class="seo-editor-layout">
     @yield('content')

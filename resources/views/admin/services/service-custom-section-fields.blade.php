@@ -26,13 +26,13 @@
     <!-- Clean Tab Navigation -->
     <div class="csb-tabs">
         <button type="button" class="csb-tab-btn is-active" data-tab="html">
-            <i class="fa-brands fa-html5" style="color: #ea580c;"></i> HTML Layout
+            <i class="fa-brands fa-html5" style="color: #047857;"></i> HTML Layout
         </button>
         <button type="button" class="csb-tab-btn" data-tab="css">
-            <i class="fa-brands fa-css3-alt" style="color: #2563eb;"></i> Custom CSS
+            <i class="fa-brands fa-css3-alt" style="color: #047857;"></i> Custom CSS
         </button>
         <button type="button" class="csb-tab-btn" data-tab="js">
-            <i class="fa-brands fa-js" style="color: #ca8a04;"></i> JavaScript
+            <i class="fa-brands fa-js" style="color: #059669;"></i> JavaScript
         </button>
         <button type="button" class="csb-tab-btn" data-tab="media">
             <i class="fa-solid fa-photo-film" style="color: #166534;"></i> Upload Images & Media
@@ -45,7 +45,7 @@
     <!-- Tab 1: HTML Layout -->
     <div class="csb-pane is-active" data-pane="html">
         <div class="csb-pane-header">
-            <label><i class="fa-brands fa-html5" style="color: #ea580c;"></i> HTML Code</label>
+            <label><i class="fa-brands fa-html5" style="color: #047857;"></i> HTML Code</label>
             <span class="csb-pane-tip">Press <strong>[Tab]</strong> to indent. Real content can be written directly inside HTML tags.</span>
         </div>
         <textarea name="{{ $prefix }}[html]" class="csb-code-textarea" rows="12" spellcheck="false" placeholder="<!-- Write your raw HTML here -->">{{ old('sections.'.$section->id.'.content.html', $data['html'] ?? '') }}</textarea>
@@ -54,7 +54,7 @@
     <!-- Tab 2: Custom CSS -->
     <div class="csb-pane" data-pane="css" hidden>
         <div class="csb-pane-header">
-            <label><i class="fa-brands fa-css3-alt" style="color: #2563eb;"></i> CSS Styles</label>
+            <label><i class="fa-brands fa-css3-alt" style="color: #047857;"></i> CSS Styles</label>
             <span class="csb-pane-tip">Styles written here are automatically scoped to this section.</span>
         </div>
         <textarea name="{{ $prefix }}[css]" class="csb-code-textarea" rows="12" spellcheck="false" placeholder="/* Write custom CSS rules here */">{{ old('sections.'.$section->id.'.content.css', $data['css'] ?? '') }}</textarea>
@@ -63,7 +63,7 @@
     <!-- Tab 3: Custom JS -->
     <div class="csb-pane" data-pane="js" hidden>
         <div class="csb-pane-header">
-            <label><i class="fa-brands fa-js" style="color: #ca8a04;"></i> JavaScript Code (Optional)</label>
+            <label><i class="fa-brands fa-js" style="color: #059669;"></i> JavaScript Code (Optional)</label>
             <span class="csb-pane-tip">Runs automatically when the section loads. Access dynamic data at <code>window.sectionData</code>.</span>
         </div>
         <textarea name="{{ $prefix }}[js]" class="csb-code-textarea" rows="8" spellcheck="false" placeholder="// Optional JavaScript">{{ old('sections.'.$section->id.'.content.js', $data['js'] ?? '') }}</textarea>

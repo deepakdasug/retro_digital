@@ -148,7 +148,7 @@
           @php($publicationRate)
           <div class="admin-breakdown-item">
             <div><strong>Publication rate</strong><span>{{ $publishedBlogs }} of {{ $blogs->count() }} · {{ $publicationRate }}%</span></div>
-            <div class="admin-breakdown-track"><span style="width: {{ $publicationRate }}%; background: #6b4c8a;"></span></div>
+            <div class="admin-breakdown-track"><span style="width: {{ $publicationRate }}%; background: #16a34a;"></span></div>
           </div>
         </div>
         <div class="admin-insight-foot"><span><i class="fa-regular fa-user"></i> {{ $blogAuthors->count() }} {{ \Illuminate\Support\Str::plural('author', $blogAuthors->count()) }}</span><span><i class="fa-solid fa-pen"></i> {{ $blogsUpdatedThisWeek }} updated this week</span></div>
@@ -482,7 +482,7 @@
                   <span class="admin-service-tag">{{ $testimonial->location ?: 'Not specified' }}</span>
                 </td>
                 <td>
-                  <span class="admin-status-badge" style="background-color: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; font-weight: 600;">
+                  <span class="admin-status-badge" style="background-color: #dcfce7; color: #047857; border: 1px solid #86efac; font-weight: 600;">
                     <i class="fa-solid fa-star" style="font-size: 0.72rem; margin-right: 0.25rem;"></i>{{ number_format((float) $testimonial->rating, 1) }} / 5
                   </span>
                 </td>
@@ -522,7 +522,7 @@
                   <div class="admin-detail-grid">
                     <div><span>Customer Name</span><strong>{{ $testimonial->name }}</strong></div>
                     <div><span>Location / Company</span><strong>{{ $testimonial->location ?: 'Not specified' }}</strong></div>
-                    <div><span>Star Rating</span><strong style="color: #ea580c;">★ {{ number_format((float) $testimonial->rating, 1) }} out of 5.0</strong></div>
+                    <div><span>Star Rating</span><strong style="color: #047857;">★ {{ number_format((float) $testimonial->rating, 1) }} out of 5.0</strong></div>
                     <div><span>Date Recorded</span><strong>{{ $testimonial->created_at ? $testimonial->created_at->format('M d, Y · g:i A') : '—' }}</strong></div>
                     <div class="admin-detail-message" style="grid-column: 1 / -1;">
                       <span>Full Customer Testimonial</span>
@@ -701,7 +701,7 @@
                 <tr>
                   <td>
                     <div style="display:flex; align-items:center; gap:0.55rem;">
-                      <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:6px; background:{{ in_array($role->name, ['super-admin', 'admin']) ? '#ecfdf5' : '#eff6ff' }}; color:{{ in_array($role->name, ['super-admin', 'admin']) ? '#059669' : '#2563eb' }}; font-size:0.85rem;">
+                      <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:6px; background:{{ in_array($role->name, ['super-admin', 'admin']) ? '#ecfdf5' : '#dcfce7' }}; color:{{ in_array($role->name, ['super-admin', 'admin']) ? '#059669' : '#047857' }}; font-size:0.85rem;">
                         <i class="fa-solid {{ in_array($role->name, ['super-admin', 'admin']) ? 'fa-crown' : 'fa-user-tag' }}"></i>
                       </span>
                       <div>
@@ -721,7 +721,7 @@
                           <i class="fa-solid fa-asterisk" style="font-size:0.65rem;"></i> All System Permissions (Wildcard)
                         </span>
                       @else
-                        <span style="font-weight:700; color:#0f766e; background:#ccfbf1; padding:0.2rem 0.55rem; border-radius:9999px; font-size:0.75rem;">
+                        <span style="font-weight:700; color:#047857; background:#d1fae5; padding:0.2rem 0.55rem; border-radius:9999px; font-size:0.75rem;">
                           {{ $role->permissions->count() }} permissions
                         </span>
                         @foreach($role->permissions->take(4) as $perm)
@@ -763,7 +763,7 @@
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem;">
           <div>
             <h3 style="margin:0; font-size:1.1rem; color:#1a2e20; font-weight:750;">
-              <i class="fa-solid fa-users-gear" style="color:#2563eb; margin-right:0.4rem;"></i> User Role Assignment
+              <i class="fa-solid fa-users-gear" style="color:#047857; margin-right:0.4rem;"></i> User Role Assignment
             </h3>
             <p style="margin:0.25rem 0 0; font-size:0.85rem; color:#64748b;">Grant or update roles for administrator staff users.</p>
           </div>
@@ -795,7 +795,7 @@
                   </td>
                   <td>
                     @php($primaryRole = $usr->roles->pluck('name')->first() ?: ($usr->is_admin ? 'super-admin' : 'None'))
-                    <span style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:9999px; background:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#ecfdf5' : '#eff6ff' }}; color:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#059669' : '#1d4ed8' }}; border:1px solid {{ in_array($primaryRole, ['super-admin', 'admin']) ? '#a7f3d0' : '#bfdbfe' }};">
+                    <span style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:9999px; background:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#ecfdf5' : '#dcfce7' }}; color:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#059669' : '#047857' }}; border:1px solid {{ in_array($primaryRole, ['super-admin', 'admin']) ? '#a7f3d0' : '#86efac' }};">
                       <i class="fa-solid fa-shield"></i> {{ ucwords(str_replace('-', ' ', $primaryRole)) }}
                     </span>
                   </td>
@@ -896,7 +896,7 @@
     const enabled = { contacts: true, blogs: true };
     let range = '30d';
     const ns = 'http://www.w3.org/2000/svg';
-    const palette = { contacts: '#398158', blogs: '#4d53a0' };
+    const palette = { contacts: '#398158', blogs: '#16a34a' };
     const names = { contacts: 'Contacts', blogs: 'Blog articles' };
     const create = (tag, attrs = {}) => {
       const el = document.createElementNS(ns, tag);
@@ -918,7 +918,7 @@
       svg.replaceChildren();
 
       const defs = create('defs');
-      [['contacts', '#398158'], ['blogs', '#4d53a0']].forEach(([key, color]) => {
+      [['contacts', '#398158'], ['blogs', '#16a34a']].forEach(([key, color]) => {
         const gradient = create('linearGradient', { id: `chart-fill-${key}`, x1: '0', x2: '0', y1: '0', y2: '1' });
         gradient.append(create('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': '0.22' }));
         gradient.append(create('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0.015' }));

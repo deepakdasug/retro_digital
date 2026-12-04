@@ -309,6 +309,7 @@
     }
   }
 </style>
+<link rel="stylesheet" href="{{ asset('css/admin-vibrant.css') }}?v={{ filemtime(public_path('css/admin-vibrant.css')) }}">
 @endpush
 
 @section('content')

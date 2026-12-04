@@ -228,7 +228,7 @@ const customPresets = {
   padding: 6px 14px;
   border-radius: 100px;
   background: #e0f2fe;
-  color: #0284c7;
+  color: #047857;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -666,13 +666,13 @@ const renderCustomBuilder = (defaults = null) => {
 
         <div class="csb-tabs">
             <button type="button" class="csb-tab-btn is-active" data-tab="html">
-                <i class="fa-brands fa-html5" style="color: #ea580c;"></i> HTML Layout
+                <i class="fa-brands fa-html5" style="color: #047857;"></i> HTML Layout
             </button>
             <button type="button" class="csb-tab-btn" data-tab="css">
-                <i class="fa-brands fa-css3-alt" style="color: #2563eb;"></i> Custom CSS
+                <i class="fa-brands fa-css3-alt" style="color: #047857;"></i> Custom CSS
             </button>
             <button type="button" class="csb-tab-btn" data-tab="js">
-                <i class="fa-brands fa-js" style="color: #ca8a04;"></i> JavaScript
+                <i class="fa-brands fa-js" style="color: #059669;"></i> JavaScript
             </button>
             <button type="button" class="csb-tab-btn" data-tab="media">
                 <i class="fa-solid fa-photo-film" style="color: #166534;"></i> Upload Images & Media
@@ -684,7 +684,7 @@ const renderCustomBuilder = (defaults = null) => {
 
         <div class="csb-pane is-active" data-pane="html">
             <div class="csb-pane-header">
-                <label><i class="fa-brands fa-html5" style="color: #ea580c;"></i> HTML Code</label>
+                <label><i class="fa-brands fa-html5" style="color: #047857;"></i> HTML Code</label>
                 <span class="csb-pane-tip">Press <strong>[Tab]</strong> to indent. Real content can be written directly inside HTML tags.</span>
             </div>
             <textarea name="content[html]" class="csb-code-textarea" rows="12" spellcheck="false" placeholder="<!-- Write your raw HTML here -->" required></textarea>
@@ -692,7 +692,7 @@ const renderCustomBuilder = (defaults = null) => {
 
         <div class="csb-pane" data-pane="css" hidden>
             <div class="csb-pane-header">
-                <label><i class="fa-brands fa-css3-alt" style="color: #2563eb;"></i> CSS Styles</label>
+                <label><i class="fa-brands fa-css3-alt" style="color: #047857;"></i> CSS Styles</label>
                 <span class="csb-pane-tip">Styles written here are automatically scoped to this section.</span>
             </div>
             <textarea name="content[css]" class="csb-code-textarea" rows="12" spellcheck="false" placeholder="/* Write custom CSS rules here */"></textarea>
@@ -700,7 +700,7 @@ const renderCustomBuilder = (defaults = null) => {
 
         <div class="csb-pane" data-pane="js" hidden>
             <div class="csb-pane-header">
-                <label><i class="fa-brands fa-js" style="color: #ca8a04;"></i> JavaScript Code (Optional)</label>
+                <label><i class="fa-brands fa-js" style="color: #059669;"></i> JavaScript Code (Optional)</label>
                 <span class="csb-pane-tip">Runs automatically when the section loads. Access dynamic data at <code>window.sectionData</code>.</span>
             </div>
             <textarea name="content[js]" class="csb-code-textarea" rows="8" spellcheck="false" placeholder="// Optional JavaScript"></textarea>

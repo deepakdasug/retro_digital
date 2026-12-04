@@ -452,7 +452,7 @@
 
             block.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 10px;">
-                    <span class="faq-badge" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: #2563eb; background: #eff6ff; padding: 4px 10px; border-radius: 6px; border: 1px solid #dbeafe;">
+                    <span class="faq-badge" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: #047857; background: #dcfce7; padding: 4px 10px; border-radius: 6px; border: 1px solid #86efac;">
                         <i class="fa-solid fa-circle-question"></i> FAQ #<span class="faq-index-label">${index + 1}</span>
                     </span>
                     <button type="button" class="btn-remove-faq" style="background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;" title="Remove this FAQ">
