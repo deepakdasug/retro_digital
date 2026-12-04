@@ -16,7 +16,7 @@ class HomeTestimonialsTest extends TestCase
             ->assertOk()
             ->assertDontSee('id="testimonials"', false);
 
-        foreach (range(1, 3) as $number) {
+        foreach (range(1, 2) as $number) {
             Testimonial::create([
                 'name' => "Customer {$number}",
                 'rating' => 5,
@@ -26,10 +26,21 @@ class HomeTestimonialsTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
+            ->assertDontSee('id="testimonials"', false);
+
+        Testimonial::create([
+            'name' => 'Customer 3',
+            'rating' => 5,
+            'content' => 'Review 3',
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
             ->assertSee('id="testimonials"', false)
             ->assertSee('testi-marquee-track is-static')
             ->assertDontSee('testi-controls-bar')
-            ->assertDontSee("getElementById('testiStage')", false);
+            ->assertDontSee("getElementById('testiStage')", false)
+            ->assertDontSee("track.classList.add('is-animated')", false);
 
         Testimonial::create([
             'name' => 'Customer 4',
@@ -41,6 +52,7 @@ class HomeTestimonialsTest extends TestCase
             ->assertOk()
             ->assertDontSee('testi-marquee-track is-static')
             ->assertSee('testi-controls-bar')
-            ->assertSee("getElementById('testiStage')", false);
+            ->assertSee("getElementById('testiStage')", false)
+            ->assertSee("track.classList.add('is-animated')", false);
     }
 }

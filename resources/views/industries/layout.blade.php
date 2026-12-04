@@ -78,6 +78,7 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/industries.css') }}?v={{ filemtime(public_path('css/industries.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/seo-service.css') }}?v={{ filemtime(public_path('css/seo-service.css')) }}">
 @endpush
 
 @section('content')
@@ -93,6 +94,15 @@
             'reasons' => $reasons,
             'faqs' => $faqs,
             'isPreview' => false,
+        ])
+    @endforeach
+
+    @foreach($industry->sections as $section)
+        @include('services.sections.service-section', [
+            'section' => $section,
+            'sectionType' => $section->section_type,
+            'data' => is_array($section->content) ? $section->content : [],
+            'service' => null,
         ])
     @endforeach
 </main>

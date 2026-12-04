@@ -1204,7 +1204,7 @@
     $testimonialsCanMove = $testimonialCount >= 4;
   @endphp
 
-  @if($testimonialCount > 0)
+  @if($testimonialCount >= 3)
     {{-- =========================================================================
     8. SOCIAL PROOF & CUSTOMER EXPERIENCES (2026 World-Class Showcase)
     ========================================================================= --}}

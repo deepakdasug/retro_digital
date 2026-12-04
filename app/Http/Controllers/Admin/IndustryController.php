@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Industry;
+use App\Models\IndustrySection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -72,7 +73,10 @@ class IndustryController extends Controller
             'cta' => 'Closing Call to Action',
         ];
 
-        return view('admin.industries.editor', compact('industry', 'sectionsMeta'));
+        $industry->load('sections');
+        $sectionTemplates = IndustrySection::availableTemplates();
+
+        return view('admin.industries.editor', compact('industry', 'sectionsMeta', 'sectionTemplates'));
     }
 
     public function savePage(Request $request, Industry $industry)

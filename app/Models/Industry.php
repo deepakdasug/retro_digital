@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Industry extends Model
 {
@@ -73,6 +74,13 @@ class Industry extends Model
         'is_published' => 'boolean',
         'sort_order' => 'integer',
     ];
+
+    public function sections(): HasMany
+    {
+        return $this->hasMany(IndustrySection::class)
+            ->orderBy('sort_order')
+            ->orderBy('id');
+    }
 
     public function scopePublished(Builder $query): Builder
     {
