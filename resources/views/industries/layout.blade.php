@@ -4,7 +4,7 @@
     use App\Support\ImageUrl;
 
     $pageTitle = $industry->meta_title ?: ($industry->name . ' Solutions | Retrotech Digital');
-    $pageDescription = $industry->meta_description ?: ($industry->short_description ?: $industry->hero_description);
+    $pageDescription = (string) ($industry->meta_description ?: ($industry->short_description ?: ($industry->hero_description ?: ($industry->name . ' solutions by Retrotech Digital.'))));
     $canonicalUrl = $industry->canonical_url ?: route('industries.show', ['slug' => $industry->slug]);
     $ogImage = ImageUrl::resolve($industry->og_image ?: $industry->hero_image, 'assets/images/enterprise.webp');
 
@@ -78,23 +78,43 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/industries.css') }}?v={{ filemtime(public_path('css/industries.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/seo-service.css') }}?v={{ filemtime(public_path('css/seo-service.css')) }}">
+    @if($industry->sections->isNotEmpty())
+        <link rel="stylesheet" href="{{ asset('css/seo-service.css') }}?v={{ filemtime(public_path('css/seo-service.css')) }}">
+        <link rel="stylesheet" href="{{ asset('css/seo-landing.css') }}?v={{ filemtime(public_path('css/seo-landing.css')) }}">
+        <link rel="stylesheet" href="{{ asset('css/service-page-vibrant.css') }}?v={{ filemtime(public_path('css/service-page-vibrant.css')) }}">
+    @endif
 @endpush
 
 @section('content')
+@php
+    $addedSectionsById = $industry->sections->keyBy('id');
+@endphp
 <main class="ind-page" data-industry-slug="{{ $industry->slug }}">
-    @foreach(['hero', 'intro', 'features', 'reasons', 'spotlight', 'faq', 'cta'] as $sectionKey)
-        @include('industries._section', [
-            'industry' => $industry,
-            'sectionKey' => $sectionKey,
-            'heroImage' => $heroImage,
-            'introImage' => $introImage,
-            'spotlightImage' => $spotlightImage,
-            'features' => $features,
-            'reasons' => $reasons,
-            'faqs' => $faqs,
-            'isPreview' => false,
-        ])
+    @foreach($industry->orderedSectionTokens() as $token)
+        @if(str_starts_with($token, 'builtin:'))
+            @include('industries._section', [
+                'industry' => $industry,
+                'sectionKey' => substr($token, strlen('builtin:')),
+                'heroImage' => $heroImage,
+                'introImage' => $introImage,
+                'spotlightImage' => $spotlightImage,
+                'features' => $features,
+                'reasons' => $reasons,
+                'faqs' => $faqs,
+                'isPreview' => false,
+            ])
+        @elseif(str_starts_with($token, 'section:'))
+            @php($addedSection = $addedSectionsById->get((int) substr($token, strlen('section:'))))
+            @if($addedSection && $addedSection->is_active)
+                <div class="seo-service-page">
+                    @include('services.sections.service-section', [
+                        'data' => is_array($addedSection->content) ? $addedSection->content : [],
+                        'section' => $addedSection,
+                        'sectionType' => $addedSection->section_type,
+                    ])
+                </div>
+            @endif
+        @endif
     @endforeach
 
     @foreach($industry->sections as $section)

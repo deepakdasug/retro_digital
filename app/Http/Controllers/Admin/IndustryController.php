@@ -2,15 +2,19 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesReusableSections;
 use App\Http\Controllers\Controller;
 use App\Models\Industry;
 use App\Models\IndustrySection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class IndustryController extends Controller
 {
+    use HandlesReusableSections;
+
     private const SECTION_IMAGE_FIELDS = ['hero_image', 'intro_image', 'spotlight_image'];
 
     public function index()
@@ -63,6 +67,8 @@ class IndustryController extends Controller
 
     public function editor(Industry $industry)
     {
+        $industry->load(['sections' => fn ($query) => $query->orderBy('sort_order')->orderBy('id')]);
+
         $sectionsMeta = [
             'hero' => 'Hero Banner',
             'intro' => 'Overview / Intro',
@@ -72,11 +78,77 @@ class IndustryController extends Controller
             'faq' => 'Industry FAQs',
             'cta' => 'Closing Call to Action',
         ];
+        $templates = config('section_templates', []);
+        $orderedTokens = $industry->orderedSectionTokens();
+        $sectionsById = $industry->sections->keyBy('id');
 
-        $industry->load('sections');
-        $sectionTemplates = IndustrySection::availableTemplates();
+        return view('admin.industries.editor', compact(
+            'industry',
+            'sectionsMeta',
+            'templates',
+            'orderedTokens',
+            'sectionsById'
+        ));
+    }
 
-        return view('admin.industries.editor', compact('industry', 'sectionsMeta', 'sectionTemplates'));
+    public function previewSection(Request $request, Industry $industry, string $type)
+    {
+        $template = config('section_templates.' . $type);
+        abort_unless($template, 404);
+
+        return response()->json(
+            $this->buildSectionPreviewResponse(
+                $request,
+                $type,
+                $template,
+                'services.sections.service-section',
+                ['industry' => $industry]
+            )
+        );
+    }
+
+    public function storeSection(Request $request, Industry $industry)
+    {
+        $templates = config('section_templates', []);
+        $industry->load(['sections' => fn ($query) => $query->orderBy('sort_order')->orderBy('id')]);
+        $tokens = $industry->orderedSectionTokens();
+
+        $validated = $request->validate([
+            'section_type' => 'required|string|in:' . implode(',', array_keys($templates)),
+            'sort_order' => 'required|integer|min:1|max:' . (count($tokens) + 1),
+            'content' => 'nullable|array',
+        ]);
+
+        $template = $templates[$validated['section_type']];
+        $content = $this->validatedNewSectionContent(
+            $request,
+            $validated['section_type'],
+            $template,
+            'industries/sections'
+        );
+
+        DB::transaction(function () use ($industry, $validated, $content, $tokens): void {
+            $newSection = $industry->sections()->create([
+                'section_type' => $validated['section_type'],
+                'content' => $content,
+                'sort_order' => count($tokens) + 1,
+                'is_active' => true,
+            ]);
+
+            array_splice($tokens, $validated['sort_order'] - 1, 0, ['section:' . $newSection->id]);
+            $tokens = array_values($tokens);
+            $industry->update(['section_order' => $tokens]);
+
+            $this->syncAddedSectionSortOrders($industry, $tokens);
+        });
+
+        $successMessage = $validated['section_type'] === 'custom'
+            ? 'Custom section added.'
+            : 'Section added at position ' . $validated['sort_order'] . '.';
+
+        return redirect()
+            ->route('admin.industries.editor', $industry)
+            ->with('success', $successMessage);
     }
 
     public function savePage(Request $request, Industry $industry)
@@ -146,7 +218,24 @@ class IndustryController extends Controller
             $rules[$field . '_file'] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'];
         }
 
+        $sections = $industry->sections()->orderBy('sort_order')->orderBy('id')->get();
+        $rules = array_merge($rules, [
+            'sections' => ['nullable', 'array'],
+            'removed_sections' => ['nullable', 'array'],
+            'removed_sections.*' => ['required', 'integer', 'distinct'],
+            'ordered_sections' => ['nullable', 'array'],
+            'ordered_sections.*' => ['required', 'string', 'distinct'],
+        ], $this->reusableSectionValidationRules($sections));
+
         $validated = $request->validate($rules);
+
+        $removedIds = array_map('intval', $validated['removed_sections'] ?? []);
+        $ownedRemovedIds = $sections->whereIn('id', $removedIds)->pluck('id')->all();
+        abort_unless(count($ownedRemovedIds) === count($removedIds), 404);
+        $removedLookup = array_fill_keys($ownedRemovedIds, true);
+
+        $submittedOrder = $validated['ordered_sections'] ?? [];
+        unset($validated['sections'], $validated['removed_sections'], $validated['ordered_sections']);
 
         foreach (self::SECTION_IMAGE_FIELDS as $field) {
             if ($request->hasFile($field . '_file')) {
@@ -170,12 +259,72 @@ class IndustryController extends Controller
             ->values()
             ->all();
 
-        $industry->update($validated);
+        DB::transaction(function () use ($request, $industry, $validated, $sections, $ownedRemovedIds, $removedLookup, $submittedOrder): void {
+            $this->persistUpdatedReusableSections(
+                $request,
+                $sections,
+                $removedLookup,
+                'industries/sections',
+                'industries/sections'
+            );
+
+            if ($ownedRemovedIds) {
+                $industry->sections()->whereIn('id', $ownedRemovedIds)->delete();
+            }
+
+            $industry->unsetRelation('sections');
+            $remainingLookup = array_flip(array_merge(
+                array_map(fn (string $key) => 'builtin:' . $key, Industry::BUILTIN_SECTIONS),
+                $industry->sections()->pluck('id')->map(fn (int $id) => 'section:' . $id)->all()
+            ));
+
+            if (! empty($submittedOrder)) {
+                $nextOrder = [];
+                $seen = [];
+                foreach ($submittedOrder as $token) {
+                    if (is_string($token) && isset($remainingLookup[$token]) && ! isset($seen[$token])) {
+                        $nextOrder[] = $token;
+                        $seen[$token] = true;
+                    }
+                }
+                foreach (array_keys($remainingLookup) as $token) {
+                    if (! isset($seen[$token])) {
+                        $nextOrder[] = $token;
+                    }
+                }
+                $validated['section_order'] = $nextOrder;
+            } elseif ($ownedRemovedIds && is_array($industry->section_order)) {
+                $validated['section_order'] = array_values(array_filter(
+                    $industry->section_order,
+                    fn ($token) => is_string($token) && isset($remainingLookup[$token])
+                ));
+            }
+
+            $industry->update($validated);
+            if (isset($validated['section_order'])) {
+                $this->syncAddedSectionSortOrders($industry, $validated['section_order']);
+            }
+        });
 
         return redirect()
             ->route('admin.industries.editor', $industry)
             ->with('success', 'Your industry page was saved successfully. All changes are now live.')
             ->with('page_saved', true);
+    }
+
+    private function syncAddedSectionSortOrders(Industry $industry, array $orderedTokens): void
+    {
+        $sectionsById = $industry->sections()->get()->keyBy('id');
+        foreach ($orderedTokens as $position => $token) {
+            if (! str_starts_with($token, 'section:')) {
+                continue;
+            }
+            $id = (int) substr($token, strlen('section:'));
+            $section = $sectionsById->get($id);
+            if ($section) {
+                $section->update(['sort_order' => $position + 1]);
+            }
+        }
     }
 
     public function destroy(Industry $industry)

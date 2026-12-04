@@ -11,6 +11,16 @@ class Industry extends Model
 {
     use HasFactory;
 
+    public const BUILTIN_SECTIONS = [
+        'hero',
+        'intro',
+        'features',
+        'reasons',
+        'spotlight',
+        'faq',
+        'cta',
+    ];
+
     protected $fillable = [
         'name',
         'slug',
@@ -57,6 +67,7 @@ class Industry extends Model
         'cta_primary_link',
         'cta_whatsapp_text',
         'cta_whatsapp_link',
+        'section_order',
         'meta_title',
         'meta_description',
         'meta_keywords',
@@ -71,15 +82,45 @@ class Industry extends Model
         'features' => 'array',
         'reasons' => 'array',
         'faqs' => 'array',
+        'section_order' => 'array',
         'is_published' => 'boolean',
         'sort_order' => 'integer',
     ];
 
     public function sections(): HasMany
     {
-        return $this->hasMany(IndustrySection::class)
-            ->orderBy('sort_order')
-            ->orderBy('id');
+        return $this->hasMany(IndustrySection::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /**
+     * Resolve the normalized display order of built-in and added section tokens.
+     * Tokens use "builtin:<key>" for core sections and "section:<id>" for added sections.
+     */
+    public function orderedSectionTokens(): array
+    {
+        $builtinTokens = array_map(fn (string $key) => 'builtin:' . $key, self::BUILTIN_SECTIONS);
+        $addedSections = $this->relationLoaded('sections') ? $this->sections : $this->sections()->get();
+        $addedTokens = $addedSections->map(fn (IndustrySection $section) => 'section:' . $section->id)->all();
+        $validLookup = array_flip(array_merge($builtinTokens, $addedTokens));
+
+        $ordered = [];
+        $seen = [];
+        foreach (is_array($this->section_order) ? $this->section_order : [] as $token) {
+            if (! is_string($token) || ! isset($validLookup[$token]) || isset($seen[$token])) {
+                continue;
+            }
+            $ordered[] = $token;
+            $seen[$token] = true;
+        }
+
+        foreach (array_merge($builtinTokens, $addedTokens) as $token) {
+            if (! isset($seen[$token])) {
+                $ordered[] = $token;
+                $seen[$token] = true;
+            }
+        }
+
+        return $ordered;
     }
 
     public function scopePublished(Builder $query): Builder
