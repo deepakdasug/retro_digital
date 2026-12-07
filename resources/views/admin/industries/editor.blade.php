@@ -55,9 +55,9 @@
 </main>
 @else
 @php
-    $heroImage = \App\Support\ImageUrl::resolve($industry->hero_image);
-    $introImage = \App\Support\ImageUrl::resolve($industry->intro_image);
-    $spotlightImage = \App\Support\ImageUrl::resolve($industry->spotlight_image);
+    $heroImage = \App\Models\Industry::resolveImageUrl($industry->hero_image);
+    $introImage = \App\Models\Industry::resolveImageUrl($industry->intro_image);
+    $spotlightImage = \App\Models\Industry::resolveImageUrl($industry->spotlight_image);
 
     $features = collect(old('features', $industry->features ?? []))->filter(fn ($item) => is_array($item))->values();
     $reasons = collect(old('reasons', $industry->reasons ?? []))->filter(fn ($item) => is_array($item))->values();

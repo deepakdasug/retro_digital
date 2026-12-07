@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Industry;
-use App\Support\ImageUrl;
 
 class IndustryController extends Controller
 {
@@ -36,7 +35,7 @@ class IndustryController extends Controller
                 'cluster_label' => $item['cluster_label'],
                 'headline' => $db?->hero_title ?: $item['headline'],
                 'short_description' => $db?->short_description ?: $item['short_description'],
-                'image' => ImageUrl::resolve($db?->hero_image ?: $item['image'], 'assets/images/enterprise.webp'),
+                'image' => Industry::resolveImageUrl($db?->hero_image ?: $item['image'], 'assets/images/enterprise.webp'),
                 'highlights' => $features,
                 'url' => route('industries.show', ['slug' => $item['slug']]),
             ];
@@ -67,7 +66,7 @@ class IndustryController extends Controller
                     'cluster_label' => 'Specialized & Regulated',
                     'headline' => $ind->hero_title ?: ($ind->name . ' Digital Solutions'),
                     'short_description' => $ind->short_description ?: ($ind->hero_description ?: ''),
-                    'image' => ImageUrl::resolve($ind->hero_image, 'assets/images/enterprise.webp'),
+                    'image' => Industry::resolveImageUrl($ind->hero_image, 'assets/images/enterprise.webp'),
                     'highlights' => $features,
                     'url' => route('industries.show', ['slug' => $ind->slug]),
                 ];

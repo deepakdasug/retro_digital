@@ -173,7 +173,7 @@
                 <input id="og_image" name="og_image" value="{{ old('og_image', $industry->og_image) }}" maxlength="500" placeholder="https://example.com/image.jpg or assets/images/...">
                 @if($industry->og_image)
                     <div style="margin-top: 8px;">
-                        <img class="seo-existing-image" src="{{ \App\Support\ImageUrl::resolve($industry->og_image) }}" alt="Current social preview image">
+                        <img class="seo-existing-image" src="{{ \App\Models\Industry::resolveImageUrl($industry->og_image) }}" alt="Current social preview image">
                     </div>
                 @endif
                 <label for="og_image_file" style="margin-top: 10px;">Or Upload a Replacement Image</label>

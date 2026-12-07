@@ -1,7 +1,7 @@
 @php
-    $heroImage = $heroImage ?? \App\Support\ImageUrl::resolve($industry->hero_image);
-    $introImage = $introImage ?? \App\Support\ImageUrl::resolve($industry->intro_image);
-    $spotlightImage = $spotlightImage ?? \App\Support\ImageUrl::resolve($industry->spotlight_image);
+    $heroImage = $heroImage ?? \App\Models\Industry::resolveImageUrl($industry->hero_image);
+    $introImage = $introImage ?? \App\Models\Industry::resolveImageUrl($industry->intro_image);
+    $spotlightImage = $spotlightImage ?? \App\Models\Industry::resolveImageUrl($industry->spotlight_image);
 
     $features = $features ?? collect($industry->features ?? [])->filter(fn ($item) => is_array($item) && (!empty($item['title']) || !empty($item['description'])))->values();
     $reasons = $reasons ?? collect($industry->reasons ?? [])->filter(fn ($item) => is_array($item) && (!empty($item['title']) || !empty($item['description'])))->values();

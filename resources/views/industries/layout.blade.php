@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
 @php
-    use App\Support\ImageUrl;
+    use App\Models\Industry;
 
     $pageTitle = $industry->meta_title ?: ($industry->name . ' Solutions | Retrotech Digital');
     $pageDescription = (string) ($industry->meta_description ?: ($industry->short_description ?: ($industry->hero_description ?: ($industry->name . ' solutions by Retrotech Digital.'))));
     $canonicalUrl = $industry->canonical_url ?: route('industries.show', ['slug' => $industry->slug]);
-    $ogImage = ImageUrl::resolve($industry->og_image ?: $industry->hero_image, 'assets/images/enterprise.webp');
+    $ogImage = Industry::resolveImageUrl($industry->og_image ?: $industry->hero_image, 'assets/images/enterprise.webp');
 
-    $heroImage = ImageUrl::resolve($industry->hero_image);
-    $introImage = ImageUrl::resolve($industry->intro_image);
-    $spotlightImage = ImageUrl::resolve($industry->spotlight_image);
+    $heroImage = Industry::resolveImageUrl($industry->hero_image);
+    $introImage = Industry::resolveImageUrl($industry->intro_image);
+    $spotlightImage = Industry::resolveImageUrl($industry->spotlight_image);
 
     $features = collect($industry->features ?? [])->filter(fn ($item) => is_array($item) && (!empty($item['title']) || !empty($item['description'])))->values();
     $reasons = collect($industry->reasons ?? [])->filter(fn ($item) => is_array($item) && (!empty($item['title']) || !empty($item['description'])))->values();

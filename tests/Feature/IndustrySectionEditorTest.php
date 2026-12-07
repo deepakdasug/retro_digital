@@ -6,6 +6,8 @@ use App\Models\Industry;
 use App\Models\IndustrySection;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class IndustrySectionEditorTest extends TestCase
@@ -232,5 +234,51 @@ class IndustrySectionEditorTest extends TestCase
         $public->assertSee('css/service-page-vibrant.css', false);
         $public->assertSee('<div class="seo-service-page">', false);
         $public->assertSee('seo-lp-audit', false);
+    }
+
+    public function test_admin_can_update_industry_section_images_and_render_with_request_asset_url(): void
+    {
+        Storage::fake('public');
+        config(['filesystems.disks.public.url' => 'http://different-app-url.test/storage']);
+
+        $admin = User::factory()->create(['is_admin' => true]);
+        $industry = Industry::create([
+            'name' => 'Healthcare',
+            'slug' => 'healthcare',
+            'hero_title' => 'Healthcare Platforms',
+            'intro_heading' => 'Healthcare Overview',
+            'spotlight_heading' => 'Healthcare Security',
+            'hero_image' => 'assets/images/enterprise.webp',
+            'is_published' => true,
+        ]);
+
+        $response = $this->actingAs($admin)->post(route('admin.industries.save', $industry), [
+            'hero_title' => 'Healthcare Platforms',
+            'hero_image' => 'assets/images/enterprise.webp',
+            'hero_image_file' => UploadedFile::fake()->image('hero.jpg'),
+            'intro_image_file' => UploadedFile::fake()->image('intro.png'),
+            'spotlight_image_file' => UploadedFile::fake()->image('spotlight.webp'),
+        ]);
+        $response->assertRedirect(route('admin.industries.editor', $industry));
+
+        $industry->refresh();
+        $this->assertStringStartsWith('industries/', (string) $industry->hero_image);
+        $this->assertStringStartsWith('industries/', (string) $industry->intro_image);
+        $this->assertStringStartsWith('industries/', (string) $industry->spotlight_image);
+
+        Storage::disk('public')->assertExists($industry->hero_image);
+        Storage::disk('public')->assertExists($industry->intro_image);
+        Storage::disk('public')->assertExists($industry->spotlight_image);
+
+        $publicPage = $this->get(route('industries.show', ['slug' => 'healthcare']));
+        $publicPage->assertOk();
+        $publicPage->assertSee(asset('storage/' . $industry->hero_image), false);
+        $publicPage->assertSee(asset('storage/' . $industry->intro_image), false);
+        $publicPage->assertSee(asset('storage/' . $industry->spotlight_image), false);
+        $publicPage->assertDontSee('http://different-app-url.test/storage', false);
+
+        $editorPage = $this->actingAs($admin)->get(route('admin.industries.editor', $industry));
+        $editorPage->assertOk();
+        $editorPage->assertSee(asset('storage/' . $industry->hero_image), false);
     }
 }

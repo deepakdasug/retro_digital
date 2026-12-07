@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ImageUrl;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -131,5 +132,34 @@ class Industry extends Model
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order')->orderBy('name');
+    }
+
+    /**
+     * Resolve an industry image path or URL using the current request host for stored uploads.
+     */
+    public static function resolveImageUrl(?string $value, ?string $fallback = null): ?string
+    {
+        $resolved = ImageUrl::resolve($value, $fallback);
+        if ($resolved === null) {
+            return null;
+        }
+
+        $trimmed = trim((string) $value);
+        if (
+            $trimmed !== ''
+            && preg_match('#^(?:https?:)?//#i', $trimmed) !== 1
+            && ! str_starts_with(strtolower($trimmed), 'data:image/')
+        ) {
+            $path = str_replace('\\', '/', $trimmed);
+            $path = preg_replace('#/+#', '/', $path) ?? $path;
+            $path = preg_replace('#^(?:\./)+#', '', $path) ?? $path;
+            $path = ltrim($path, '/');
+
+            if (str_starts_with($path, 'industries/') && ! is_file(public_path($path))) {
+                return asset('storage/' . $path);
+            }
+        }
+
+        return $resolved;
     }
 }
