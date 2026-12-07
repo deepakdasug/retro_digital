@@ -94,7 +94,7 @@
 
     @if($industries->hasPages())
         <div style="margin-top: 1.5rem;">
-            {{ $industries->links() }}
+            {{ $industries->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Industries']) }}
         </div>
     @endif
 @endsection

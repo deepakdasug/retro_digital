@@ -201,7 +201,7 @@
         <div class="admin-table-scroll"><table class="admin-data-table">
           <thead><tr><th>Name and email</th><th>Company</th><th>Service interest</th><th>Received</th><th>Details</th></tr></thead>
           <tbody>
-            @forelse($contacts as $contact)
+            @forelse($contactRecords as $contact)
               <tr>
                 <td><div class="admin-person-cell"><span class="admin-person-avatar">{{ mb_strtoupper(mb_substr($contact->name, 0, 1)) }}</span><div><strong>{{ $contact->name }}</strong><a href="mailto:{{ $contact->email }}">{{ $contact->email }}</a></div></div></td>
                 <td>{{ $contact->company_name ?: 'Individual' }}</td>
@@ -216,15 +216,8 @@
           </tbody>
         </table></div>
 
-        <div class="admin-insights-grid admin-insights-expanded" style="margin-top: 1.5rem;">
-          <article class="admin-insight-panel"><div class="admin-insight-heading"><div><span class="admin-section-eyebrow">SERVICE INTEREST</span><h2>Requests by service</h2><p>Most common services selected on the contact form.</p></div><span class="admin-insight-icon"><i class="fa-solid fa-list-check"></i></span></div>
-            @if($contactServices->isNotEmpty())<div class="admin-breakdown-list">@foreach($contactServices->take(5) as $service => $count)@php($share = $contacts->count() ? round($count / $contacts->count() * 100) : 0)<div class="admin-breakdown-item"><div><strong>{{ $service }}</strong><span>{{ $count }} · {{ $share }}%</span></div><div class="admin-breakdown-track"><span style="width: {{ $share }}%"></span></div></div>@endforeach</div>@else<p class="admin-insight-empty">Service interest analysis will appear as enquiries arrive.</p>@endif
-          </article>
-          <article class="admin-insight-panel"><div class="admin-insight-heading"><div><span class="admin-section-eyebrow">REFERRAL SOURCES</span><h2>Where visitors found you</h2><p>Responses selected in the contact form.</p></div><span class="admin-insight-icon is-blue"><i class="fa-solid fa-share-nodes"></i></span></div>
-            @if($contactSources->isNotEmpty())<div class="admin-source-chips">@foreach($contactSources as $source => $count)<span>{{ $source }} <b>{{ $count }}</b></span>@endforeach</div>@else<p class="admin-insight-empty">Referral source responses will appear here.</p>@endif
-            <div class="admin-insight-foot"><span><i class="fa-regular fa-building"></i> Company enquiries</span><strong>{{ $companyEnquiries }}</strong></div>
-          </article>
-        </div>
+        {{ $contactRecords->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Contacts']) }}
+
     </section>
 
     <section id="section-blogs" class="admin-dashboard-section" role="tabpanel" aria-label="Blog articles" hidden>
@@ -276,7 +269,7 @@
         <div class="admin-table-scroll"><table class="admin-data-table">
           <thead><tr><th>Article</th><th>Author</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
           <tbody>
-            @forelse($blogs as $blog)
+            @forelse($blogRecords as $blog)
               @php($blogStatusLabel = $blog->is_published ? 'Published' : 'Draft')
               <tr>
                 <td><div class="admin-article-cell">@if($blog->image_path)<img src="{{ $blog->image_url }}" alt="" loading="lazy">@else<span class="admin-article-placeholder"><i class="fa-regular fa-image"></i></span>@endif<div class="admin-article-title-wrap"><strong>{{ $blog->title }}</strong><button class="admin-article-title-button" type="button" aria-label="Toggle details for {{ $blog->title }}" title="Toggle article details" aria-expanded="false" aria-controls="blog-detail-{{ $blog->id }}" onclick="toggleAdminDetails(this, 'blog-detail-{{ $blog->id }}')"><span>Details</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div></div></td>
@@ -308,12 +301,14 @@
                   </div>
                 </td>
               </tr>
-              <tr id="blog-detail-{{ $blog->id }}" class="admin-detail-row" hidden><td colspan="5"><div class="admin-blog-detail">@if($blog->excerpt)<p class="admin-blog-detail-excerpt">{{ $blog->excerpt }}</p>@endif<div class="admin-blog-detail-meta"><span>Slug: {{ $blog->slug }}</span><span>Status: {{ $blogStatusLabel }}</span>@if($blog->category)<span>Category: {{ $blog->category }}</span>@endif @if($blog->tags)<span>Tags: {{ implode(', ', $blog->tags) }}</span>@endif<span>Published: {{ $blog->published_at?->format('M d, Y') ?? 'Not published' }}</span>@if($blog->author_designation)<span>Author role: {{ $blog->author_designation }}</span>@endif @if($blog->reading_time)<span>Read time: {{ $blog->reading_time }} min</span>@endif<span>Comments: {{ $blog->comment_status ? 'Enabled' : 'Disabled' }}</span></div>@if(filled($blog->content_html))<div class="admin-blog-detail-content">{!! $blog->content_html !!}</div>@endif</div></td></tr>
+              <tr id="blog-detail-{{ $blog->id }}" class="admin-detail-row" hidden><td colspan="5"><div class="admin-blog-detail">@if($blog->excerpt)<p class="admin-blog-detail-excerpt">{{ $blog->excerpt }}</p>@endif<div class="admin-blog-detail-meta"><span>Slug: {{ $blog->slug }}</span><span>Status: {{ $blogStatusLabel }}</span>@if($blog->category)<span>Category: {{ $blog->category }}</span>@endif @if($blog->tags)<span>Tags: {{ implode(', ', $blog->tags) }}</span>@endif<span>Published: {{ $blog->published_at?->format('M d, Y') ?? 'Not published' }}</span>@if($blog->author_designation)<span>Author role: {{ $blog->author_designation }}</span>@endif @if($blog->reading_time)<span>Read time: {{ $blog->reading_time }} min</span>@endif<span>Comments: {{ $blog->comment_status ? 'Enabled' : 'Disabled' }}</span></div><a href="{{ $blog->is_published ? route('blog.show', $blog->slug) : route('admin.blog.preview', $blog) }}" class="admin-secondary-button">View full article</a></div></td></tr>
             @empty
               <tr><td colspan="5" class="admin-table-empty">No blog posts have been created yet.</td></tr>
             @endforelse
           </tbody>
         </table></div>
+
+        {{ $blogRecords->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Blog articles']) }}
 
         @if($blogAuthors->isNotEmpty())
           <article class="admin-insight-panel admin-author-panel" style="margin-top: 1.5rem; max-width: 100%;">
@@ -327,7 +322,7 @@
       <div class="admin-section-heading admin-blog-section-heading">
         <div><span class="admin-section-eyebrow">CONTENT LIBRARY</span><h2>Webpages</h2><p>Manage website pages, their URL sections, and editable content.</p></div>
         <div style="display:flex;align-items:center;gap:0.75rem;">
-          <span class="admin-section-total"><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> {{ $servicePages->count() + $industriesCount }} total</span>
+          <span class="admin-section-total"><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> {{ $pageCounts->sum() + $industriesCount }} total</span>
           <a href="{{ route('admin.webpages.create') }}" class="admin-action-button" aria-label="Create webpage" title="Create webpage" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Create webpage</span></a>
         </div>
       </div>
@@ -335,23 +330,28 @@
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;" role="tablist" aria-label="Webpage record types">
-          <button type="button" class="admin-inline-link webpage-record-tab is-active" data-webpage-record="services" role="tab" aria-selected="true" aria-controls="webpage-record-services" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#27623c;color:#fff;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-screwdriver-wrench" style="margin-right:0.4rem;"></i>Services <span>({{ $servicePages->where('page_section', 'services')->count() }})</span></button>
+          <button type="button" class="admin-inline-link webpage-record-tab is-active" data-webpage-record="services" role="tab" aria-selected="true" aria-controls="webpage-record-services" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#27623c;color:#fff;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-screwdriver-wrench" style="margin-right:0.4rem;"></i>Services <span>({{ $pageCounts->get('services', 0) }})</span></button>
           @can('industries.view')
           <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="industries" role="tab" aria-selected="false" aria-controls="webpage-record-industries" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-industry" style="margin-right:0.4rem;"></i>Industries <span>({{ $industriesCount }})</span></button>
           @endcan
-          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="others" role="tab" aria-selected="false" aria-controls="webpage-record-others" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-layer-group" style="margin-right:0.4rem;"></i>Others <span>({{ $servicePages->where('page_section', '!=', 'services')->count() }})</span></button>
+          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="others" role="tab" aria-selected="false" aria-controls="webpage-record-others" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-layer-group" style="margin-right:0.4rem;"></i>Others <span>({{ $pageCounts->except('services')->sum() }})</span></button>
         </div>
-        <label style="position:relative;display:block;margin:0;width:min(320px,100%);" for="webpage-record-search">
+        <form action="{{ route('admin.dashboard') }}" method="GET" style="display:flex;gap:0.5rem;max-width:100%;margin:0;" role="search">
+          <input type="hidden" name="tab" value="webpage">
+          <input type="hidden" name="record" id="webpage-search-record" value="services">
+          <label style="position:relative;display:block;margin:0;width:min(320px,100%);" for="webpage-record-search">
           <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:0.85rem;top:50%;transform:translateY(-50%);color:#789081;font-size:0.85rem;"></i>
-          <input id="webpage-record-search" type="search" placeholder="Search pages and industries..." aria-label="Search current page records" style="width:100%;height:36px;box-sizing:border-box;margin:0;padding:0 0.85rem 0 2.25rem;font-size:0.84rem;border:1px solid #cfe0d3;border-radius:8px;background:#fff;color:#173622;">
-        </label>
+          <input id="webpage-record-search" name="webpage_search" value="{{ $webpageSearch }}" type="search" placeholder="Search pages and industries..." aria-label="Search current page records" style="width:100%;height:36px;box-sizing:border-box;margin:0;padding:0 0.85rem 0 2.25rem;font-size:0.84rem;border:1px solid #cfe0d3;border-radius:8px;background:#fff;color:#173622;">
+          </label>
+          <button type="submit" class="admin-secondary-button">Search</button>
+        </form>
       </div>
 
       <div id="webpage-record-services" class="webpage-record-panel">
       <div class="admin-table-scroll"><table class="admin-data-table" data-search-table="webpage-record-services">
         <thead><tr><th>Webpage</th><th>Section</th><th>URL</th><th>Updated</th><th>Actions</th></tr></thead>
         <tbody>
-          @forelse($servicePages->where('page_section', 'services') as $page)
+          @forelse($servicePages as $page)
             <tr>
               <td><div class="admin-article-cell"><x-service-thumbnail :page="$page" /><div class="admin-article-title-wrap"><strong class="admin-article-name" title="{{ $page->title }}">{{ $page->display_name }}</strong><button class="admin-article-title-button" type="button" aria-label="Toggle details for {{ $page->display_name }}" title="Toggle webpage details" aria-expanded="false" aria-controls="webpage-detail-{{ $page->id }}" onclick="toggleAdminDetails(this, 'webpage-detail-{{ $page->id }}')"><span>Details</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div></div></td>
               <td>{{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</td>
@@ -377,10 +377,11 @@
             </tr>
               <tr id="webpage-detail-{{ $page->id }}" class="admin-detail-row" hidden><td colspan="5"><div class="admin-blog-detail"><p class="admin-blog-detail-excerpt">{{ $page->meta_description }}</p><div class="admin-blog-detail-meta"><span>URL: /{{ $page->page_section }}/{{ $page->slug }}</span><span>Section: {{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</span><span>{{ $page->sections_count }} content sections</span><span>Page title: {{ $page->title }}</span>@if($page->meta_title)<span>Meta title: {{ $page->meta_title }}</span>@endif @if($page->meta_description)<span>Meta description: {{ $page->meta_description }}</span>@endif @if($page->meta_keywords)<span>Meta keywords: {{ $page->meta_keywords }}</span>@endif</div></div></td></tr>
           @empty
-            <tr><td colspan="5" class="admin-table-empty">No webpages have been created yet.</td></tr>
+            <tr><td colspan="5" class="admin-table-empty">No webpages found.</td></tr>
           @endforelse
         </tbody>
       </table></div>
+      {{ $servicePages->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Services']) }}
       </div>
 
       <div id="webpage-record-others" class="webpage-record-panel" role="tabpanel" aria-label="Other page records" hidden>
@@ -391,7 +392,7 @@
           <table class="admin-data-table" data-search-table="webpage-record-others">
             <thead><tr><th>Page</th><th>Section</th><th>URL</th><th>Updated</th><th>Actions</th></tr></thead>
             <tbody>
-              @forelse($servicePages->where('page_section', '!=', 'services') as $page)
+              @forelse($otherPages as $page)
                 <tr>
                   <td><div class="admin-article-cell"><x-service-thumbnail :page="$page" /><div class="admin-article-title-wrap"><strong class="admin-article-name" title="{{ $page->title }}">{{ $page->display_name }}</strong><button class="admin-article-title-button" type="button" aria-label="Toggle details for {{ $page->display_name }}" title="Toggle webpage details" aria-expanded="false" aria-controls="webpage-detail-other-{{ $page->id }}" onclick="toggleAdminDetails(this, 'webpage-detail-other-{{ $page->id }}')"><span>Details</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div></div></td>
                   <td>{{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</td>
@@ -417,11 +418,12 @@
                 </tr>
                 <tr id="webpage-detail-other-{{ $page->id }}" class="admin-detail-row" hidden><td colspan="5"><div class="admin-blog-detail"><p class="admin-blog-detail-excerpt">{{ $page->meta_description }}</p><div class="admin-blog-detail-meta"><span>URL: /{{ $page->page_section }}/{{ $page->slug }}</span><span>Section: {{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</span><span>{{ $page->sections_count }} content sections</span><span>Page title: {{ $page->title }}</span>@if($page->meta_title)<span>Meta title: {{ $page->meta_title }}</span>@endif @if($page->meta_description)<span>Meta description: {{ $page->meta_description }}</span>@endif @if($page->meta_keywords)<span>Meta keywords: {{ $page->meta_keywords }}</span>@endif</div></div></td></tr>
               @empty
-                <tr><td colspan="5" class="admin-table-empty">No other pages have been created yet.</td></tr>
+                <tr><td colspan="5" class="admin-table-empty">No other pages found.</td></tr>
               @endforelse
             </tbody>
           </table>
         </div>
+        {{ $otherPages->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Other pages']) }}
       </div>
 
       @can('industries.view')
@@ -467,11 +469,12 @@
                 </td>
               </tr>
             @empty
-              <tr><td colspan="5" class="admin-table-empty"><strong>No industries yet</strong><span>Select “Add Industry” to create a page.</span></td></tr>
+              <tr><td colspan="5" class="admin-table-empty"><strong>No industries found</strong><span>Select “Add Industry” to create a page.</span></td></tr>
             @endforelse
           </tbody>
         </table>
       </div>
+      {{ $industries->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Industries']) }}
       </div>
       @endcan
     </section>
@@ -617,6 +620,7 @@
           </tbody>
         </table>
       </div>
+      {{ $testimonials->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Testimonials']) }}
     </section>
 
     <section id="section-faqs" class="admin-dashboard-section" role="tabpanel" aria-label="FAQs" hidden>
@@ -692,42 +696,7 @@
         </table>
       </div>
 
-      @if($faqs->hasPages())
-        <?php
-          $faqCurrent = $faqs->currentPage();
-          $faqLast = $faqs->lastPage();
-          $faqPages = collect([1, $faqCurrent, $faqLast])->unique()->sort()->values();
-        ?>
-        <nav aria-label="FAQ pagination" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
-          <span style="font-size:0.82rem;color:#64748b;">
-            Showing <strong>{{ $faqs->firstItem() }}</strong>–<strong>{{ $faqs->lastItem() }}</strong> of <strong>{{ $faqs->total() }}</strong> FAQs
-          </span>
-          <div style="display:inline-flex;align-items:center;gap:0.35rem;flex-wrap:wrap;">
-            @if($faqs->onFirstPage())
-              <span aria-label="Previous page" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #e2eae2;border-radius:8px;background:#f8faf8;color:#94a3b8;font-size:0.78rem;cursor:not-allowed;"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></span>
-            @else
-              <a href="{{ $faqs->previousPageUrl() }}" aria-label="Previous page" title="Previous page" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #cfe0d3;border-radius:8px;background:#ffffff;color:#24412e;font-size:0.78rem;text-decoration:none;"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>
-            @endif
-
-            @foreach($faqPages as $idx => $page)
-              @if($idx > 0 && ($page - $faqPages[$idx - 1]) > 1)
-                <span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:34px;color:#64748b;font-size:0.82rem;font-weight:600;">…</span>
-              @endif
-              @if($page === $faqCurrent)
-                <span aria-current="page" style="display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 0.55rem;border:1px solid #1f5030;border-radius:8px;background:#27623c;color:#ffffff;font-size:0.8rem;font-weight:700;">{{ $page }}</span>
-              @else
-                <a href="{{ $faqs->url($page) }}" style="display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 0.55rem;border:1px solid #cfe0d3;border-radius:8px;background:#ffffff;color:#24412e;font-size:0.8rem;font-weight:600;text-decoration:none;">{{ $page }}</a>
-              @endif
-            @endforeach
-
-            @if($faqs->hasMorePages())
-              <a href="{{ $faqs->nextPageUrl() }}" aria-label="Next page" title="Next page" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #cfe0d3;border-radius:8px;background:#ffffff;color:#24412e;font-size:0.78rem;text-decoration:none;"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
-            @else
-              <span aria-label="Next page" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #e2eae2;border-radius:8px;background:#f8faf8;color:#94a3b8;font-size:0.78rem;cursor:not-allowed;"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span>
-            @endif
-          </div>
-        </nav>
-      @endif
+      {{ $faqs->onEachSide(1)->links('admin.partials.pagination', ['label' => 'FAQs']) }}
     </section>
 
     {{-- ================= ROLES & PERMISSIONS SECTION (SPATIE RBAC) ================= --}}
@@ -740,7 +709,7 @@
           <p>Manage role hierarchies, assign granular CRUD permissions, and control user access across the admin panel.</p>
         </div>
         <div style="display:flex; align-items:center; gap:0.75rem;">
-          <span class="admin-section-total"><i class="fa-solid fa-shield-halved"></i> {{ $roles->count() }} roles</span>
+          <span class="admin-section-total"><i class="fa-solid fa-shield-halved"></i> {{ $roles->total() }} roles</span>
           @can('roles.create')
           <a href="{{ route('admin.roles.index') }}#createRoleCard" class="admin-action-button" aria-label="Create Role" title="Create Role" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Create Role</span></a>
           @endcan
@@ -752,7 +721,7 @@
           <div class="admin-metric-icon is-green"><i class="fa-solid fa-user-shield"></i></div>
           <div>
             <span class="admin-metric-label">System Roles</span>
-            <strong>{{ $roles->count() }}</strong>
+            <strong>{{ $roles->total() }}</strong>
             <small>Configured roles</small>
           </div>
         </article>
@@ -768,7 +737,7 @@
           <div class="admin-metric-icon is-violet"><i class="fa-solid fa-users-gear"></i></div>
           <div>
             <span class="admin-metric-label">Admin Accounts</span>
-            <strong>{{ $allUsers->count() }}</strong>
+            <strong>{{ $allUsers->total() }}</strong>
             <small>Configured staff users</small>
           </div>
         </article>
@@ -821,7 +790,7 @@
                     </div>
                   </td>
                   <td><span style="font-family:monospace; font-size:0.8rem; background:#f1f5f9; padding:0.2rem 0.5rem; border-radius:4px; color:#475569;">{{ $role->guard_name }}</span></td>
-                  <td><span style="font-weight:600; color:#334155; font-size:0.88rem;">{{ $role->users->count() }} user(s)</span></td>
+                  <td><span style="font-weight:600; color:#334155; font-size:0.88rem;">{{ $role->users_count }} user(s)</span></td>
                   <td>
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; max-width:550px;">
                       @if($role->name === 'super-admin')
@@ -869,6 +838,7 @@
             </tbody>
           </table>
         </div>
+        {{ $roles->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Roles']) }}
       </div>
 
       {{-- User Role Assignment --}}
@@ -923,7 +893,7 @@
                       @csrf
                       <input type="hidden" name="user_id" value="{{ $usr->id }}">
                       <select name="role" style="padding:0.4rem 0.65rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem; background:#fff; color:#1e293b; min-width:140px;">
-                        @foreach($roles as $r)
+                        @foreach($roleOptions as $r)
                           <option value="{{ $r->name }}" {{ $usr->hasRole($r->name) ? 'selected' : '' }}>
                             {{ ucwords(str_replace('-', ' ', $r->name)) }}
                           </option>
@@ -942,6 +912,7 @@
             </tbody>
           </table>
         </div>
+        {{ $allUsers->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Users']) }}
       </div>
     </section>
     @endcan
@@ -949,7 +920,7 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const recordButtons = document.querySelectorAll('.webpage-record-tab');
-    const searchInput = document.getElementById('webpage-record-search');
+    const searchRecord = document.getElementById('webpage-search-record');
 
     function showWebpageRecord(recordName) {
       recordButtons.forEach((button) => {
@@ -964,31 +935,14 @@
         panel.hidden = panel.id !== `webpage-record-${recordName}`;
       });
 
-      if (searchInput) {
-        searchInput.value = '';
-        filterWebpageRecords('');
-      }
+      if (searchRecord) searchRecord.value = recordName;
 
       const url = new URL(window.location.href);
       url.searchParams.set('record', recordName);
       window.history.replaceState({}, '', url);
     }
 
-    function filterWebpageRecords(query) {
-      const visiblePanel = document.querySelector('.webpage-record-panel:not([hidden])');
-      if (!visiblePanel) return;
-      const table = visiblePanel.querySelector('[data-search-table]');
-      if (!table) return;
-
-      const term = query.trim().toLowerCase();
-      table.querySelectorAll('tbody tr').forEach((row) => {
-        if (row.classList.contains('admin-detail-row')) return;
-        row.hidden = term !== '' && !row.textContent.toLowerCase().includes(term);
-      });
-    }
-
     recordButtons.forEach((button) => button.addEventListener('click', () => showWebpageRecord(button.dataset.webpageRecord)));
-    if (searchInput) searchInput.addEventListener('input', (event) => filterWebpageRecords(event.target.value));
 
     const urlParams = new URLSearchParams(window.location.search);
     const requestedRecord = ['industries', 'others'].includes(urlParams.get('record')) || urlParams.get('record') === 'services'

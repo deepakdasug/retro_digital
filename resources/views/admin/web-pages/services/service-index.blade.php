@@ -79,10 +79,13 @@
             </a>
         </div>
 
-        <label for="webpage-record-search" style="display:block;position:relative;margin:0 0 1rem;">
+        <form action="{{ route('admin.webpages.index') }}" method="GET" style="display:flex;gap:0.5rem;margin:0 0 1rem;" role="search">
+        <label for="webpage-record-search" style="display:block;position:relative;flex:1;">
             <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:0.85rem;top:50%;transform:translateY(-50%);color:#789081;"></i>
-            <input id="webpage-record-search" type="search" placeholder="Search webpage records..." style="width:100%;box-sizing:border-box;padding:0.65rem 0.85rem 0.65rem 2.35rem;border:1px solid #cfe0d3;border-radius:8px;background:#fff;color:#173622;">
+            <input id="webpage-record-search" name="webpage_search" value="{{ $webpageSearch }}" type="search" aria-label="Search webpage records" placeholder="Search webpage records..." style="width:100%;box-sizing:border-box;padding:0.65rem 0.85rem 0.65rem 2.35rem;border:1px solid #cfe0d3;border-radius:8px;background:#fff;color:#173622;">
         </label>
+        <button type="submit" class="admin-secondary-button">Search</button>
+        </form>
 
         <div class="webpage-table-wrap">
             <table class="webpage-table" id="webpage-record-table">
@@ -123,26 +126,13 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="webpage-empty">No webpages yet. Click "Create Webpage" to build your first page.</td>
+                        <td colspan="5" class="webpage-empty">No webpages found.</td>
                     </tr>
                 @endforelse
                 </tbody>
             </table>
         </div>
+        {{ $pages->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Webpages']) }}
     </section>
 </div>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const search = document.getElementById('webpage-record-search');
-    const table = document.getElementById('webpage-record-table');
-    if (!search || !table) return;
-
-    search.addEventListener('input', () => {
-        const term = search.value.trim().toLowerCase();
-        table.querySelectorAll('tbody tr').forEach((row) => {
-            row.hidden = term !== '' && !row.textContent.toLowerCase().includes(term);
-        });
-    });
-});
-</script>
 @endsection

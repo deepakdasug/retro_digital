@@ -74,6 +74,6 @@
             </table>
         </div>
 
-        <div style="margin-top: 1.5rem;">{{ $faqs->links() }}</div>
+        {{ $faqs->onEachSide(1)->links('admin.partials.pagination', ['label' => 'FAQs']) }}
     </div>
 @endsection

@@ -12,7 +12,7 @@ class TestimonialController extends Controller
     // Show the list of testimonials in admin panel
     public function index()
     {
-        $testimonials = Testimonial::latest()->get();
+        $testimonials = Testimonial::latest()->orderByDesc('id')->paginate(10);
         return view('admin.testimonials.index', compact('testimonials'));
     }
 

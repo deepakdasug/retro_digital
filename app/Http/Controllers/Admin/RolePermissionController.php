@@ -12,13 +12,16 @@ class RolePermissionController extends Controller
 {
     public function index()
     {
-        $roles = Role::with(['permissions', 'users'])->get();
-        $users = User::with('roles')->get();
+        $roles = Role::with('permissions')->withCount('users')->orderBy('id')
+            ->paginate(10, ['*'], 'roles_page')->withQueryString();
+        $users = User::with('roles')->orderBy('id')
+            ->paginate(10, ['*'], 'users_page')->withQueryString();
+        $roleOptions = Role::orderBy('name')->get(['id', 'name']);
         $permissions = Permission::all()->groupBy(function ($perm) {
             return explode('.', $perm->name)[0];
         });
 
-        return view('admin.roles.index', compact('roles', 'users', 'permissions'));
+        return view('admin.roles.index', compact('roles', 'users', 'roleOptions', 'permissions'));
     }
 
     public function storeRole(Request $request)
@@ -83,4 +86,3 @@ class RolePermissionController extends Controller
         return back()->with('success', "User '{$user->name}' role updated successfully.");
     }
 }
-

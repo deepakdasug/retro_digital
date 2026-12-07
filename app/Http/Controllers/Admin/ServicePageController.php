@@ -27,12 +27,20 @@ class ServicePageController extends Controller
         'others' => 'Others',
     ];
 
-    public function index()
+    public function index(Request $request)
     {
-        $pages = Service::withCount('sections')->orderBy('page_section')->orderBy('title')->get();
+        $webpageSearch = trim($request->string('webpage_search')->toString());
+        $pages = Service::withCount('sections')
+            ->when($webpageSearch !== '', fn ($query) => $query->where(function ($query) use ($webpageSearch) {
+                $query->where('title', 'like', "%{$webpageSearch}%")
+                    ->orWhere('slug', 'like', "%{$webpageSearch}%")
+                    ->orWhere('page_section', 'like', "%{$webpageSearch}%");
+            }))
+            ->orderBy('page_section')->orderBy('title')->orderBy('id')
+            ->paginate(10)->appends(['webpage_search' => $webpageSearch]);
         $sectionLabels = self::PAGE_SECTIONS;
 
-        return view('admin.web-pages.services.service-index', compact('pages', 'sectionLabels'));
+        return view('admin.web-pages.services.service-index', compact('pages', 'sectionLabels', 'webpageSearch'));
     }
 
     public function create()

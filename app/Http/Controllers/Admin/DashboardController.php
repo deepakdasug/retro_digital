@@ -10,39 +10,70 @@ use App\Models\Industry;
 use App\Models\Service;
 use App\Models\Testimonial;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $this->authorizeAdmin();
 
         $contacts = Contact::latest()->get();
         $blogs = BlogPost::latest()->get();
-        $testimonials = Testimonial::latest()->get();
+        $contactRecords = Contact::latest()->orderByDesc('id')
+            ->paginate(10, ['*'], 'contacts_page')->appends(['tab' => 'contacts']);
+        $blogRecords = BlogPost::latest()->orderByDesc('id')
+            ->paginate(10, ['*'], 'blogs_page')->appends(['tab' => 'blogs']);
+        $testimonials = Testimonial::latest()->orderByDesc('id')
+            ->paginate(10, ['*'], 'testimonials_page')->appends(['tab' => 'testimonials']);
         $faqsCount = Faq::count();
-        $faqs = Faq::ordered()->paginate(10, ['*'], 'faqs_page')->appends(['tab' => 'faqs']);
-        $testimonialsCount = $testimonials->count();
-        $averageRating = $testimonialsCount ? number_format((float) $testimonials->avg('rating'), 1) : '0.0';
-        $fiveStarCount = $testimonials->filter(fn ($t) => (float) $t->rating >= 5.0)->count();
+        $faqs = Faq::ordered()->orderBy('id')->paginate(10, ['*'], 'faqs_page')->appends(['tab' => 'faqs']);
+        $testimonialsCount = $testimonials->total();
+        $averageRating = number_format((float) Testimonial::avg('rating'), 1);
+        $fiveStarCount = Testimonial::where('rating', '>=', 5)->count();
 
         // Spatie Roles, Permissions and Users
-        $roles = Role::with('permissions', 'users')->get();
+        $roles = Role::with('permissions')->withCount('users')->orderBy('id')
+            ->paginate(10, ['*'], 'roles_page')->appends(['tab' => 'roles', 'users_page' => $request->integer('users_page', 1)]);
+        $roleOptions = Role::orderBy('name')->get(['id', 'name']);
         $permissionsGrouped = Permission::all()->groupBy(function ($perm) {
             $parts = explode('.', $perm->name);
             return $parts[0] ?? 'general';
         });
-        $allUsers = User::with('roles')->get();
+        $allUsers = User::with('roles')->orderBy('id')
+            ->paginate(10, ['*'], 'users_page')->appends(['tab' => 'roles', 'roles_page' => $request->integer('roles_page', 1)]);
 
-        $servicePages = Service::withCount('sections')->orderBy('page_section')->orderBy('title')->get();
+        $pageCounts = Service::query()->selectRaw('page_section, COUNT(*) as total')
+            ->groupBy('page_section')->pluck('total', 'page_section');
+        $webpageSearch = trim($request->string('webpage_search')->toString());
+        $pageQuery = Service::withCount('sections')
+            ->when($webpageSearch !== '', fn ($query) => $query->where(function ($query) use ($webpageSearch) {
+                $query->where('title', 'like', "%{$webpageSearch}%")
+                    ->orWhere('slug', 'like', "%{$webpageSearch}%")
+                    ->orWhere('page_section', 'like', "%{$webpageSearch}%");
+            }))
+            ->orderBy('page_section')->orderBy('title')->orderBy('id');
+        $servicePages = (clone $pageQuery)->where('page_section', 'services')
+            ->paginate(10, ['*'], 'services_page')
+            ->appends(['tab' => 'webpage', 'record' => 'services', 'webpage_search' => $webpageSearch]);
+        $otherPages = (clone $pageQuery)->where('page_section', '!=', 'services')
+            ->paginate(10, ['*'], 'others_page')
+            ->appends(['tab' => 'webpage', 'record' => 'others', 'webpage_search' => $webpageSearch]);
         $pageSectionLabels = [
             'services' => 'Services',
             'insights' => 'Insights',
         ];
-        $industries = Industry::ordered()->get();
-        $industriesCount = $industries->count();
+        $industriesCount = Industry::count();
+        $industries = Industry::ordered()->orderBy('id')
+            ->when($webpageSearch !== '', fn ($query) => $query->where(function ($query) use ($webpageSearch) {
+                $query->where('name', 'like', "%{$webpageSearch}%")
+                    ->orWhere('slug', 'like', "%{$webpageSearch}%")
+                    ->orWhere('short_description', 'like', "%{$webpageSearch}%");
+            }))
+            ->paginate(10, ['*'], 'industries_page')
+            ->appends(['tab' => 'webpage', 'record' => 'industries', 'webpage_search' => $webpageSearch]);
 
 
         $contactsThisMonth = Contact::where('created_at', '>=', now()->startOfMonth())->count();
@@ -106,6 +137,8 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact(
             'contacts',
             'blogs',
+            'contactRecords',
+            'blogRecords',
             'contactsThisMonth',
             'contactsThisWeek',
             'publishedBlogs',
@@ -138,9 +171,13 @@ class DashboardController extends Controller
             'faqs',
             'faqsCount',
             'roles',
+            'roleOptions',
             'permissionsGrouped',
             'allUsers',
             'servicePages',
+            'otherPages',
+            'pageCounts',
+            'webpageSearch',
             'pageSectionLabels',
             'industries',
             'industriesCount',

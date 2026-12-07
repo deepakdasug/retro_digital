@@ -19,7 +19,7 @@ class IndustryController extends Controller
 
     public function index()
     {
-        $industries = Industry::ordered()->paginate(20);
+        $industries = Industry::ordered()->orderBy('id')->paginate(10);
 
         return view('admin.web-pages.industries.index', compact('industries'));
     }

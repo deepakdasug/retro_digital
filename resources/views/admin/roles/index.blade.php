@@ -14,7 +14,7 @@
             <p>Manage role hierarchies, assign granular CRUD permissions, and control user access across the admin panel.</p>
         </div>
         <div style="display:flex; align-items:center; gap:0.75rem;">
-            <span class="admin-section-total"><i class="fa-solid fa-shield-halved"></i> {{ $roles->count() }} roles</span>
+            <span class="admin-section-total"><i class="fa-solid fa-shield-halved"></i> {{ $roles->total() }} roles</span>
             @can('roles.create')
             <button type="button" class="admin-action-button" onclick="document.getElementById('createRoleCard').scrollIntoView({behavior:'smooth'})" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);">
                 <i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Create Role</span>
@@ -29,7 +29,7 @@
             <div class="admin-metric-icon is-green"><i class="fa-solid fa-user-shield"></i></div>
             <div>
                 <span class="admin-metric-label">System Roles</span>
-                <strong>{{ $roles->count() }}</strong>
+                <strong>{{ $roles->total() }}</strong>
                 <small>Configured roles</small>
             </div>
         </article>
@@ -45,7 +45,7 @@
             <div class="admin-metric-icon is-violet"><i class="fa-solid fa-users-gear"></i></div>
             <div>
                 <span class="admin-metric-label">Admin Accounts</span>
-                <strong>{{ $users->count() }}</strong>
+                <strong>{{ $users->total() }}</strong>
                 <small>Assigned staff users</small>
             </div>
         </article>
@@ -65,7 +65,7 @@
             <h3 style="margin:0; font-size:1.15rem; color:#1a2e20; font-weight:750;">
                 <i class="fa-solid fa-shield-halved" style="color:#398158; margin-right:0.4rem;"></i> Defined Roles &amp; Permissions
             </h3>
-            <span style="font-size:0.82rem; color:#64748b;">Showing all roles and their granted CRUD capabilities</span>
+            <span style="font-size:0.82rem; color:#64748b;">Roles and their granted CRUD capabilities</span>
         </div>
 
         <div class="admin-table-scroll">
@@ -97,7 +97,7 @@
                         </td>
                         <td><span style="font-family:monospace; font-size:0.8rem; background:#f1f5f9; padding:0.2rem 0.5rem; border-radius:4px; color:#475569;">{{ $role->guard_name }}</span></td>
                         <td>
-                            <span style="font-weight:600; color:#334155; font-size:0.88rem;">{{ $role->users->count() }} user(s)</span>
+                            <span style="font-weight:600; color:#334155; font-size:0.88rem;">{{ $role->users_count }} user(s)</span>
                         </td>
                         <td>
                             <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; max-width:550px;">
@@ -148,6 +148,7 @@
                 </tbody>
             </table>
         </div>
+        {{ $roles->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Roles']) }}
     </div>
 
     <!-- ASSIGN USERS TO ROLES -->
@@ -160,7 +161,7 @@
                 <p style="margin:0.25rem 0 0; font-size:0.85rem; color:#64748b;">Assign roles to administrator staff to grant or restrict their panel capabilities.</p>
             </div>
             <span style="font-size:0.82rem; font-weight:600; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; padding:0.35rem 0.75rem; border-radius:6px;">
-                {{ $users->count() }} Registered Admin(s)
+                {{ $users->total() }} Registered Admin(s)
             </span>
         </div>
 
@@ -209,7 +210,7 @@
                                 @csrf
                                 <input type="hidden" name="user_id" value="{{ $usr->id }}">
                                 <select name="role" style="padding:0.4rem 0.65rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem; background:#fff; color:#1e293b; min-width:140px;">
-                                    @foreach($roles as $r)
+                                    @foreach($roleOptions as $r)
                                         <option value="{{ $r->name }}" {{ $usr->hasRole($r->name) ? 'selected' : '' }}>
                                             {{ ucwords(str_replace('-', ' ', $r->name)) }}
                                         </option>
@@ -228,6 +229,7 @@
                 </tbody>
             </table>
         </div>
+        {{ $users->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Users']) }}
     </div>
 
     <!-- CREATE NEW ROLE CARD -->

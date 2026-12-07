@@ -98,6 +98,7 @@
                 </tbody>
             </table>
         </div>
+        {{ $testimonials->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Testimonials']) }}
 
     </div>
 @endsection

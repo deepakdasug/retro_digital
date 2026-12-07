@@ -10,7 +10,7 @@ class FaqController extends Controller
 {
     public function index()
     {
-        $faqs = Faq::ordered()->paginate(20);
+        $faqs = Faq::ordered()->orderBy('id')->paginate(10);
 
         return view('admin.faqs.index', compact('faqs'));
     }

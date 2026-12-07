@@ -75,6 +75,24 @@ class BlogEditorTest extends TestCase
         $this->assertSame(1, substr_count($response->getContent(), "sidebarToggle.addEventListener('click'"));
     }
 
+    public function test_dashboard_does_not_load_embedded_media_from_hidden_article_details(): void
+    {
+        $admin = $this->createAdminUser();
+        $post = BlogPost::create([
+            'title' => 'Media draft',
+            'slug' => 'media-draft',
+            'author_name' => $admin->name,
+            'is_published' => false,
+            'content_blocks' => [['type' => 'html', 'content' => '<iframe src="https://example.com/embed"></iframe>']],
+        ]);
+
+        $dashboard = $this->actingAs($admin)->get(route('admin.dashboard', ['tab' => 'blogs']));
+        $dashboard->assertOk();
+        $dashboard->assertDontSee('<iframe', false);
+        $dashboard->assertSee('View full article');
+        $dashboard->assertSee(route('admin.blog.preview', $post), false);
+    }
+
     public function test_testimonial_admin_views_use_shared_layout(): void
     {
         $admin = $this->createAdminUser();
