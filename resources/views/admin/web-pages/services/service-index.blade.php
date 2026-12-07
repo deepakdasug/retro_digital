@@ -70,7 +70,7 @@
     <section class="webpages-admin-card">
         <div class="webpages-header-row">
             <div class="webpages-header-info">
-                <span class="seo-eyebrow">PAGE REGISTER</span>
+                <span class="service-eyebrow">PAGE REGISTER</span>
                 <h2>Webpages Management</h2>
                 <p>View, configure, and manage dynamic landing pages across all website sections.</p>
             </div>

@@ -208,7 +208,7 @@ class IndustrySectionEditorTest extends TestCase
         $editor = $this->actingAs($admin)->get(route('admin.industries.editor', $industry));
         $editor->assertOk();
         $editor->assertSee('css/service-page-vibrant.css', false);
-        $editor->assertSee('class="seo-editor-preview seo-service-page" data-insertion-content', false);
+        $editor->assertSee('class="service-editor-preview seo-service-page" data-insertion-content', false);
 
         $preview = $this->actingAs($admin)->postJson(route('admin.industries.sections.preview', [
             'industry' => $industry,

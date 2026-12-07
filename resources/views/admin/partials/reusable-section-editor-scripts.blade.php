@@ -16,16 +16,16 @@ document.querySelectorAll('[data-layout-select]').forEach((select) => {
 });
 
 document.querySelectorAll('[data-repeater]').forEach((group) => {
-    const list = group.querySelector('.seo-repeater-items');
+    const list = group.querySelector('.service-repeater-items');
     const template = group.querySelector('[data-repeater-template]');
-    let nextIndex = list?.querySelectorAll('.seo-repeater-item').length || 0;
+    let nextIndex = list?.querySelectorAll('.service-repeater-item').length || 0;
 
     group.querySelector('[data-add-item]')?.addEventListener('click', () => {
         if (!list || !template) return;
         list.insertAdjacentHTML('beforeend', template.innerHTML.replaceAll('__INDEX__', nextIndex++));
     });
     group.addEventListener('click', (event) => {
-        if (event.target.closest('[data-remove-item]')) event.target.closest('.seo-repeater-item')?.remove();
+        if (event.target.closest('[data-remove-item]')) event.target.closest('.service-repeater-item')?.remove();
     });
 });
 
@@ -35,7 +35,7 @@ const addSectionForm = document.getElementById('add-section-form');
 const sectionTypeSelect = addSectionForm?.querySelector('select[name="section_type"]');
 const sectionFieldsContainer = addSectionForm?.querySelector('[data-add-section-fields]');
 const addSectionSubmit = addSectionForm?.querySelector('[data-add-section-submit]');
-const sectionOrderContainer = addSectionForm?.querySelector('.seo-add-section-order');
+const sectionOrderContainer = addSectionForm?.querySelector('.service-add-section-order');
 const sectionPositionInput = addSectionForm?.querySelector('[name="sort_order"]');
 const hasExistingFaq = @json((bool) ($hasExistingFaq ?? false));
 const sectionPreviewButton = document.querySelector('[data-preview-section]');
@@ -666,7 +666,7 @@ const mountCustomBuilder = (root) => {
 const renderCustomBuilder = (defaults = null) => {
     sectionFieldsContainer.replaceChildren();
     const root = document.createElement('div');
-    root.className = 'seo-field-full custom-section-builder';
+    root.className = 'service-field-full custom-section-builder';
     root.dataset.customBuilder = '';
     root.dataset.prefix = 'content';
 
@@ -754,7 +754,7 @@ const renderCustomBuilder = (defaults = null) => {
             <div class="csb-fields-panel">
                 <div class="csb-fields-header">
                     <p>Define dynamic variables (e.g. <code>@{{ heading }}</code>) to bind inputs. If not needed, you can simply write text directly in the HTML tab.</p>
-                    <button type="button" class="seo-section-preview-button csb-add-field-btn" data-add-custom-field>
+                    <button type="button" class="service-section-preview-button csb-add-field-btn" data-add-custom-field>
                         <i class="fa-solid fa-plus"></i> Add field
                     </button>
                 </div>
@@ -779,7 +779,7 @@ document.querySelectorAll('[data-custom-builder]').forEach(mountCustomBuilder);
 const placeInsertionPreview = () => {
     const container = document.querySelector(stageContainerSelector);
     if (!container || !insertionPreview || !sectionPositionInput || insertionPreview.hidden) return;
-    const sections = Array.from(container.querySelectorAll(':scope > .seo-editor-section:not(.seo-editor-insertion-preview)'));
+    const sections = Array.from(container.querySelectorAll(':scope > .service-editor-section:not(.service-editor-insertion-preview)'));
     const position = Math.max(1, Math.min(sections.length + 1, Number(sectionPositionInput.value || sections.length + 1)));
     sectionPositionInput.value = position;
     sectionPositionInput.max = sections.length + 1;
@@ -795,8 +795,8 @@ sectionPositionInput?.addEventListener('change', placeInsertionPreview);
 
 const makeSectionField = (key, field, name, value = '') => {
     const wrapper = document.createElement('div');
-    wrapper.className = 'seo-field';
-    if (['textarea', 'richtext', 'image'].includes(field.type)) wrapper.classList.add('seo-field-full');
+    wrapper.className = 'service-field';
+    if (['textarea', 'richtext', 'image'].includes(field.type)) wrapper.classList.add('service-field-full');
     const label = document.createElement('label');
     label.textContent = field.label || key.replaceAll('_', ' ');
     const fieldId = `add-section-field-${++sectionFieldId}`;
@@ -835,21 +835,21 @@ const renderSectionFields = (fields, defaults) => {
             return;
         }
         const group = document.createElement('div');
-        group.className = 'seo-field seo-field-full seo-add-repeater';
+        group.className = 'service-field service-field-full service-add-repeater';
         const groupLabel = document.createElement('label');
         groupLabel.textContent = field.label || key.replaceAll('_', ' ');
         group.appendChild(groupLabel);
         const rows = document.createElement('div');
-        rows.className = 'seo-repeater-items';
+        rows.className = 'service-repeater-items';
         const appendRow = (rowData = {}) => {
             const row = document.createElement('div');
-            row.className = 'seo-repeater-item';
+            row.className = 'service-repeater-item';
             Object.entries(field.fields || {}).forEach(([childKey, childField]) => {
                 row.appendChild(makeSectionField(childKey, childField, `content[${key}][${rows.children.length}][${childKey}]`, rowData?.[childKey] ?? ''));
             });
             const remove = document.createElement('button');
             remove.type = 'button';
-            remove.className = 'seo-add-repeater-remove';
+            remove.className = 'service-add-repeater-remove';
             remove.setAttribute('aria-label', 'Remove item');
             remove.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
             remove.addEventListener('click', () => {
@@ -864,7 +864,7 @@ const renderSectionFields = (fields, defaults) => {
         (defaults?.[key] || []).forEach(appendRow);
         const add = document.createElement('button');
         add.type = 'button';
-        add.className = 'seo-section-preview-button seo-add-repeater-button';
+        add.className = 'service-section-preview-button service-add-repeater-button';
         add.textContent = 'Add item';
         add.addEventListener('click', () => appendRow());
         group.append(rows, add);
@@ -893,7 +893,7 @@ sectionTypeSelect?.addEventListener('change', async () => {
         else renderSectionFields(result.fields, result.defaults);
         if (insertionPreview) {
             insertionPreview.hidden = false;
-            insertionPreviewContent.innerHTML = '<p class="seo-editor-insertion-empty">Fill in the fields, then select Preview layout to see it here.</p>';
+            insertionPreviewContent.innerHTML = '<p class="service-editor-insertion-empty">Fill in the fields, then select Preview layout to see it here.</p>';
             placeInsertionPreview();
         }
         if (hasExistingFaq && ['faq', 'seo_faq'].includes(type)) {
@@ -941,7 +941,7 @@ sectionPreviewButton?.addEventListener('click', async () => {
         sectionPreviewDialogContent.innerHTML = result.html;
         if (insertionPreview) {
             insertionPreview.querySelector('[data-insertion-position]').textContent = sectionPositionInput?.value || '1';
-            insertionPreviewContent.innerHTML = '<p class="seo-editor-insertion-empty">The section preview is open in the preview window.</p>';
+            insertionPreviewContent.innerHTML = '<p class="service-editor-insertion-empty">The section preview is open in the preview window.</p>';
         }
     } catch (error) {
         if (requestId === sectionPreviewRequestId) {
@@ -980,11 +980,11 @@ savedPagePreviewDialog?.addEventListener('close', () => {
 
 const savePageForm = document.getElementById('save-page-form');
 @if(session('page_saved'))
-document.querySelectorAll('.seo-editor-edit').forEach((editor) => { editor.open = false; });
+document.querySelectorAll('.service-editor-edit').forEach((editor) => { editor.open = false; });
 @endif
 document.querySelectorAll('[data-toggle-section]').forEach((button) => {
     button.addEventListener('click', () => {
-        const section = button.closest('.seo-editor-section');
+        const section = button.closest('.service-editor-section');
         const collapsed = section?.classList.toggle('is-collapsed');
         button.setAttribute('aria-expanded', String(!collapsed));
         button.querySelector('span').textContent = collapsed ? 'Expand' : 'Collapse';
@@ -994,8 +994,8 @@ document.querySelectorAll('[data-toggle-section]').forEach((button) => {
 document.querySelectorAll('[data-section-order]').forEach((input) => {
     const applySectionOrder = () => {
         const container = document.querySelector(stageContainerSelector);
-        const sections = Array.from(container?.querySelectorAll(':scope > .seo-editor-section:not(.seo-editor-insertion-preview)') || []);
-        const section = input.closest('.seo-editor-section');
+        const sections = Array.from(container?.querySelectorAll(':scope > .service-editor-section:not(.service-editor-insertion-preview)') || []);
+        const section = input.closest('.service-editor-section');
         if (!container || !section || !sections.length) return;
 
         const currentIndex = sections.indexOf(section);
@@ -1030,7 +1030,7 @@ document.querySelectorAll('[data-section-order]').forEach((input) => {
 const pendingSectionRemovals = new Set();
 document.querySelectorAll('[data-remove-section]').forEach((button) => {
     button.addEventListener('click', () => {
-        const section = button.closest('.seo-editor-section');
+        const section = button.closest('.service-editor-section');
         const sectionId = button.dataset.removeSection;
         const isPending = pendingSectionRemovals.has(sectionId);
         if (isPending) pendingSectionRemovals.delete(sectionId);
@@ -1052,7 +1052,7 @@ savePageForm?.addEventListener('submit', () => {
 
     savePageForm.querySelectorAll('[name="removed_sections[]"]').forEach((input) => input.remove());
     savePageForm.querySelectorAll('[name="ordered_sections[]"]').forEach((input) => input.remove());
-    document.querySelectorAll(`${stageContainerSelector} > .seo-editor-section:not(.seo-editor-insertion-preview)`).forEach((section) => {
+    document.querySelectorAll(`${stageContainerSelector} > .service-editor-section:not(.service-editor-insertion-preview)`).forEach((section) => {
         const orderInput = document.createElement('input');
         orderInput.type = 'hidden';
         orderInput.name = 'ordered_sections[]';
@@ -1073,7 +1073,7 @@ if (toggleAllBtn) {
     let allCollapsed = false;
     toggleAllBtn.addEventListener('click', () => {
         allCollapsed = !allCollapsed;
-        document.querySelectorAll('.seo-editor-section:not(.seo-editor-insertion-preview)').forEach((sec) => {
+        document.querySelectorAll('.service-editor-section:not(.service-editor-insertion-preview)').forEach((sec) => {
             sec.classList.toggle('is-collapsed', allCollapsed);
             const btn = sec.querySelector('[data-toggle-section]');
             if (btn) {

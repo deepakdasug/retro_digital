@@ -21,7 +21,7 @@ class IndustryController extends Controller
     {
         $industries = Industry::ordered()->paginate(20);
 
-        return view('admin.industries.index', compact('industries'));
+        return view('admin.web-pages.industries.index', compact('industries'));
     }
 
     public function create()
@@ -31,7 +31,7 @@ class IndustryController extends Controller
             'sort_order' => (Industry::max('sort_order') ?? 0) + 1,
         ]);
 
-        return view('admin.industries.settings', [
+        return view('admin.web-pages.industries.settings', [
             'industry' => $industry,
             'isCreate' => true,
         ]);
@@ -49,7 +49,7 @@ class IndustryController extends Controller
 
     public function edit(Industry $industry)
     {
-        return view('admin.industries.settings', [
+        return view('admin.web-pages.industries.settings', [
             'industry' => $industry,
             'isCreate' => false,
         ]);
@@ -82,7 +82,7 @@ class IndustryController extends Controller
         $orderedTokens = $industry->orderedSectionTokens();
         $sectionsById = $industry->sections->keyBy('id');
 
-        return view('admin.industries.editor', compact(
+        return view('admin.web-pages.industries.editor', compact(
             'industry',
             'sectionsMeta',
             'templates',

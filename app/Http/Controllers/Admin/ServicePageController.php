@@ -32,7 +32,7 @@ class ServicePageController extends Controller
         $pages = Service::withCount('sections')->orderBy('page_section')->orderBy('title')->get();
         $sectionLabels = self::PAGE_SECTIONS;
 
-        return view('admin.services.service-index', compact('pages', 'sectionLabels'));
+        return view('admin.web-pages.services.service-index', compact('pages', 'sectionLabels'));
     }
 
     public function create()
@@ -44,7 +44,7 @@ class ServicePageController extends Controller
         }
         $isCreate = true;
 
-        return view('admin.services.service-settings', compact('service', 'sectionOptions', 'isCreate'));
+        return view('admin.web-pages.services.service-settings', compact('service', 'sectionOptions', 'isCreate'));
     }
 
     public function store(Request $request)
@@ -113,7 +113,7 @@ class ServicePageController extends Controller
         $sectionOptions = self::SERVICE_PAGE_SECTIONS;
         $isCreate = false;
 
-        return view('admin.services.service-settings', compact('service', 'sectionOptions', 'isCreate'));
+        return view('admin.web-pages.services.service-settings', compact('service', 'sectionOptions', 'isCreate'));
     }
 
     public function updateSettings(Request $request, Service $service)
@@ -147,7 +147,7 @@ class ServicePageController extends Controller
         $templates = $this->layoutTemplates($service);
         $sectionLabels = self::PAGE_SECTIONS;
 
-        $layout = config('page_layouts.' . $service->page_section . '.editor', 'admin.services.service-editor');
+        $layout = config('page_layouts.' . $service->page_section . '.editor', 'admin.web-pages.services.service-editor');
 
         return view($layout, compact('service', 'templates', 'sectionLabels'));
     }

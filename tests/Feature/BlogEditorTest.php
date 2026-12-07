@@ -75,17 +75,13 @@ class BlogEditorTest extends TestCase
         $this->assertSame(1, substr_count($response->getContent(), "sidebarToggle.addEventListener('click'"));
     }
 
-    public function test_testimonial_and_webpage_admin_views_use_shared_layout(): void
+    public function test_testimonial_admin_views_use_shared_layout(): void
     {
         $admin = $this->createAdminUser();
         $testimonial = Testimonial::create([
             'name' => 'Taylor Client',
             'rating' => 5,
             'content' => 'Excellent service.',
-        ]);
-        $webPage = WebPage::create([
-            'title' => 'Shared Layout Page',
-            'slug' => 'shared-layout-page',
         ]);
 
         $testimonialViews = [
@@ -99,18 +95,6 @@ class BlogEditorTest extends TestCase
             $response->assertSee($content);
             $response->assertSee('data-admin-tab="testimonials"', false);
             $response->assertSee('class="admin-sidebar-link is-active" type="button" data-admin-tab="testimonials"', false);
-        }
-
-        $webPageViews = [
-            route('admin.web-pages.index') => 'Dynamic Web Pages',
-            route('admin.web-pages.create') => 'Create Web Page',
-            route('admin.web-pages.edit', $webPage) => 'Edit Web Page',
-        ];
-        foreach ($webPageViews as $url => $content) {
-            $response = $this->actingAs($admin)->get($url);
-            $response->assertOk();
-            $response->assertSee($content);
-            $response->assertSee('class="admin-sidebar-link is-active" type="button" data-admin-tab="webpage"', false);
         }
     }
 

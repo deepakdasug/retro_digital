@@ -7,7 +7,7 @@
 return [
     'services' => [
         'show' => 'services.layouts.service-default-layout',
-        'editor' => 'admin.services.service-editor',
+        'editor' => 'admin.web-pages.services.service-editor',
         'pages' => [
             'social-media-marketing' => [
                 'show' => 'services.layouts.service-layout',
@@ -58,10 +58,10 @@ return [
     ],
     'insights' => [
         'show' => 'services.layouts.service-default-layout',
-        'editor' => 'admin.services.service-editor',
+        'editor' => 'admin.web-pages.services.service-editor',
     ],
     'others' => [
         'show' => 'services.layouts.service-default-layout',
-        'editor' => 'admin.services.service-editor',
+        'editor' => 'admin.web-pages.services.service-editor',
     ],
 ];

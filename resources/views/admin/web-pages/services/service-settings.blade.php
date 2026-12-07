@@ -96,25 +96,25 @@
         @unless($isCreate)@method('PUT')@endunless
 
         <div class="webpages-form-intro">
-            <span class="seo-eyebrow">STEP 1 · PAGE DETAILS &amp; SEARCH ENGINE SETTINGS</span>
+            <span class="service-eyebrow">STEP 1 · PAGE DETAILS &amp; SEARCH ENGINE SETTINGS</span>
             <h2>{{ $isCreate ? 'Create a New Webpage' : 'Webpage Settings' }}</h2>
             <p>Choose the page type to select its URL and layout, then build and rearrange its content in the visual sections editor.</p>
         </div>
 
         @if($errors->any())
-            <div class="seo-editor-flash" style="border-color:#e5b9b9;background:#fff3f3;color:#8f2727; margin-bottom: 1.5rem;">
+            <div class="service-editor-flash" style="border-color:#e5b9b9;background:#fff3f3;color:#8f2727; margin-bottom: 1.5rem;">
                 <i class="fa-solid fa-circle-exclamation" style="margin-right: 6px;"></i> Please check the highlighted form values below and try again.
             </div>
         @endif
 
-        <div class="seo-settings-fields">
-            <div class="seo-settings-field full">
+        <div class="service-settings-fields">
+            <div class="service-settings-field full">
                 <label for="title">Page Title *</label>
                 <input id="title" name="title" value="{{ old('title', $service->title) }}" required maxlength="200" placeholder="e.g. Search Engine Optimization">
                 @error('title')<small style="color: #c53030;">{{ $message }}</small>@enderror
             </div>
             
-            <div class="seo-settings-field">
+            <div class="service-settings-field">
                 <label for="page_section">Page Type / Layout *</label>
                 <select id="page_section" name="page_section" required>
                     @foreach($sectionOptions as $key => $label)
@@ -124,52 +124,52 @@
                 @error('page_section')<small style="color: #c53030;">{{ $message }}</small>@enderror
             </div>
 
-            <div class="seo-settings-field">
+            <div class="service-settings-field">
                 <label for="slug">URL Slug *</label>
                 <input id="slug" name="slug" value="{{ old('slug', $service->slug) }}" required maxlength="120" pattern="[a-z0-9-]+" placeholder="e.g. search-engine-optimization">
                 @error('slug')<small style="color: #c53030;">{{ $message }}</small>@enderror
             </div>
 
-            <div class="seo-settings-field full seo-url-preview">
+            <div class="service-settings-field full service-url-preview">
                 <label>Live URL Preview</label>
                 <code id="pageUrlPreview" style="font-size: 0.92rem; padding: 0.75rem 1rem;">{{ old('page_section', $service->page_section ?: 'services') === 'industries' ? '/who-we-serve' : '/' . old('page_section', $service->page_section ?: 'services') }}/{{ old('slug', $service->slug ?: 'your-page') }}</code>
             </div>
 
-            <div class="seo-settings-field full">
+            <div class="service-settings-field full">
                 <label for="meta_title">SEO Meta Title</label>
                 <input id="meta_title" name="meta_title" value="{{ old('meta_title', $service->meta_title) }}" maxlength="255" placeholder="e.g. Best SEO Services Company | Retrotech Digital">
             </div>
 
-            <div class="seo-settings-field full">
+            <div class="service-settings-field full">
                 <label for="meta_description">SEO Meta Description</label>
                 <textarea id="meta_description" name="meta_description" maxlength="1000" placeholder="Meta description for search engine ranking (150-160 characters recommended)...">{{ old('meta_description', $service->meta_description) }}</textarea>
             </div>
 
-            <div class="seo-settings-field full">
+            <div class="service-settings-field full">
                 <label for="meta_keywords">Meta Keywords (Comma separated)</label>
                 <input id="meta_keywords" name="meta_keywords" value="{{ old('meta_keywords', $service->meta_keywords) }}" maxlength="1000" placeholder="seo services, technical seo, local seo, google ranking">
             </div>
 
-            <div class="seo-settings-field full">
+            <div class="service-settings-field full">
                 <label for="og_image">Social Preview Image URL or Path</label>
                 <input id="og_image" name="og_image" value="{{ old('og_image', $service->og_image) }}" maxlength="500" placeholder="https://example.com/image.jpg or assets/images/...">
                 @if($service->og_image)
                     <div style="margin-top: 8px;">
-                        <img class="seo-existing-image" src="{{ \App\Support\ImageUrl::resolve($service->og_image) }}" alt="Current social preview image">
+                        <img class="service-existing-image" src="{{ \App\Support\ImageUrl::resolve($service->og_image) }}" alt="Current social preview image">
                     </div>
                 @endif
                 <label for="og_image_file" style="margin-top: 10px;">Or Upload a Replacement Image</label>
                 <input id="og_image_file" type="file" name="og_image_file" accept="image/jpeg,image/png,image/webp,image/gif">
             </div>
 
-            <div class="seo-settings-field full">
+            <div class="service-settings-field full">
                 <label for="schema_markup">Custom Schema Markup (JSON-LD)</label>
                 <textarea id="schema_markup" name="schema_markup" rows="8" style="font-family: Consolas, Monaco, monospace; font-size: 0.88rem; line-height: 1.55;" placeholder='Paste custom JSON-LD schema or leave empty for auto-generated Service schema...'>{{ old('schema_markup', $service->schema_markup) }}</textarea>
                 <small style="color: #617867;">Leave empty to automatically generate Google Service &amp; FAQPage schemas from page content.</small>
             </div>
         </div>
 
-        <div class="seo-settings-footer" style="padding-top: 1.5rem; border-top: 1px solid #e7efe9; margin-top: 2rem;">
+        <div class="service-settings-footer" style="padding-top: 1.5rem; border-top: 1px solid #e7efe9; margin-top: 2rem;">
             <a href="{{ route('admin.webpages.index') }}" style="color: #617268; font-weight: 600;">
                 <i class="fa-solid fa-arrow-left"></i> Cancel and Return
             </a>

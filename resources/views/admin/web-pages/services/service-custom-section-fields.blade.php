@@ -3,7 +3,7 @@
     $schema = old('sections.'.$section->id.'.content.schema', $data['schema'] ?? []);
     $values = old('sections.'.$section->id.'.content.values', $data['values'] ?? []);
 @endphp
-<div class="seo-field seo-field-full custom-section-builder"
+<div class="service-field service-field-full custom-section-builder"
     data-custom-builder
     data-prefix="{{ $prefix }}"
     data-schema="{{ json_encode($schema) }}"
@@ -92,7 +92,7 @@
         <div class="csb-fields-panel">
             <div class="csb-fields-header">
                 <p>Define dynamic variables (e.g. <code>@{{ heading }}</code>) to bind inputs. If not needed, you can simply write text directly in the HTML tab.</p>
-                <button type="button" class="seo-section-preview-button csb-add-field-btn" data-add-custom-field>
+                <button type="button" class="service-section-preview-button csb-add-field-btn" data-add-custom-field>
                     <i class="fa-solid fa-plus"></i> Add field
                 </button>
             </div>

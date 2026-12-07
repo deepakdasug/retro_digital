@@ -633,11 +633,11 @@
 }
 
 .admin-dashboard-page .form-control:focus,
-.admin-dashboard-page .seo-field input:focus,
-.admin-dashboard-page .seo-field textarea:focus,
-.admin-dashboard-page .seo-field select:focus,
-.admin-dashboard-page .seo-settings-field input:focus,
-.admin-dashboard-page .seo-settings-field textarea:focus {
+.admin-dashboard-page .service-field input:focus,
+.admin-dashboard-page .service-field textarea:focus,
+.admin-dashboard-page .service-field select:focus,
+.admin-dashboard-page .service-settings-field input:focus,
+.admin-dashboard-page .service-settings-field textarea:focus {
   border-color: var(--av-emerald) !important;
   background: #ffffff;
   outline: none;
@@ -712,14 +712,14 @@
    Visual editor shell (industry / service editors) — same vibrant language
    ========================================================================== */
 
-.seo-editor-layout {
+.service-editor-layout {
   background:
     radial-gradient(1000px 560px at 0% -10%, rgba(16, 185, 129, 0.16), transparent 62%),
     radial-gradient(820px 500px at 100% 0%, rgba(4, 120, 87, 0.12), transparent 58%),
     linear-gradient(180deg, #f4fbf6 0%, #eef8f1 100%);
 }
 
-.seo-editor-layout .seo-editor-topbar {
+.service-editor-layout .service-editor-topbar {
   border-bottom: 1px solid rgba(6, 95, 70, 0.14);
   background:
     linear-gradient(120deg, rgba(255, 255, 255, 0.98), rgba(240, 253, 244, 0.95) 62%, rgba(220, 252, 231, 0.6));
@@ -728,12 +728,12 @@
     inset 0 1px 0 #ffffff;
 }
 
-.seo-editor-layout .seo-editor-brand {
+.service-editor-layout .service-editor-brand {
   color: #0d3b25;
 }
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .seo-editor-layout .seo-editor-brand span {
+  .service-editor-layout .service-editor-brand span {
     background: linear-gradient(92deg, #052e1b, #047857 55%, #22c55e);
     -webkit-background-clip: text;
     background-clip: text;
@@ -742,22 +742,22 @@
   }
 }
 
-.seo-editor-layout .seo-editor-actions a,
-.seo-editor-layout .seo-editor-actions button {
+.service-editor-layout .service-editor-actions a,
+.service-editor-layout .service-editor-actions button {
   border-color: rgba(16, 185, 129, 0.28);
   background: #ffffff;
   color: #047857;
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.seo-editor-layout .seo-editor-actions a:hover,
-.seo-editor-layout .seo-editor-actions button:hover {
+.service-editor-layout .service-editor-actions a:hover,
+.service-editor-layout .service-editor-actions button:hover {
   border-color: rgba(16, 185, 129, 0.55);
   background: linear-gradient(135deg, #ecfdf5, #dcfce7);
   transform: translateY(-1px);
 }
 
-.seo-editor-layout .seo-editor-intro {
+.service-editor-layout .service-editor-intro {
   border: 1px solid rgba(6, 95, 70, 0.14);
   border-radius: 18px;
   background:
@@ -766,92 +766,92 @@
   box-shadow: 0 20px 44px -34px rgba(4, 120, 87, 0.6);
 }
 
-.seo-editor-layout .seo-editor-intro h1 {
+.service-editor-layout .service-editor-intro h1 {
   color: #0d3522;
 }
 
-.seo-editor-layout .seo-editor-section-count {
+.service-editor-layout .service-editor-section-count {
   border-color: rgba(16, 185, 129, 0.26);
   background: linear-gradient(135deg, #ecfdf5, #dcfce7);
   color: #047857;
 }
 
-.seo-editor-layout .seo-toggle-all-btn {
+.service-editor-layout .service-toggle-all-btn {
   border-color: rgba(16, 185, 129, 0.3);
   background: #ffffff;
   color: #047857;
 }
 
-.seo-editor-layout .seo-toggle-all-btn:hover {
+.service-editor-layout .service-toggle-all-btn:hover {
   background: linear-gradient(135deg, #ecfdf5, #dcfce7);
 }
 
-.seo-editor-layout .seo-save-page-form {
+.service-editor-layout .service-save-page-form {
   border-color: #0b7a4b;
   background: linear-gradient(120deg, #042e1f 0%, #047857 45%, #16a34a 100%);
   box-shadow: 0 20px 40px -24px rgba(4, 120, 87, 0.85);
 }
 
-.seo-editor-layout .seo-save-page-form .seo-editor-save {
+.service-editor-layout .service-save-page-form .service-editor-save {
   border-color: #86efac;
   background: linear-gradient(135deg, #bbf7d0, #86efac);
   color: #052e1b;
   box-shadow: 0 10px 22px -12px rgba(134, 239, 172, 0.9);
 }
 
-.seo-editor-layout .seo-save-page-form .seo-editor-save:hover {
+.service-editor-layout .service-save-page-form .service-editor-save:hover {
   background: linear-gradient(135deg, #dcfce7, #bbf7d0);
 }
 
-.seo-editor-layout .seo-editor-section {
+.service-editor-layout .service-editor-section {
   border-color: rgba(6, 95, 70, 0.14);
   border-radius: 16px;
   box-shadow: 0 16px 36px -30px rgba(4, 120, 87, 0.6);
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.seo-editor-layout .seo-editor-section:hover {
+.service-editor-layout .service-editor-section:hover {
   border-color: rgba(16, 185, 129, 0.34);
   box-shadow: 0 22px 44px -30px rgba(4, 120, 87, 0.7);
 }
 
-.seo-editor-layout .seo-editor-section-bar {
+.service-editor-layout .service-editor-section-bar {
   border-bottom-color: rgba(6, 95, 70, 0.12);
   background: linear-gradient(90deg, #e8f8ed 0%, #dcfce7 100%);
   color: #0d3b25;
 }
 
-.seo-editor-layout .seo-editor-section-bar>span>i {
+.service-editor-layout .service-editor-section-bar>span>i {
   color: #10b981;
 }
 
-.seo-editor-layout .seo-editor-collapse {
+.service-editor-layout .service-editor-collapse {
   border-color: rgba(16, 185, 129, 0.32);
   background: #ffffff;
   color: #047857;
 }
 
-.seo-editor-layout .seo-editor-collapse:hover {
+.service-editor-layout .service-editor-collapse:hover {
   background: linear-gradient(135deg, #ecfdf5, #dcfce7);
 }
 
-.seo-editor-layout .seo-editor-edit summary {
+.service-editor-layout .service-editor-edit summary {
   color: #047857;
 }
 
-.seo-editor-layout .seo-editor-save {
+.service-editor-layout .service-editor-save {
   background: linear-gradient(125deg, #064e3b, #059669 55%, #22c55e);
   color: #ffffff;
   box-shadow: 0 12px 24px -14px rgba(16, 185, 129, 0.9);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.seo-editor-layout .seo-editor-save:hover {
+.service-editor-layout .service-editor-save:hover {
   transform: translateY(-1px);
   box-shadow: 0 18px 30px -16px rgba(16, 185, 129, 0.95);
 }
 
-.seo-editor-layout .seo-add-section {
+.service-editor-layout .service-add-section {
   border-color: rgba(16, 185, 129, 0.32);
   background:
     linear-gradient(90deg, #047857, #22c55e) left / 5px 100% no-repeat,
@@ -859,26 +859,26 @@
   box-shadow: 0 16px 34px -30px rgba(4, 120, 87, 0.6);
 }
 
-.seo-editor-layout .seo-add-section-icon {
+.service-editor-layout .service-add-section-icon {
   background: linear-gradient(135deg, #047857, #10b981 55%, #4ade80);
   box-shadow: 0 10px 22px -12px rgba(16, 185, 129, 0.9);
 }
 
-.seo-editor-layout .seo-add-section-heading h2 {
+.service-editor-layout .service-add-section-heading h2 {
   color: #0d3522;
 }
 
-.seo-editor-layout .seo-field input:focus,
-.seo-editor-layout .seo-field textarea:focus,
-.seo-editor-layout .seo-field select:focus,
-.seo-editor-layout .seo-settings-field input:focus,
-.seo-editor-layout .seo-settings-field textarea:focus {
+.service-editor-layout .service-field input:focus,
+.service-editor-layout .service-field textarea:focus,
+.service-editor-layout .service-field select:focus,
+.service-editor-layout .service-settings-field input:focus,
+.service-editor-layout .service-settings-field textarea:focus {
   border-color: #10b981;
   outline: none;
   box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
 }
 
-.seo-editor-layout .seo-settings-card {
+.service-editor-layout .service-settings-card {
   border-color: rgba(6, 95, 70, 0.14);
   border-radius: 20px;
   background:
