@@ -81,6 +81,9 @@
         </a>
         <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
             @unless($isCreate)
+                <button type="button" class="webpages-sub-link" data-open-saved-page-preview style="font-family: inherit; cursor: pointer;">
+                    <i class="fa-regular fa-eye"></i> Preview Saved Page
+                </button>
                 <a href="{{ route('admin.webpages.editor', $service) }}" class="webpages-sub-link primary">
                     <i class="fa-solid fa-cubes"></i> Visual Sections Editor
                 </a>
@@ -155,7 +158,7 @@
                 <input id="og_image" name="og_image" value="{{ old('og_image', $service->og_image) }}" maxlength="500" placeholder="https://example.com/image.jpg or assets/images/...">
                 @if($service->og_image)
                     <div style="margin-top: 8px;">
-                        <img class="service-existing-image" src="{{ \App\Support\ImageUrl::resolve($service->og_image) }}" alt="Current social preview image">
+                        <img class="service-existing-image" src="{{ \App\Models\Service::resolveImageUrl($service->og_image) }}" alt="Current social preview image">
                     </div>
                 @endif
                 <label for="og_image_file" style="margin-top: 10px;">Or Upload a Replacement Image</label>
@@ -178,11 +181,45 @@
             </button>
         </div>
     </form>
+
+    @unless($isCreate)
+        <dialog class="service-section-preview-dialog service-saved-page-dialog" data-saved-page-preview aria-label="Saved page preview">
+            <div class="service-section-preview-dialog-header">
+                <button type="button" class="service-section-preview-close" data-close-saved-page-preview aria-label="Close saved page preview">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="service-section-preview-dialog-content service-saved-page-preview-content">
+                <iframe data-saved-page-preview-frame
+                    data-src="{{ route('webpages.show', ['section' => $service->page_section, 'slug' => $service->slug]) }}"
+                    title="Saved {{ $service->title }} page" loading="lazy"></iframe>
+            </div>
+        </dialog>
+    @endunless
 </div>
 @endsection
 
 @push('scripts')
 <script>
+const savedPagePreviewDialog = document.querySelector('[data-saved-page-preview]');
+const savedPagePreviewFrame = savedPagePreviewDialog?.querySelector('[data-saved-page-preview-frame]');
+document.querySelector('[data-open-saved-page-preview]')?.addEventListener('click', () => {
+    if (!savedPagePreviewDialog || !savedPagePreviewFrame) return;
+    if (!savedPagePreviewFrame.hasAttribute('src')) {
+        savedPagePreviewFrame.src = savedPagePreviewFrame.dataset.src;
+    }
+    savedPagePreviewDialog.showModal();
+});
+savedPagePreviewDialog?.querySelector('[data-close-saved-page-preview]')?.addEventListener('click', () => {
+    savedPagePreviewDialog.close();
+});
+savedPagePreviewDialog?.addEventListener('click', (event) => {
+    if (event.target === savedPagePreviewDialog) savedPagePreviewDialog.close();
+});
+savedPagePreviewDialog?.addEventListener('close', () => {
+    savedPagePreviewFrame?.removeAttribute('src');
+});
+
 const sectionInput = document.getElementById('page_section');
 const slugInput = document.getElementById('slug');
 const urlPreview = document.getElementById('pageUrlPreview');

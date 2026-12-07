@@ -1,5 +1,5 @@
 @php
-    $image = \App\Support\ImageUrl::resolve($data['image'] ?? null);
+    $image = \App\Models\Service::resolveImageUrl($data['image'] ?? null);
     $heading = trim((string) ($data['heading'] ?? ''));
     $body = trim((string) ($data['body'] ?? ''));
     $icon = $data['icon'] ?? 'fa-solid fa-layer-group';

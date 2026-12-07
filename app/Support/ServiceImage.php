@@ -18,7 +18,7 @@ class ServiceImage
             && parse_url($image, PHP_URL_PATH) === '/' . $stockImage;
 
         return [
-            'url' => $isOriginalStock ? $fallback : (ImageUrl::resolve($image) ?? $fallback),
+            'url' => $isOriginalStock ? $fallback : (Service::resolveImageUrl($image) ?? $fallback),
             'fallback' => $fallback,
         ];
     }

@@ -28,7 +28,7 @@
             <div class="why-cards-stage">
                 @foreach($items as $item)
                     @php
-                        $image = \App\Support\ImageUrl::resolve($item['image'] ?? null);
+                        $image = \App\Models\Service::resolveImageUrl($item['image'] ?? null);
                         $icon = $item['icon'] ?? 'fa-solid fa-award';
                         $lines = collect(preg_split('/\R/', (string) ($item['deliverables'] ?? '')))->map(fn ($line) => trim($line))->filter()->values();
                         $link = trim((string) ($item['link'] ?? ''));

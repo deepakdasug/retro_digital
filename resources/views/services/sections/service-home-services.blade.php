@@ -31,7 +31,7 @@
             <div class="services-showcase-grid">
                 @foreach($items as $item)
                     @php
-                        $image = \App\Support\ImageUrl::resolve($item['image'] ?? null);
+                        $image = \App\Models\Service::resolveImageUrl($item['image'] ?? null);
                         $icon = $item['icon'] ?? 'fa-solid fa-code';
                         $tags = collect(explode(',', (string) ($item['tags'] ?? '')))->map(fn ($tag) => trim($tag))->filter()->values();
                         $link = trim((string) ($item['link'] ?? ''));

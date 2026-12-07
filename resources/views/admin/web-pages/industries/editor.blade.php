@@ -40,20 +40,34 @@
 @endpush
 
 @section('content')
-@if(session('page_saved'))
-<main class="service-save-complete" role="status" aria-live="polite">
-    <div class="service-save-complete-card">
-        <p>{{ session('success') }}</p>
-        <nav class="service-save-complete-actions" aria-label="After saving">
-            <a href="{{ route('admin.dashboard', ['tab' => 'industries']) }}">Go to admin dashboard</a>
-            <a href="{{ route('admin.industries.editor', $industry) }}" style="background:#fff;color:#2f6f46;">Back to visual editor</a>
-            @if($industry->is_published)
-                <a href="{{ route('industries.show', ['slug' => $industry->slug]) }}" target="_blank" rel="noopener">View page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            @endif
-        </nav>
-    </div>
-</main>
-@else
+<style>
+    .service-save-notice {
+        width: 100%;
+        box-sizing: border-box;
+        background: #e7f7ec;
+        border: 1px solid #27623c;
+        color: #14532d;
+        padding: 1rem 1.5rem;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(39, 98, 60, 0.15);
+        animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown {
+        from { transform: translateY(-20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    .service-save-notice p {
+        margin: 0;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+    .service-save-notice.is-dismissing {
+        opacity: 0;
+        transform: translateY(-12px);
+        transition: opacity .25s ease, transform .25s ease;
+    }
+</style>
 @php
     $heroImage = \App\Models\Industry::resolveImageUrl($industry->hero_image);
     $introImage = \App\Models\Industry::resolveImageUrl($industry->intro_image);
@@ -70,9 +84,10 @@
         <span>Retrotech Digital · Admin</span>
     </a>
     <div class="service-editor-actions">
+        <a href="{{ route('admin.dashboard', ['tab' => 'industries']) }}">Go to admin dashboard</a>
         <a href="{{ route('admin.industries.edit', $industry) }}">Page settings</a>
         @if($industry->is_published)
-            <a href="{{ route('industries.show', ['slug' => $industry->slug]) }}" target="_blank" rel="noopener">View live page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a href="{{ route('industries.show', ['slug' => $industry->slug]) }}" target="_blank" rel="noopener">View page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         @endif
     </div>
 </header>
@@ -97,14 +112,32 @@
                 <span style="padding:3px 9px;border-radius:999px;background:#dcfce7;color:#047857;font-weight:700;font-size:.75rem;">Draft (not visible publicly)</span>
             @endunless
         </div>
+        <button type="button" class="service-section-preview-button service-editor-live-page-trigger" data-open-saved-page-preview>
+            <i class="fa-regular fa-eye" aria-hidden="true"></i> Preview the saved page
+        </button>
+        <dialog class="service-section-preview-dialog service-saved-page-dialog" data-saved-page-preview aria-label="Saved page preview">
+            <div class="service-section-preview-dialog-header">
+                <button type="button" class="service-section-preview-close" data-close-saved-page-preview aria-label="Close saved page preview">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="service-section-preview-dialog-content service-saved-page-preview-content">
+                <iframe data-saved-page-preview-frame
+                    data-src="{{ route('industries.show', ['slug' => $industry->slug]) }}"
+                    title="Saved {{ $industry->name }} page" loading="lazy"></iframe>
+            </div>
+        </dialog>
     </div>
 
-    @if(session('success'))
-        <div class="service-editor-flash service-editor-content" role="status" aria-live="polite">{{ session('success') }}</div>
-    @endif
     @if($errors->any())
         <div class="service-editor-flash service-editor-content" style="border-color:#e5b9b9;background:#fff3f3;color:#8f2727">
             Some section values need attention. Review the fields below and save again.
+        </div>
+    @endif
+
+    @if(session('success'))
+        <div class="service-save-notice" role="status" aria-live="polite">
+            <p>{{ session('success') }}</p>
         </div>
     @endif
 
@@ -514,10 +547,18 @@
         'newSectionPosition' => count($orderedTokens) + 1,
     ])
 </main>
-@endif
 @endsection
 
 @push('scripts')
+<script>
+    const industrySaveNotice = document.querySelector('.service-save-notice');
+    if (industrySaveNotice) {
+        window.setTimeout(() => {
+            industrySaveNotice.classList.add('is-dismissing');
+            window.setTimeout(() => industrySaveNotice.remove(), 250);
+        }, 6000);
+    }
+</script>
 @include('admin.partials.reusable-section-editor-scripts', [
     'stageContainerSelector' => '.service-editor-stage .ind-page',
     'uploadMediaUrl' => route('admin.webpages.upload_media'),

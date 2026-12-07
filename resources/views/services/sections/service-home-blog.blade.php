@@ -28,7 +28,7 @@
             <div class="home-blog-pro-grid">
                 @foreach($items as $item)
                     @php
-                        $image = \App\Support\ImageUrl::resolve($item['image'] ?? null);
+                        $image = \App\Models\Service::resolveImageUrl($item['image'] ?? null);
                         $link = trim((string) ($item['link'] ?? ''));
                     @endphp
                     <article class="home-blog-card-pro {{ $loop->first ? 'is-featured' : 'is-compact' }}">

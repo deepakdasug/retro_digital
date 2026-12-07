@@ -28,7 +28,7 @@
             <div class="about-pillars-mosaic section-library-mosaic">
                 @foreach($items as $item)
                     @php
-                        $image = \App\Support\ImageUrl::resolve($item['image'] ?? null);
+                        $image = \App\Models\Service::resolveImageUrl($item['image'] ?? null);
                         $icon = $item['icon'] ?? 'fa-solid fa-cubes';
                     @endphp
                     <div class="pillar-tile-item is-revealed">

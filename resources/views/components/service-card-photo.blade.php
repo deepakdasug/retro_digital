@@ -11,7 +11,7 @@
     $localPhotos = [$localImage, 'tech-development/custom-application.webp', 'tech-development/business-growth.webp', 'tech-development/api-development.webp'];
     $slot = (int) $index % count($photos);
     $fallback = asset('assets/images/' . $localPhotos[$slot]);
-    $selectedImage = \App\Support\ImageUrl::resolve($image);
+    $selectedImage = \App\Models\Service::resolveImageUrl($image);
     $photoUrl = 'https://images.unsplash.com/photo-' . $photos[$slot] . '?auto=format&fit=max&q=80&w=';
 @endphp
 <img src="{{ $selectedImage ?? $photoUrl . '640' }}" alt="" loading="lazy" decoding="async"

@@ -3,17 +3,27 @@
 @section('title', $service->title . ' Visual Editor')
 
 @section('content')
-@if(session('page_saved'))
-<main class="service-save-complete" role="status" aria-live="polite">
-    <div class="service-save-complete-card">
-        <p>{{ session('success') }}</p>
-        <nav class="service-save-complete-actions" aria-label="After saving">
-            <a href="{{ route('admin.dashboard', ['tab' => 'webpage']) }}">Go to admin dashboard</a>
-            <a href="{{ route('webpages.show', ['section' => $service->page_section, 'slug' => $service->slug]) }}" target="_blank" rel="noopener">View page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        </nav>
-    </div>
-</main>
-@else
+<style>
+    .service-save-notice.service-editor-content {
+        margin: 16px auto 8px;
+        background: #e7f7ec;
+        border: 1px solid #27623c;
+        color: #14532d;
+        padding: 1rem 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(39, 98, 60, 0.15);
+        animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown {
+        from { transform: translateY(-20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    .service-save-notice p {
+        margin: 0;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+</style>
 <header class="service-editor-topbar">
     <a class="service-editor-brand" href="{{ route('admin.dashboard', ['tab' => 'webpage']) }}">
         <img src="{{ asset('assets/images/retrotech-mark.png') }}" alt="">
@@ -57,10 +67,14 @@
             </dialog>
         @endif
     </div>
-    @if(session('success'))<div class="service-editor-flash service-editor-content" role="status" aria-live="polite">{{ session('success') }}</div>@endif
     @if($errors->any())<div class="service-editor-flash service-editor-content" style="border-color:#e5b9b9;background:#fff3f3;color:#8f2727">Some section values need attention. Review the fields and save again.</div>@endif
     <form id="save-page-form" action="{{ route('admin.webpages.save', $service) }}" method="POST" enctype="multipart/form-data" novalidate>
         @csrf
+        @if(session('success'))
+            <div class="service-save-notice service-editor-content" role="status" aria-live="polite">
+                <p>{{ session('success') }}</p>
+            </div>
+        @endif
         <div class="service-editor-content service-save-page-form">
             <span class="service-save-page-copy"><strong>Page changes</strong><small>Edits, section order, and removals stay as drafts until saved.</small></span>
             <span data-save-status role="status" aria-live="polite"></span>
@@ -128,7 +142,6 @@
         'newSectionPosition' => $service->sections->count() + 1,
     ])
 </main>
-@endif
 @endsection
 
 @push('scripts')
@@ -137,4 +150,16 @@
     'uploadMediaUrl' => route('admin.webpages.upload_media'),
     'hasExistingFaq' => (bool) $service->sections->contains(fn($s) => in_array($s->section_type, ['faq', 'seo_faq'])),
 ])
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const notice = document.querySelector('.service-save-notice');
+    if (notice) {
+        setTimeout(() => {
+            notice.style.opacity = '0';
+            notice.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => { notice.remove(); }, 500);
+        }, 3000);
+    }
+});
+</script>
 @endpush

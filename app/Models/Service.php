@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ImageUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -54,5 +55,34 @@ class Service extends Model
         ];
 
         return $names[$this->slug] ?? Str::headline($this->slug);
+    }
+
+    /**
+     * Resolve a service image path or URL using the current request host for stored uploads.
+     */
+    public static function resolveImageUrl(?string $value, ?string $fallback = null): ?string
+    {
+        $resolved = ImageUrl::resolve($value, $fallback);
+        if ($resolved === null) {
+            return null;
+        }
+
+        $trimmed = trim((string) $value);
+        if (
+            $trimmed !== ''
+            && preg_match('#^(?:https?:)?//#i', $trimmed) !== 1
+            && ! str_starts_with(strtolower($trimmed), 'data:image/')
+        ) {
+            $path = str_replace('\\', '/', $trimmed);
+            $path = preg_replace('#/+#', '/', $path) ?? $path;
+            $path = preg_replace('#^(?:\./)+#', '', $path) ?? $path;
+            $path = ltrim($path, '/');
+
+            if (str_starts_with($path, 'services/') && ! is_file(public_path($path))) {
+                return asset('storage/' . $path);
+            }
+        }
+
+        return $resolved;
     }
 }

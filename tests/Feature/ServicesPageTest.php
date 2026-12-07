@@ -51,7 +51,10 @@ class ServicesPageTest extends TestCase
         $this->get(route('admin.webpages.edit', $service))
             ->assertOk()
             ->assertSee('id="og_image_file" type="file"', false)
-            ->assertSee('accept="image/jpeg,image/png,image/webp,image/gif"', false);
+            ->assertSee('accept="image/jpeg,image/png,image/webp,image/gif"', false)
+            ->assertSee('data-open-saved-page-preview', false)
+            ->assertSee('data-saved-page-preview', false)
+            ->assertSee(route('webpages.show', ['section' => 'services', 'slug' => 'custom-service']), false);
 
         $this->assertSame('services.layouts.service-default-layout', config('page_layouts.others.show'));
     }
