@@ -11,8 +11,8 @@
             <p>All industry pages share the unified <code>industries.layout</code> design with dynamic data from the <code>industries</code> table.</p>
         </div>
         @can('industries.create')
-        <a href="{{ route('admin.industries.create') }}" class="admin-action-button" style="text-decoration: none;">
-            <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Industry
+        <a href="{{ route('admin.industries.create') }}" class="admin-action-button" style="text-decoration:none;min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);">
+            <i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Add Industry</span>
         </a>
         @endcan
     </div>
@@ -57,29 +57,26 @@
                             <span class="admin-date-secondary">{{ $industry->updated_at?->diffForHumans() }}</span>
                         </td>
                         <td>
-                            <div class="admin-row-actions">
-                                @if($industry->is_published)
-                                    <a href="{{ route('industries.show', ['slug' => $industry->slug]) }}" target="_blank" rel="noopener" class="admin-secondary-button">
-                                        <i class="fa-regular fa-eye" aria-hidden="true"></i> View
-                                    </a>
-                                @endif
-                                @can('industries.edit')
-                                    <a href="{{ route('admin.industries.edit', $industry) }}" class="admin-secondary-button">
-                                        <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Settings
-                                    </a>
-                                    <a href="{{ route('admin.industries.editor', $industry) }}" class="admin-secondary-button" style="background:#eaf3ec; color:#27623c; border-color:#b8d9be;">
-                                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Sections
-                                    </a>
-                                @endcan
-                                @can('industries.delete')
-                                    <form action="{{ route('admin.industries.destroy', $industry) }}" method="POST" onsubmit="return confirm('Delete this industry page? This cannot be undone.');" style="display:inline-block; margin:0;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="admin-delete-button">
-                                            <i class="fa-regular fa-trash-can" aria-hidden="true"></i> Delete
-                                        </button>
-                                    </form>
-                                @endcan
+                            <div class="ind-actions-dropdown" data-ind-actions>
+                                <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $industry->name }}" title="Actions">
+                                    <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+                                </button>
+                                <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                                    @if($industry->is_published)
+                                        <a href="{{ route('industries.show', ['slug' => $industry->slug]) }}" target="_blank" rel="noopener" class="ind-actions-item" role="menuitem"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>View</span></a>
+                                    @endif
+                                    @can('industries.edit')
+                                        <a href="{{ route('admin.industries.edit', $industry) }}" class="ind-actions-item" role="menuitem"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Settings</span></a>
+                                        <a href="{{ route('admin.industries.editor', $industry) }}" class="ind-actions-item is-accent" role="menuitem"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Sections</span></a>
+                                    @endcan
+                                    @can('industries.delete')
+                                        <form action="{{ route('admin.industries.destroy', $industry) }}" method="POST" onsubmit="return confirm('Delete this industry page? This cannot be undone.');" class="ind-actions-form">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="ind-actions-item is-danger" role="menuitem"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                                        </form>
+                                    @endcan
+                                </div>
                             </div>
                         </td>
                     </tr>

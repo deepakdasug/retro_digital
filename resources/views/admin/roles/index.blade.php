@@ -16,8 +16,8 @@
         <div style="display:flex; align-items:center; gap:0.75rem;">
             <span class="admin-section-total"><i class="fa-solid fa-shield-halved"></i> {{ $roles->count() }} roles</span>
             @can('roles.create')
-            <button type="button" class="admin-action-button" onclick="document.getElementById('createRoleCard').scrollIntoView({behavior:'smooth'})">
-                <i class="fa-solid fa-plus" aria-hidden="true" style="margin-right: 0.45rem;"></i>Create Role
+            <button type="button" class="admin-action-button" onclick="document.getElementById('createRoleCard').scrollIntoView({behavior:'smooth'})" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);">
+                <i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Create Role</span>
             </button>
             @endcan
         </div>
@@ -76,7 +76,7 @@
                         <th>Guard</th>
                         <th>Assigned Users</th>
                         <th>Granted Permissions</th>
-                        <th style="text-align: right; min-width: 160px;">Actions</th>
+                        <th style="text-align: right; width: 80px;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -119,25 +119,29 @@
                             </div>
                         </td>
                         <td style="text-align: right;">
-                            <div class="admin-row-actions" style="justify-content: flex-end;">
-                                @can('roles.edit')
-                                <button type="button" class="admin-secondary-button" onclick="openEditRoleModal('{{ $role->id }}', '{{ $role->name }}', {{ json_encode($role->permissions->pluck('name')) }})" title="Edit permissions for this role">
-                                    <i class="fa-solid fa-sliders"></i> Permissions
-                                </button>
-                                @endcan
-
-                                @can('roles.delete')
-                                @if(!in_array($role->name, ['super-admin', 'admin']))
-                                <form action="{{ route('admin.roles.destroy', $role) }}" method="POST" onsubmit="return confirm('Delete role \'{{ $role->name }}\'? This will remove it from all users.');" style="display:inline-block; margin:0;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="admin-delete-button" title="Delete role">
-                                        <i class="fa-regular fa-trash-can"></i>
+                            @if(auth()->user()?->can('roles.edit') || (auth()->user()?->can('roles.delete') && !in_array($role->name, ['super-admin', 'admin'])))
+                                <div class="ind-actions-dropdown" data-ind-actions>
+                                    <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for role {{ $role->name }}" title="Actions">
+                                        <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
                                     </button>
-                                </form>
-                                @endif
-                                @endcan
-                            </div>
+                                    <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                                        @can('roles.edit')
+                                            <button type="button" class="ind-actions-item is-accent" role="menuitem" onclick="this.closest('[data-ind-actions-menu]').hidden = true; this.closest('[data-ind-actions]')?.querySelector('[data-ind-actions-toggle]')?.setAttribute('aria-expanded', 'false'); openEditRoleModal('{{ $role->id }}', '{{ $role->name }}', {{ json_encode($role->permissions->pluck('name')) }})">
+                                                <i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Permissions</span>
+                                            </button>
+                                        @endcan
+                                        @can('roles.delete')
+                                            @if(!in_array($role->name, ['super-admin', 'admin']))
+                                                <form action="{{ route('admin.roles.destroy', $role) }}" method="POST" onsubmit="return confirm('Delete role \'{{ $role->name }}\'? This will remove it from all users.');" class="ind-actions-form">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="ind-actions-item is-danger" role="menuitem" aria-label="Delete role {{ $role->name }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                                                </form>
+                                            @endif
+                                        @endcan
+                                    </div>
+                                </div>
+                            @endif
                         </td>
                     </tr>
                     @endforeach
@@ -211,7 +215,7 @@
                                         </option>
                                     @endforeach
                                 </select>
-                                <button type="submit" class="admin-secondary-button" style="padding:0.4rem 0.65rem; font-size:0.8rem;">
+                                <button type="submit" class="admin-secondary-button" style="min-height:34px;height:34px;padding:0 0.85rem;font-size:0.8rem;border-radius:6px;">
                                     Save
                                 </button>
                             </form>
@@ -273,8 +277,8 @@
                 </div>
             </div>
 
-            <button type="submit" class="admin-action-button" style="padding:0.75rem 1.5rem; font-size:0.92rem;">
-                <i class="fa-solid fa-check" style="margin-right:0.4rem;"></i> Save New Role
+            <button type="submit" class="admin-action-button" style="min-height:36px;padding:0.42rem 0.95rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);">
+                <i class="fa-solid fa-check" style="margin:0;font-size:0.75rem;"></i><span>Save New Role</span>
             </button>
         </form>
     </div>
@@ -331,9 +335,9 @@
             </div>
 
             <div style="display:flex; justify-content:flex-end; gap:0.75rem; border-top:1px solid #e2e8f0; padding-top:1.25rem;">
-                <button type="button" onclick="closeEditRoleModal()" style="padding:0.65rem 1.25rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font-weight:600; cursor:pointer; color:#475569;">Cancel</button>
-                <button type="submit" class="admin-action-button" style="padding:0.65rem 1.5rem;">
-                    <i class="fa-solid fa-check" style="margin-right:0.4rem;"></i> Update Permissions
+                <button type="button" onclick="closeEditRoleModal()" style="height:36px;padding:0 1rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:0.82rem;font-weight:600;cursor:pointer;color:#475569;">Cancel</button>
+                <button type="submit" class="admin-action-button" style="min-height:36px;height:36px;padding:0 1rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);">
+                    <i class="fa-solid fa-check" style="margin:0;font-size:0.75rem;"></i><span>Update Permissions</span>
                 </button>
             </div>
         </form>

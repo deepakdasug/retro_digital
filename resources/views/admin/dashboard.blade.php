@@ -233,7 +233,7 @@
           <div style="display:flex;align-items:center;gap:0.75rem;">
             <span class="admin-section-total"><i class="fa-regular fa-newspaper"></i> {{ $blogs->count() }} total</span>
             @can('blogs.create')
-            <a href="{{ route('admin.blog.create') }}" class="admin-action-button" aria-label="Create article" title="Create article"><i class="fa-solid fa-plus" aria-hidden="true" style="margin-right: 0.45rem;"></i>Create article</a>
+            <a href="{{ route('admin.blog.create') }}" class="admin-action-button" aria-label="Create article" title="Create article" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Create article</span></a>
             @endcan
           </div>
         </div>
@@ -283,7 +283,30 @@
                 <td><strong>{{ $blog->author_name }}</strong></td>
                 <td><span class="admin-status-badge {{ $blog->is_published ? '' : 'is-draft' }}"><span></span>{{ $blogStatusLabel }}</span></td>
                 <td><strong class="admin-date-primary">{{ $blog->updated_at?->format('M d, Y') }}</strong><span class="admin-date-secondary">{{ $blog->updated_at?->diffForHumans() }}</span></td>
-                <td><div class="admin-row-actions">@if($blog->is_published)<a href="{{ route('blog.show', $blog->slug) }}" class="admin-secondary-button" aria-label="View {{ $blog->title }}" title="View article"><i class="fa-regular fa-eye" aria-hidden="true"></i>View</a>@else<a href="{{ route('admin.blog.preview', $blog) }}" class="admin-secondary-button" aria-label="Preview {{ $blog->title }}" title="Preview draft"><i class="fa-regular fa-eye" aria-hidden="true"></i>Preview</a>@endif @can('blogs.edit')<a href="{{ route('admin.blog.edit', $blog) }}" class="admin-secondary-button" aria-label="Edit {{ $blog->title }}" title="Edit article"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>Edit</a>@endcan @can('blogs.delete')<form action="{{ route('admin.blog.destroy', $blog) }}" method="POST" onsubmit="return confirm('Delete this post and its uploaded images? This cannot be undone.');">@csrf @method('DELETE')<button type="submit" class="admin-delete-button" aria-label="Delete {{ $blog->title }}" title="Delete article"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete</button></form>@endcan</div></td>
+                <td>
+                  <div class="ind-actions-dropdown" data-ind-actions>
+                    <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $blog->title }}" title="Actions">
+                      <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+                    </button>
+                    <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                      @if($blog->is_published)
+                        <a href="{{ route('blog.show', $blog->slug) }}" class="ind-actions-item" role="menuitem" aria-label="View {{ $blog->title }}"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>View</span></a>
+                      @else
+                        <a href="{{ route('admin.blog.preview', $blog) }}" class="ind-actions-item" role="menuitem" aria-label="Preview {{ $blog->title }}"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Preview</span></a>
+                      @endif
+                      @can('blogs.edit')
+                        <a href="{{ route('admin.blog.edit', $blog) }}" class="ind-actions-item is-accent" role="menuitem" aria-label="Edit {{ $blog->title }}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit</span></a>
+                      @endcan
+                      @can('blogs.delete')
+                        <form action="{{ route('admin.blog.destroy', $blog) }}" method="POST" onsubmit="return confirm('Delete this post and its uploaded images? This cannot be undone.');" class="ind-actions-form">
+                          @csrf
+                          @method('DELETE')
+                          <button type="submit" class="ind-actions-item is-danger" role="menuitem" aria-label="Delete {{ $blog->title }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                        </form>
+                      @endcan
+                    </div>
+                  </div>
+                </td>
               </tr>
               <tr id="blog-detail-{{ $blog->id }}" class="admin-detail-row" hidden><td colspan="5"><div class="admin-blog-detail">@if($blog->excerpt)<p class="admin-blog-detail-excerpt">{{ $blog->excerpt }}</p>@endif<div class="admin-blog-detail-meta"><span>Slug: {{ $blog->slug }}</span><span>Status: {{ $blogStatusLabel }}</span>@if($blog->category)<span>Category: {{ $blog->category }}</span>@endif @if($blog->tags)<span>Tags: {{ implode(', ', $blog->tags) }}</span>@endif<span>Published: {{ $blog->published_at?->format('M d, Y') ?? 'Not published' }}</span>@if($blog->author_designation)<span>Author role: {{ $blog->author_designation }}</span>@endif @if($blog->reading_time)<span>Read time: {{ $blog->reading_time }} min</span>@endif<span>Comments: {{ $blog->comment_status ? 'Enabled' : 'Disabled' }}</span></div>@if(filled($blog->content_html))<div class="admin-blog-detail-content">{!! $blog->content_html !!}</div>@endif</div></td></tr>
             @empty
@@ -305,22 +328,22 @@
         <div><span class="admin-section-eyebrow">CONTENT LIBRARY</span><h2>Webpages</h2><p>Manage website pages, their URL sections, and editable content.</p></div>
         <div style="display:flex;align-items:center;gap:0.75rem;">
           <span class="admin-section-total"><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> {{ $servicePages->count() + $industriesCount }} total</span>
-          <a href="{{ route('admin.webpages.create') }}" class="admin-action-button" aria-label="Create webpage" title="Create webpage"><i class="fa-solid fa-plus" aria-hidden="true" style="margin-right: 0.45rem;"></i>Create webpage</a>
+          <a href="{{ route('admin.webpages.create') }}" class="admin-action-button" aria-label="Create webpage" title="Create webpage" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Create webpage</span></a>
         </div>
       </div>
       @if(session('success'))<p class="admin-success-message">{{ session('success') }}</p>@endif
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;flex-wrap:wrap;">
-        <div style="display:flex;gap:0.5rem;" role="tablist" aria-label="Webpage record types">
-          <button type="button" class="admin-inline-link webpage-record-tab is-active" data-webpage-record="services" role="tab" aria-selected="true" aria-controls="webpage-record-services" style="border:1px solid #cfe0d3;background:#27623c;color:#fff;padding:0.55rem 0.85rem;border-radius:8px;"><i class="fa-solid fa-screwdriver-wrench" style="margin-right:0.4rem;"></i>Services <span>({{ $servicePages->where('page_section', 'services')->count() }})</span></button>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;" role="tablist" aria-label="Webpage record types">
+          <button type="button" class="admin-inline-link webpage-record-tab is-active" data-webpage-record="services" role="tab" aria-selected="true" aria-controls="webpage-record-services" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#27623c;color:#fff;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-screwdriver-wrench" style="margin-right:0.4rem;"></i>Services <span>({{ $servicePages->where('page_section', 'services')->count() }})</span></button>
           @can('industries.view')
-          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="industries" role="tab" aria-selected="false" aria-controls="webpage-record-industries" style="border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0.55rem 0.85rem;border-radius:8px;"><i class="fa-solid fa-industry" style="margin-right:0.4rem;"></i>Industries <span>({{ $industriesCount }})</span></button>
+          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="industries" role="tab" aria-selected="false" aria-controls="webpage-record-industries" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-industry" style="margin-right:0.4rem;"></i>Industries <span>({{ $industriesCount }})</span></button>
           @endcan
-          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="others" role="tab" aria-selected="false" aria-controls="webpage-record-others" style="border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0.55rem 0.85rem;border-radius:8px;"><i class="fa-solid fa-layer-group" style="margin-right:0.4rem;"></i>Others <span>({{ $servicePages->where('page_section', '!=', 'services')->count() }})</span></button>
+          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="others" role="tab" aria-selected="false" aria-controls="webpage-record-others" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-layer-group" style="margin-right:0.4rem;"></i>Others <span>({{ $servicePages->where('page_section', '!=', 'services')->count() }})</span></button>
         </div>
-        <label style="position:relative;width:min(320px,100%);" for="webpage-record-search">
-          <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:0.85rem;top:50%;transform:translateY(-50%);color:#789081;"></i>
-          <input id="webpage-record-search" type="search" placeholder="Search pages and industries..." aria-label="Search current page records" style="width:100%;box-sizing:border-box;padding:0.65rem 0.85rem 0.65rem 2.35rem;border:1px solid #cfe0d3;border-radius:8px;background:#fff;color:#173622;">
+        <label style="position:relative;display:block;margin:0;width:min(320px,100%);" for="webpage-record-search">
+          <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:0.85rem;top:50%;transform:translateY(-50%);color:#789081;font-size:0.85rem;"></i>
+          <input id="webpage-record-search" type="search" placeholder="Search pages and industries..." aria-label="Search current page records" style="width:100%;height:36px;box-sizing:border-box;margin:0;padding:0 0.85rem 0 2.25rem;font-size:0.84rem;border:1px solid #cfe0d3;border-radius:8px;background:#fff;color:#173622;">
         </label>
       </div>
 
@@ -334,7 +357,23 @@
               <td>{{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</td>
               <td><code>/{{ $page->page_section }}/{{ $page->slug }}</code></td>
               <td><strong class="admin-date-primary">{{ $page->updated_at?->format('M d, Y') }}</strong><span class="admin-date-secondary">{{ $page->updated_at?->diffForHumans() }}</span></td>
-              <td><div class="admin-row-actions"><a href="{{ route('webpages.show', ['section' => $page->page_section, 'slug' => $page->slug]) }}" class="admin-secondary-button" target="_blank" rel="noopener" aria-label="View {{ $page->title }}" title="View webpage"><i class="fa-regular fa-eye" aria-hidden="true"></i>View</a><a href="{{ route('admin.webpages.edit', $page) }}" class="admin-secondary-button" aria-label="Edit {{ $page->title }} settings" title="Edit webpage"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>Edit</a><a href="{{ route('admin.webpages.editor', $page) }}" class="admin-secondary-button" aria-label="Edit {{ $page->title }} sections" title="Edit webpage sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Sections</a><form action="{{ route('admin.webpages.destroy', $page) }}" method="POST" onsubmit="return confirm('Delete this webpage and all its sections? This cannot be undone.');">@csrf @method('DELETE')<button type="submit" class="admin-delete-button" aria-label="Delete {{ $page->title }}" title="Delete webpage"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete</button></form></div></td>
+              <td>
+                <div class="ind-actions-dropdown" data-ind-actions>
+                  <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $page->title }}" title="Actions">
+                    <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+                  </button>
+                  <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                    <a href="{{ route('webpages.show', ['section' => $page->page_section, 'slug' => $page->slug]) }}" target="_blank" rel="noopener" class="ind-actions-item" role="menuitem" aria-label="View {{ $page->title }}"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>View</span></a>
+                    <a href="{{ route('admin.webpages.edit', $page) }}" class="ind-actions-item" role="menuitem" aria-label="Edit {{ $page->title }} settings"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit</span></a>
+                    <a href="{{ route('admin.webpages.editor', $page) }}" class="ind-actions-item is-accent" role="menuitem" aria-label="Edit {{ $page->title }} sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Sections</span></a>
+                    <form action="{{ route('admin.webpages.destroy', $page) }}" method="POST" onsubmit="return confirm('Delete this webpage and all its sections? This cannot be undone.');" class="ind-actions-form">
+                      @csrf
+                      @method('DELETE')
+                      <button type="submit" class="ind-actions-item is-danger" role="menuitem" aria-label="Delete {{ $page->title }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                    </form>
+                  </div>
+                </div>
+              </td>
             </tr>
               <tr id="webpage-detail-{{ $page->id }}" class="admin-detail-row" hidden><td colspan="5"><div class="admin-blog-detail"><p class="admin-blog-detail-excerpt">{{ $page->meta_description }}</p><div class="admin-blog-detail-meta"><span>URL: /{{ $page->page_section }}/{{ $page->slug }}</span><span>Section: {{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</span><span>{{ $page->sections_count }} content sections</span><span>Page title: {{ $page->title }}</span>@if($page->meta_title)<span>Meta title: {{ $page->meta_title }}</span>@endif @if($page->meta_description)<span>Meta description: {{ $page->meta_description }}</span>@endif @if($page->meta_keywords)<span>Meta keywords: {{ $page->meta_keywords }}</span>@endif</div></div></td></tr>
           @empty
@@ -358,7 +397,23 @@
                   <td>{{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</td>
                   <td><code>/{{ $page->page_section }}/{{ $page->slug }}</code></td>
                   <td><strong class="admin-date-primary">{{ $page->updated_at?->format('M d, Y') }}</strong><span class="admin-date-secondary">{{ $page->updated_at?->diffForHumans() }}</span></td>
-                  <td><div class="admin-row-actions"><a href="{{ route('webpages.show', ['section' => $page->page_section, 'slug' => $page->slug]) }}" class="admin-secondary-button" target="_blank" rel="noopener" aria-label="View {{ $page->title }}" title="View page"><i class="fa-regular fa-eye" aria-hidden="true"></i>View</a><a href="{{ route('admin.webpages.edit', $page) }}" class="admin-secondary-button" aria-label="Edit {{ $page->title }} settings" title="Edit page"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>Edit</a><a href="{{ route('admin.webpages.editor', $page) }}" class="admin-secondary-button" aria-label="Edit {{ $page->title }} sections" title="Edit page sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Sections</a><form action="{{ route('admin.webpages.destroy', $page) }}" method="POST" onsubmit="return confirm('Delete this webpage and all its sections? This cannot be undone.');">@csrf @method('DELETE')<button type="submit" class="admin-delete-button" aria-label="Delete {{ $page->title }}" title="Delete page"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete</button></form></div></td>
+                  <td>
+                    <div class="ind-actions-dropdown" data-ind-actions>
+                      <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $page->title }}" title="Actions">
+                        <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+                      </button>
+                      <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                        <a href="{{ route('webpages.show', ['section' => $page->page_section, 'slug' => $page->slug]) }}" target="_blank" rel="noopener" class="ind-actions-item" role="menuitem" aria-label="View {{ $page->title }}"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>View</span></a>
+                        <a href="{{ route('admin.webpages.edit', $page) }}" class="ind-actions-item" role="menuitem" aria-label="Edit {{ $page->title }} settings"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit</span></a>
+                        <a href="{{ route('admin.webpages.editor', $page) }}" class="ind-actions-item is-accent" role="menuitem" aria-label="Edit {{ $page->title }} sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Sections</span></a>
+                        <form action="{{ route('admin.webpages.destroy', $page) }}" method="POST" onsubmit="return confirm('Delete this webpage and all its sections? This cannot be undone.');" class="ind-actions-form">
+                          @csrf
+                          @method('DELETE')
+                          <button type="submit" class="ind-actions-item is-danger" role="menuitem" aria-label="Delete {{ $page->title }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                        </form>
+                      </div>
+                    </div>
+                  </td>
                 </tr>
                 <tr id="webpage-detail-other-{{ $page->id }}" class="admin-detail-row" hidden><td colspan="5"><div class="admin-blog-detail"><p class="admin-blog-detail-excerpt">{{ $page->meta_description }}</p><div class="admin-blog-detail-meta"><span>URL: /{{ $page->page_section }}/{{ $page->slug }}</span><span>Section: {{ $pageSectionLabels[$page->page_section] ?? ucfirst($page->page_section) }}</span><span>{{ $page->sections_count }} content sections</span><span>Page title: {{ $page->title }}</span>@if($page->meta_title)<span>Meta title: {{ $page->meta_title }}</span>@endif @if($page->meta_description)<span>Meta description: {{ $page->meta_description }}</span>@endif @if($page->meta_keywords)<span>Meta keywords: {{ $page->meta_keywords }}</span>@endif</div></div></td></tr>
               @empty
@@ -374,7 +429,7 @@
       <div class="admin-section-heading" style="margin:0.25rem 0 1rem;padding:0;border:0;">
         <div><span class="admin-section-eyebrow">INDUSTRY PAGE RECORDS</span><h2 style="font-size:1.15rem;">Industries</h2><p>Manage industry landing pages and their visual sections.</p></div>
         @can('industries.create')
-        <a href="{{ route('admin.industries.create') }}" class="admin-action-button" aria-label="Add Industry" title="Add Industry"><i class="fa-solid fa-plus" style="margin-right:0.45rem;"></i>Add Industry</a>
+        <a href="{{ route('admin.industries.create') }}" class="admin-action-button" aria-label="Add Industry" title="Add Industry" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Add Industry</span></a>
         @endcan
       </div>
       <div class="admin-table-scroll">
@@ -387,7 +442,29 @@
                 <td><code>/who-we-serve/{{ $industry->slug }}</code></td>
                 <td><span class="admin-status-badge {{ $industry->is_published ? '' : 'is-draft' }}"><span></span>{{ $industry->is_published ? 'Published' : 'Draft' }}</span></td>
                 <td><strong class="admin-date-primary">{{ $industry->updated_at?->format('M d, Y') ?? '—' }}</strong><span class="admin-date-secondary">{{ $industry->updated_at?->diffForHumans() }}</span></td>
-                <td><div class="admin-row-actions">@if($industry->is_published)<a href="{{ route('industries.show', ['slug' => $industry->slug]) }}" target="_blank" rel="noopener" class="admin-secondary-button"><i class="fa-regular fa-eye"></i>View</a>@endif @can('industries.edit')<a href="{{ route('admin.industries.edit', $industry) }}" class="admin-secondary-button"><i class="fa-regular fa-pen-to-square"></i>Edit</a><a href="{{ route('admin.industries.editor', $industry) }}" class="admin-secondary-button"><i class="fa-solid fa-layer-group"></i>Sections</a>@endcan @can('industries.delete')<form action="{{ route('admin.industries.destroy', $industry) }}" method="POST" onsubmit="return confirm('Delete this industry? This cannot be undone.');">@csrf @method('DELETE')<button type="submit" class="admin-delete-button"><i class="fa-regular fa-trash-can"></i>Delete</button></form>@endcan</div></td>
+                <td>
+                  <div class="ind-actions-dropdown" data-ind-actions>
+                    <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $industry->name }}" title="Actions">
+                      <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+                    </button>
+                    <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                      @if($industry->is_published)
+                        <a href="{{ route('industries.show', ['slug' => $industry->slug]) }}" target="_blank" rel="noopener" class="ind-actions-item" role="menuitem"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>View</span></a>
+                      @endif
+                      @can('industries.edit')
+                        <a href="{{ route('admin.industries.edit', $industry) }}" class="ind-actions-item" role="menuitem"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit</span></a>
+                        <a href="{{ route('admin.industries.editor', $industry) }}" class="ind-actions-item is-accent" role="menuitem"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Sections</span></a>
+                      @endcan
+                      @can('industries.delete')
+                        <form action="{{ route('admin.industries.destroy', $industry) }}" method="POST" onsubmit="return confirm('Delete this industry? This cannot be undone.');" class="ind-actions-form">
+                          @csrf
+                          @method('DELETE')
+                          <button type="submit" class="ind-actions-item is-danger" role="menuitem"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                        </form>
+                      @endcan
+                    </div>
+                  </div>
+                </td>
               </tr>
             @empty
               <tr><td colspan="5" class="admin-table-empty"><strong>No industries yet</strong><span>Select “Add Industry” to create a page.</span></td></tr>
@@ -409,9 +486,7 @@
         <div style="display:flex; align-items:center; gap:0.75rem;">
           <span class="admin-section-total"><i class="fa-regular fa-star"></i> {{ $testimonialsCount }} total</span>
           @can('testimonials.create')
-          <a href="{{ route('admin.testimonials.create') }}" class="admin-action-button" aria-label="Add testimonial" title="Add testimonial">
-            <i class="fa-solid fa-plus" aria-hidden="true" style="margin-right: 0.45rem;"></i>Add testimonial
-          </a>
+          <a href="{{ route('admin.testimonials.create') }}" class="admin-action-button" aria-label="Add testimonial" title="Add testimonial" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Add testimonial</span></a>
           @endcan
         </div>
       </div>
@@ -496,24 +571,23 @@
                   <span class="admin-date-secondary">{{ $testimonial->created_at ? $testimonial->created_at->diffForHumans() : '' }}</span>
                 </td>
                 <td>
-                  <div class="admin-row-actions">
-                    <button class="admin-secondary-button" type="button" aria-label="Toggle details for {{ $testimonial->name }}" title="Toggle full review" aria-expanded="false" aria-controls="testimonial-detail-{{ $testimonial->id }}" onclick="toggleAdminDetails(this, 'testimonial-detail-{{ $testimonial->id }}')">
-                      <i class="fa-regular fa-eye" aria-hidden="true"></i>Details
+                  <div class="ind-actions-dropdown" data-ind-actions>
+                    <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ $testimonial->name }}" title="Actions">
+                      <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
                     </button>
-                    @can('testimonials.edit')
-                    <a href="{{ route('admin.testimonials.edit', $testimonial) }}" class="admin-secondary-button" aria-label="Edit {{ $testimonial->name }}" title="Edit testimonial">
-                      <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>Edit
-                    </a>
-                    @endcan
-                    @can('testimonials.delete')
-                    <form action="{{ route('admin.testimonials.destroy', $testimonial) }}" method="POST" onsubmit="return confirm('Delete this testimonial? This cannot be undone.');" style="display:inline-block; margin:0;">
-                      @csrf
-                      @method('DELETE')
-                      <button type="submit" class="admin-delete-button" aria-label="Delete {{ $testimonial->name }}" title="Delete testimonial">
-                        <i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete
-                      </button>
-                    </form>
-                    @endcan
+                    <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                      <button type="button" class="ind-actions-item" role="menuitem" aria-label="Toggle details for {{ $testimonial->name }}" aria-expanded="false" aria-controls="testimonial-detail-{{ $testimonial->id }}" onclick="toggleAdminDetails(this, 'testimonial-detail-{{ $testimonial->id }}'); this.closest('[data-ind-actions-menu]').hidden = true; this.closest('[data-ind-actions]')?.querySelector('[data-ind-actions-toggle]')?.setAttribute('aria-expanded', 'false');"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Details</span></button>
+                      @can('testimonials.edit')
+                        <a href="{{ route('admin.testimonials.edit', $testimonial) }}" class="ind-actions-item is-accent" role="menuitem" aria-label="Edit {{ $testimonial->name }}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit</span></a>
+                      @endcan
+                      @can('testimonials.delete')
+                        <form action="{{ route('admin.testimonials.destroy', $testimonial) }}" method="POST" onsubmit="return confirm('Delete this testimonial? This cannot be undone.');" class="ind-actions-form">
+                          @csrf
+                          @method('DELETE')
+                          <button type="submit" class="ind-actions-item is-danger" role="menuitem" aria-label="Delete {{ $testimonial->name }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                        </form>
+                      @endcan
+                    </div>
                   </div>
                 </td>
               </tr>
@@ -555,9 +629,7 @@
         <div style="display:flex; align-items:center; gap:0.75rem;">
           <span class="admin-section-total"><i class="fa-regular fa-circle-question"></i> {{ $faqsCount }} total</span>
           @can('faqs.create')
-          <a href="{{ route('admin.faqs.create') }}" class="admin-action-button" aria-label="Add FAQ" title="Add FAQ">
-            <i class="fa-solid fa-plus" aria-hidden="true" style="margin-right: 0.45rem;"></i>Add FAQ
-          </a>
+          <a href="{{ route('admin.faqs.create') }}" class="admin-action-button" aria-label="Add FAQ" title="Add FAQ" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Add FAQ</span></a>
           @endcan
         </div>
       </div>
@@ -588,21 +660,22 @@
                   <span class="admin-date-secondary">{{ $faq->updated_at?->diffForHumans() }}</span>
                 </td>
                 <td>
-                  <div class="admin-row-actions">
-                    @can('faqs.edit')
-                    <a href="{{ route('admin.faqs.edit', $faq) }}" class="admin-secondary-button" aria-label="Edit FAQ: {{ $faq->question }}" title="Edit FAQ">
-                      <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>Edit
-                    </a>
-                    @endcan
-                    @can('faqs.delete')
-                    <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" onsubmit="return confirm('Delete this FAQ? This cannot be undone.');" style="display:inline-block; margin:0;">
-                      @csrf
-                      @method('DELETE')
-                      <button type="submit" class="admin-delete-button" aria-label="Delete FAQ: {{ $faq->question }}" title="Delete FAQ">
-                        <i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete
-                      </button>
-                    </form>
-                    @endcan
+                  <div class="ind-actions-dropdown" data-ind-actions>
+                    <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for FAQ: {{ $faq->question }}" title="Actions">
+                      <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+                    </button>
+                    <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                      @can('faqs.edit')
+                        <a href="{{ route('admin.faqs.edit', $faq) }}" class="ind-actions-item is-accent" role="menuitem" aria-label="Edit FAQ: {{ $faq->question }}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit</span></a>
+                      @endcan
+                      @can('faqs.delete')
+                        <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" onsubmit="return confirm('Delete this FAQ? This cannot be undone.');" class="ind-actions-form">
+                          @csrf
+                          @method('DELETE')
+                          <button type="submit" class="ind-actions-item is-danger" role="menuitem" aria-label="Delete FAQ: {{ $faq->question }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                        </form>
+                      @endcan
+                    </div>
                   </div>
                 </td>
               </tr>
@@ -618,6 +691,43 @@
           </tbody>
         </table>
       </div>
+
+      @if($faqs->hasPages())
+        <?php
+          $faqCurrent = $faqs->currentPage();
+          $faqLast = $faqs->lastPage();
+          $faqPages = collect([1, $faqCurrent, $faqLast])->unique()->sort()->values();
+        ?>
+        <nav aria-label="FAQ pagination" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
+          <span style="font-size:0.82rem;color:#64748b;">
+            Showing <strong>{{ $faqs->firstItem() }}</strong>–<strong>{{ $faqs->lastItem() }}</strong> of <strong>{{ $faqs->total() }}</strong> FAQs
+          </span>
+          <div style="display:inline-flex;align-items:center;gap:0.35rem;flex-wrap:wrap;">
+            @if($faqs->onFirstPage())
+              <span aria-label="Previous page" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #e2eae2;border-radius:8px;background:#f8faf8;color:#94a3b8;font-size:0.78rem;cursor:not-allowed;"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></span>
+            @else
+              <a href="{{ $faqs->previousPageUrl() }}" aria-label="Previous page" title="Previous page" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #cfe0d3;border-radius:8px;background:#ffffff;color:#24412e;font-size:0.78rem;text-decoration:none;"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>
+            @endif
+
+            @foreach($faqPages as $idx => $page)
+              @if($idx > 0 && ($page - $faqPages[$idx - 1]) > 1)
+                <span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:34px;color:#64748b;font-size:0.82rem;font-weight:600;">…</span>
+              @endif
+              @if($page === $faqCurrent)
+                <span aria-current="page" style="display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 0.55rem;border:1px solid #1f5030;border-radius:8px;background:#27623c;color:#ffffff;font-size:0.8rem;font-weight:700;">{{ $page }}</span>
+              @else
+                <a href="{{ $faqs->url($page) }}" style="display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 0.55rem;border:1px solid #cfe0d3;border-radius:8px;background:#ffffff;color:#24412e;font-size:0.8rem;font-weight:600;text-decoration:none;">{{ $page }}</a>
+              @endif
+            @endforeach
+
+            @if($faqs->hasMorePages())
+              <a href="{{ $faqs->nextPageUrl() }}" aria-label="Next page" title="Next page" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #cfe0d3;border-radius:8px;background:#ffffff;color:#24412e;font-size:0.78rem;text-decoration:none;"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+            @else
+              <span aria-label="Next page" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #e2eae2;border-radius:8px;background:#f8faf8;color:#94a3b8;font-size:0.78rem;cursor:not-allowed;"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span>
+            @endif
+          </div>
+        </nav>
+      @endif
     </section>
 
     {{-- ================= ROLES & PERMISSIONS SECTION (SPATIE RBAC) ================= --}}
@@ -632,9 +742,7 @@
         <div style="display:flex; align-items:center; gap:0.75rem;">
           <span class="admin-section-total"><i class="fa-solid fa-shield-halved"></i> {{ $roles->count() }} roles</span>
           @can('roles.create')
-          <a href="{{ route('admin.roles.index') }}#createRoleCard" class="admin-action-button" aria-label="Create Role" title="Create Role">
-            <i class="fa-solid fa-plus" aria-hidden="true" style="margin-right: 0.45rem;"></i>Create Role
-          </a>
+          <a href="{{ route('admin.roles.index') }}#createRoleCard" class="admin-action-button" aria-label="Create Role" title="Create Role" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Create Role</span></a>
           @endcan
         </div>
       </div>
@@ -680,7 +788,7 @@
           <h3 style="margin:0; font-size:1.1rem; color:#1a2e20; font-weight:750;">
             <i class="fa-solid fa-shield-halved" style="color:#398158; margin-right:0.4rem;"></i> Defined Roles &amp; Permissions
           </h3>
-          <a href="{{ route('admin.roles.index') }}" class="admin-secondary-button" style="text-decoration:none;">
+          <a href="{{ route('admin.roles.index') }}" class="admin-secondary-button" style="text-decoration:none;min-height:34px;padding:0.35rem 0.8rem;font-size:0.8rem;border-radius:8px;">
             <i class="fa-solid fa-arrow-up-right-from-square"></i> Full Roles Manager
           </a>
         </div>
@@ -693,7 +801,7 @@
                 <th>Guard</th>
                 <th>Users</th>
                 <th>Assigned Permissions</th>
-                <th style="text-align: right;">Actions</th>
+                <th style="text-align: right; width: 80px;">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -734,22 +842,27 @@
                     </div>
                   </td>
                   <td style="text-align: right;">
-                    <div class="admin-row-actions" style="justify-content: flex-end;">
-                      @can('roles.edit')
-                      <a href="{{ route('admin.roles.index') }}" class="admin-secondary-button" title="Configure permissions">
-                        <i class="fa-solid fa-sliders"></i> Permissions
-                      </a>
-                      @endcan
-                      @can('roles.delete')
-                      @if(!in_array($role->name, ['super-admin', 'admin']))
-                        <form action="{{ route('admin.roles.destroy', $role) }}" method="POST" onsubmit="return confirm('Delete this role?');" style="display:inline-block; margin:0;">
-                          @csrf
-                          @method('DELETE')
-                          <button type="submit" class="admin-delete-button" title="Delete role"><i class="fa-regular fa-trash-can"></i></button>
-                        </form>
-                      @endif
-                      @endcan
-                    </div>
+                    @if(auth()->user()?->can('roles.edit') || (auth()->user()?->can('roles.delete') && !in_array($role->name, ['super-admin', 'admin'])))
+                      <div class="ind-actions-dropdown" data-ind-actions>
+                        <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for role {{ $role->name }}" title="Actions">
+                          <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+                        </button>
+                        <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                          @can('roles.edit')
+                            <a href="{{ route('admin.roles.index') }}" class="ind-actions-item is-accent" role="menuitem" title="Configure permissions"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Permissions</span></a>
+                          @endcan
+                          @can('roles.delete')
+                            @if(!in_array($role->name, ['super-admin', 'admin']))
+                              <form action="{{ route('admin.roles.destroy', $role) }}" method="POST" onsubmit="return confirm('Delete this role?');" class="ind-actions-form">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="ind-actions-item is-danger" role="menuitem" title="Delete role"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                              </form>
+                            @endif
+                          @endcan
+                        </div>
+                      </div>
+                    @endif
                   </td>
                 </tr>
               @endforeach
@@ -816,7 +929,7 @@
                           </option>
                         @endforeach
                       </select>
-                      <button type="submit" class="admin-secondary-button" style="padding:0.4rem 0.65rem; font-size:0.8rem;">
+                      <button type="submit" class="admin-secondary-button" style="min-height:34px;height:34px;padding:0 0.85rem;font-size:0.8rem;border-radius:6px;">
                         Save
                       </button>
                     </form>

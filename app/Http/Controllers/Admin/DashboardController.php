@@ -22,8 +22,8 @@ class DashboardController extends Controller
         $contacts = Contact::latest()->get();
         $blogs = BlogPost::latest()->get();
         $testimonials = Testimonial::latest()->get();
-        $faqs = Faq::ordered()->get();
-        $faqsCount = $faqs->count();
+        $faqsCount = Faq::count();
+        $faqs = Faq::ordered()->paginate(10, ['*'], 'faqs_page')->appends(['tab' => 'faqs']);
         $testimonialsCount = $testimonials->count();
         $averageRating = $testimonialsCount ? number_format((float) $testimonials->avg('rating'), 1) : '0.0';
         $fiveStarCount = $testimonials->filter(fn ($t) => (float) $t->rating >= 5.0)->count();

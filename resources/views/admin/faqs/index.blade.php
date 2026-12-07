@@ -11,8 +11,8 @@
                 <h2>Frequently Asked Questions</h2>
                 <p>Manage answers to common questions shown to your website visitors.</p>
             </div>
-            <a href="{{ route('admin.faqs.create') }}" class="admin-action-button" style="text-decoration: none;">
-                <i class="fa-solid fa-plus" aria-hidden="true"></i> Add FAQ
+            <a href="{{ route('admin.faqs.create') }}" class="admin-action-button" style="text-decoration:none;min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);">
+                <i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Add FAQ</span>
             </a>
         </div>
 
@@ -42,17 +42,22 @@
                                 <span class="admin-date-secondary">{{ $faq->updated_at?->diffForHumans() }}</span>
                             </td>
                             <td>
-                                <div class="admin-row-actions">
-                                    <a href="{{ route('admin.faqs.edit', $faq) }}" class="admin-secondary-button" aria-label="Edit FAQ: {{ $faq->question }}" title="Edit FAQ">
-                                        <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>Edit
-                                    </a>
-                                    <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" onsubmit="return confirm('Delete this FAQ? This cannot be undone.');" style="display:inline-block; margin:0;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="admin-delete-button" aria-label="Delete FAQ: {{ $faq->question }}" title="Delete FAQ">
-                                            <i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete
-                                        </button>
-                                    </form>
+                                <div class="ind-actions-dropdown" data-ind-actions>
+                                    <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for FAQ: {{ $faq->question }}" title="Actions">
+                                        <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+                                    </button>
+                                    <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
+                                        @can('faqs.edit')
+                                            <a href="{{ route('admin.faqs.edit', $faq) }}" class="ind-actions-item is-accent" role="menuitem" aria-label="Edit FAQ: {{ $faq->question }}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit</span></a>
+                                        @endcan
+                                        @can('faqs.delete')
+                                            <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" onsubmit="return confirm('Delete this FAQ? This cannot be undone.');" class="ind-actions-form">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="ind-actions-item is-danger" role="menuitem" aria-label="Delete FAQ: {{ $faq->question }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
+                                            </form>
+                                        @endcan
+                                    </div>
                                 </div>
                             </td>
                         </tr>

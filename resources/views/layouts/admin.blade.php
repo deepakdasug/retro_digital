@@ -10,15 +10,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.25rem;
-    padding: 0.95rem 1.4rem;
-    margin-bottom: 1.5rem;
+    gap: 1rem;
+    padding: 0.6rem 1.15rem;
+    margin-bottom: 1.1rem;
     border: 1px solid rgba(216, 230, 219, 0.95);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.92);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 4px 18px rgba(20, 40, 26, 0.04);
+    box-shadow: 0 2px 12px rgba(20, 40, 26, 0.04);
   }
 
   .admin-topbar-heading {
@@ -72,35 +72,35 @@
   .admin-topbar-title {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.1rem;
     min-width: 0;
   }
 
   .admin-dashboard-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
     color: #4b6b55;
-    font-size: 0.72rem;
-    font-weight: 750;
+    font-size: 0.65rem;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .admin-pulse-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
   }
   .admin-topbar-title h1 {
     margin: 0;
     color: #1a2f21;
-    font-size: 1.4rem;
+    font-size: 1.15rem;
     font-weight: 750;
-    letter-spacing: -0.025em;
-    line-height: 1.25;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -109,20 +109,22 @@
   .admin-topbar-actions {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     flex-shrink: 0;
   }
 
   .admin-dashboard-date {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.45rem 0.85rem;
-    border-radius: 9999px;
-    background: #edf5ef;
+    gap: 0.4rem;
+    height: 34px;
+    box-sizing: border-box;
+    padding: 0 0.75rem;
+    border-radius: 8px;
+    background: #f3f9f5;
     border: 1px solid #d8e8da;
     color: #275235;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 600;
     white-space: nowrap;
   }
@@ -130,13 +132,15 @@
   .admin-topbar-site-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.45rem 0.85rem;
+    gap: 0.4rem;
+    height: 34px;
+    box-sizing: border-box;
+    padding: 0 0.75rem;
     border-radius: 8px;
     background: #ffffff;
     border: 1px solid #cce0d1;
     color: #275235;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 650;
     text-decoration: none;
     transition: all 0.2s ease;
@@ -146,47 +150,47 @@
     background: #eaf3ec;
     border-color: #398158;
     color: #173621;
-    transform: translateY(-1px);
   }
 
   .admin-topbar-user {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.3rem 0.75rem 0.3rem 0.35rem;
-    border-radius: 9999px;
+    gap: 0.5rem;
+    height: 34px;
+    box-sizing: border-box;
+    padding: 0 0.65rem 0 0.3rem;
+    border-radius: 8px;
     background: #ffffff;
     border: 1px solid #d5e4d7;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
   }
 
   .admin-topbar-avatar {
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 50%;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 6px;
     background: linear-gradient(135deg, #10b981 0%, #047857 100%);
     color: #ffffff;
-    font-size: 0.82rem;
+    font-size: 0.75rem;
     font-weight: 750;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 5px rgba(4, 120, 87, 0.25);
     flex-shrink: 0;
   }
 
   .admin-topbar-user-info {
     display: flex;
     flex-direction: column;
-    line-height: 1.15;
+    line-height: 1.1;
   }
   .admin-topbar-user-name {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: #182e1f;
   }
   .admin-topbar-user-role {
-    font-size: 0.68rem;
+    font-size: 0.64rem;
     color: #617b68;
     font-weight: 500;
   }
@@ -198,13 +202,15 @@
   .admin-topbar-actions .admin-dashboard-logout {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.48rem 0.85rem;
+    gap: 0.4rem;
+    height: 34px;
+    box-sizing: border-box;
+    padding: 0 0.75rem;
     border-radius: 8px;
     background: #fff5f5;
     border: 1px solid #fecaca;
     color: #dc2626;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 650;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -308,6 +314,112 @@
       border-radius: 50%;
     }
   }
+
+  /* Row vertical 3-dot action menus */
+  .ind-actions-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .ind-actions-trigger {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #d5e2d8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #24412e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .ind-actions-trigger:hover,
+  .ind-actions-trigger[aria-expanded="true"] {
+    background: #eaf6ec;
+    border-color: #27623c;
+    color: #173622;
+  }
+
+  .ind-actions-menu {
+    position: fixed;
+    z-index: 1200;
+    min-width: 164px;
+    padding: 0.4rem;
+    border: 1px solid #d5e2d8;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 14px 32px -12px rgba(20, 40, 26, 0.24), 0 4px 10px -4px rgba(20, 40, 26, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ind-actions-menu[hidden] {
+    display: none !important;
+  }
+
+  .ind-actions-form {
+    margin: 0;
+    display: block;
+  }
+
+  .ind-actions-item,
+  .admin-dashboard-page .admin-data-table td a.ind-actions-item {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.7rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #24412e;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .ind-actions-item i {
+    width: 16px;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+
+  .ind-actions-item:hover,
+  .admin-dashboard-page .admin-data-table td a.ind-actions-item:hover {
+    background: #f0f7f2;
+    color: #173622;
+  }
+
+  .ind-actions-item.is-accent,
+  .admin-dashboard-page .admin-data-table td a.ind-actions-item.is-accent {
+    color: #27623c;
+  }
+
+  .ind-actions-item.is-accent:hover,
+  .admin-dashboard-page .admin-data-table td a.ind-actions-item.is-accent:hover {
+    background: #eaf3ec;
+    color: #173622;
+  }
+
+  .ind-actions-item.is-danger {
+    color: #b91c1c;
+  }
+
+  .ind-actions-item.is-danger:hover {
+    background: #fef2f2;
+    color: #991b1b;
+  }
 </style>
 <link rel="stylesheet" href="{{ asset('css/admin-vibrant.css') }}?v={{ filemtime(public_path('css/admin-vibrant.css')) }}">
 @endpush
@@ -376,8 +488,7 @@
     </nav>
     
     <div class="admin-sidebar-bottom">
-      <a href="{{ route('home') }}" target="_blank" rel="noopener" class="icon-label-control" aria-label="View website" title="View website"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>View website</span></a>
-      <div class="admin-sidebar-user">
+      <div class="admin-sidebar-user" style="border-top:0;padding-top:0.15rem;">
         <span class="admin-user-avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
         <span>
           <strong>{{ auth()->user()->name }}</strong>
@@ -410,7 +521,7 @@
       <div class="admin-topbar-actions">
         <span class="admin-dashboard-date" title="Current Date">
           <i class="fa-regular fa-calendar"></i>
-          <span>{{ now()->format('l, F j, Y') }}</span>
+          <span>{{ now()->format('D, M j, Y') }}</span>
         </span>
 
         <a href="{{ route('home') }}" target="_blank" rel="noopener" class="admin-topbar-site-link" title="Open live website in new tab">
@@ -592,6 +703,72 @@
         ? routeTab
         : (adminSidebarTabs.includes(lastTab) ? lastTab : 'overview'));
     showAdminTab(initialTab, false);
+
+    function closeAllRowActionMenus(exceptMenu = null) {
+      document.querySelectorAll('[data-ind-actions-menu]').forEach((menu) => {
+        if (menu === exceptMenu) return;
+        menu.hidden = true;
+        const toggle = menu.closest('[data-ind-actions]')?.querySelector('[data-ind-actions-toggle]');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function positionRowActionMenu(toggle, menu) {
+      const rect = toggle.getBoundingClientRect();
+      const gap = 6;
+      menu.style.visibility = 'hidden';
+      menu.hidden = false;
+      const menuRect = menu.getBoundingClientRect();
+
+      let top = rect.bottom + gap;
+      if (top + menuRect.height > window.innerHeight - 8 && rect.top - menuRect.height - gap > 8) {
+        top = rect.top - menuRect.height - gap;
+      }
+
+      let left = rect.right - menuRect.width;
+      if (left < 8) {
+        left = 8;
+      }
+
+      menu.style.top = `${Math.round(top)}px`;
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.visibility = '';
+    }
+
+    document.addEventListener('click', (event) => {
+      const toggle = event.target.closest('[data-ind-actions-toggle]');
+      if (toggle) {
+        event.preventDefault();
+        event.stopPropagation();
+        const wrapper = toggle.closest('[data-ind-actions]');
+        const menu = wrapper?.querySelector('[data-ind-actions-menu]');
+        if (!menu) return;
+
+        const isOpen = !menu.hidden;
+        closeAllRowActionMenus(menu);
+        if (isOpen) {
+          menu.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        } else {
+          positionRowActionMenu(toggle, menu);
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
+
+      if (!event.target.closest('[data-ind-actions-menu]')) {
+        closeAllRowActionMenus();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeAllRowActionMenus();
+      }
+    });
+
+    window.addEventListener('scroll', () => closeAllRowActionMenus(), true);
+    window.addEventListener('resize', () => closeAllRowActionMenus());
   });
 </script>
 @endpush
