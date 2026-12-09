@@ -9,5 +9,6 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 
-// This will now run once a week (defaults to Sunday at midnight)
-Schedule::command('sitemap:generate')->weekly();
+// Regenerate at least daily so newly published pages are always present. The
+// sitemap is also flushed automatically whenever content is saved or deleted.
+Schedule::command('sitemap:generate')->daily();

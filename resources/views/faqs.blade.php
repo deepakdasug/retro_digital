@@ -5,8 +5,6 @@
 @section('canonical', route('faqs'))
 
 @push('head')
-<meta name="keywords" content="IT services FAQs, web development questions, mobile apps, custom software engineering, Retrotech Digital help center">
-
 @if(isset($faqs) && $faqs->isNotEmpty())
 @php
 $faqSchema = [
@@ -28,6 +26,12 @@ $faqSchema = [
 {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
 </script>
 @endif
+@include('partials.breadcrumb-schema', [
+    'items' => [
+        ['name' => 'Home', 'url' => route('home')],
+        ['name' => 'FAQs', 'url' => route('faqs')],
+    ],
+])
 @endpush
 
 @push('styles')

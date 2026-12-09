@@ -489,6 +489,13 @@ class BlogController extends Controller
     private function uniqueSlug(string $title, ?BlogPost $except = null): string
     {
         $base = Str::slug($title) ?: 'blog-post';
+
+        // A numeric-only slug produces URLs such as /blog/1 which are never
+        // useful for SEO. Always keep a descriptive word in the slug.
+        if (preg_match('/^\d+$/', $base)) {
+            $base = 'insight-' . $base;
+        }
+
         $slug = $base;
         $counter = 1;
 

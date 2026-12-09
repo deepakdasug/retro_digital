@@ -22,7 +22,7 @@
                 <nav class="ind-u-crumb" aria-label="Breadcrumb">
                     <a href="{{ url('/') }}">Home</a>
                     <span aria-hidden="true">/</span>
-                    <span>Industries</span>
+                    <a href="{{ route('industries.index') }}">Industries</a>
                     <span aria-hidden="true">/</span>
                     <strong>{{ $titleLabel }}</strong>
                 </nav>

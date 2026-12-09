@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\WebPageController as AdminWebPageController;
 use App\Http\Controllers\IndustryController;
 use App\Http\Controllers\Admin\IndustryController as AdminIndustryController;
 use App\Http\Controllers\Admin\IndustrySectionController;
+use App\Models\Service;
 use App\Support\SeoIndexing;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -27,9 +28,17 @@ use Illuminate\Support\Facades\Artisan;
 */
 
 Route::get('/robots.txt', function (Request $request) {
-    $rules = SeoIndexing::shouldNoindex($request->getHost())
-        ? "User-agent: *\nDisallow: /\n"
-        : "User-agent: *\nDisallow: /admin/\nSitemap: {$request->getSchemeAndHttpHost()}/sitemap.xml\n";
+    if (SeoIndexing::shouldNoindex($request->getHost())) {
+        return response("User-agent: *\nDisallow: /\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+
+    $canonicalBase = rtrim((string) config('seo.canonical_url'), '/') ?: $request->getSchemeAndHttpHost();
+    $rules = "User-agent: *\n"
+        . "Disallow: /admin/\n"
+        . "Disallow: /login\n"
+        . "Disallow: /register\n"
+        . "\n"
+        . "Sitemap: {$canonicalBase}/sitemap.xml\n";
 
     return response($rules, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
 })->name('robots');
@@ -44,7 +53,7 @@ Route::get('/sitemap.xml', function (Request $request) {
     }
 
     $path = storage_path('app/sitemap.xml');
-    if (! is_file($path)) {
+    if (\App\Support\SitemapCache::isStale(3600)) {
         Artisan::call('sitemap:generate');
     }
 
@@ -155,6 +164,14 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/industries', [AdminIndustryController::class, 'index'])->name('admin.industries.index')->middleware('permission:industries.view');
     Route::get('/admin/industries/create', [AdminIndustryController::class, 'create'])->name('admin.industries.create')->middleware('permission:industries.create');
     Route::post('/admin/industries', [AdminIndustryController::class, 'store'])->name('admin.industries.store')->middleware('permission:industries.create');
+    Route::get('/admin/industries/{id}/edit', function (string $id) {
+        $industry = \App\Models\Industry::findOrFail((int) $id);
+        return redirect()->route('admin.industries.edit', $industry, 301);
+    })->whereNumber('id')->middleware('permission:industries.edit');
+    Route::get('/admin/industries/{id}/editor', function (string $id) {
+        $industry = \App\Models\Industry::findOrFail((int) $id);
+        return redirect()->route('admin.industries.editor', $industry, 301);
+    })->whereNumber('id')->middleware('permission:industries.edit');
     Route::get('/admin/industries/{industry}/edit', [AdminIndustryController::class, 'edit'])->name('admin.industries.edit')->middleware('permission:industries.edit');
     Route::put('/admin/industries/{industry}', [AdminIndustryController::class, 'update'])->name('admin.industries.update')->middleware('permission:industries.edit');
     Route::get('/admin/industries/{industry}/editor', [AdminIndustryController::class, 'editor'])->name('admin.industries.editor')->middleware('permission:industries.edit');
@@ -190,6 +207,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin/webpages')->name('admin.webp
     Route::get('/', [AdminServicePageController::class, 'index'])->name('index');
     Route::get('/create', [AdminServicePageController::class, 'create'])->name('create');
     Route::post('/', [AdminServicePageController::class, 'store'])->name('store');
+    Route::get('/{id}/edit', function (string $id) {
+        $service = Service::findOrFail((int) $id);
+        return redirect()->route('admin.webpages.edit', $service, 301);
+    })->whereNumber('id');
+    Route::get('/{id}/editor', function (string $id) {
+        $service = Service::findOrFail((int) $id);
+        return redirect()->route('admin.webpages.editor', $service, 301);
+    })->whereNumber('id');
     Route::get('/{service}/edit', [AdminServicePageController::class, 'edit'])->name('edit');
     Route::put('/{service}', [AdminServicePageController::class, 'updateSettings'])->name('update');
     Route::get('/{service}/editor', [AdminServicePageController::class, 'editor'])->name('editor');

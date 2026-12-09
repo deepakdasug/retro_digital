@@ -481,31 +481,18 @@ body.inner-page .has-dropdown:hover .dropdown-arrow {
   z-index: 1000;
 }
 
-/* Keep the hover path connected so dropdown links remain clickable. */
-.nav-item.has-dropdown>.dropdown-menu:not(.services-mega-menu)::before {
+/* Invisible hover area between the navigation link and its menu. */
+.nav-item.has-dropdown>.dropdown-menu::before {
   content: "";
   position: absolute;
-  top: -1.25rem;
+  bottom: 100%;
   left: 0;
   right: 0;
   height: 1.25rem;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.99) 0%, rgba(236, 253, 245, 0.97) 100%);
-  border-left: 1px solid var(--vib-line);
-  border-top: 1px solid var(--vib-line);
-  border-radius: 4px 4px 0 0;
 }
 
 .nav-item.has-dropdown>.services-mega-menu::before {
-  content: "";
-  position: absolute;
-  top: -0.75rem;
-  left: 0;
-  right: 0;
-  height: 0.75rem;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.99) 0%, rgba(236, 253, 245, 0.97) 100%);
-  border-left: 1px solid var(--vib-line);
-  border-top: 1px solid var(--vib-line);
-  border-radius: 4px 4px 0 0;
+  display: none;
 }
 
 .has-dropdown:hover .dropdown-menu,
@@ -6485,8 +6472,28 @@ body.home-page .acred-card--expertise:hover {
 .footer-bottom-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
   text-align: center;
+}
+
+.footer-legal-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-legal-links a {
+  font-size: 0.825rem;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+}
+
+.footer-legal-links a:hover,
+.footer-legal-links a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 .footer-bottom p {

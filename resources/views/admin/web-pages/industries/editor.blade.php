@@ -84,6 +84,7 @@
         <span>Retrotech Digital · Admin</span>
     </a>
     <div class="service-editor-actions">
+        @include('partials.theme-controls')
         <a href="{{ route('admin.dashboard', ['tab' => 'industries']) }}">Go to admin dashboard</a>
         <a href="{{ route('admin.industries.edit', $industry) }}">Page settings</a>
         @if($industry->is_published)
@@ -396,7 +397,7 @@
                                             </div>
                                             <div class="service-field">
                                                 <label for="spotlight_image">Spotlight image path or URL</label>
-                                                <input id="spotlight_image" name="spotlight_image" value="{{ old('spotlight_image', $industry->spotlight_image) }}" placeholder="assets/images/certificate.png">
+                                                <input id="spotlight_image" name="spotlight_image" value="{{ old('spotlight_image', $industry->spotlight_image) }}" placeholder="assets/images/certificate.webp">
                                             </div>
                                             <div class="service-field">
                                                 <label for="spotlight_image_file">Or upload spotlight image</label>

@@ -1,10 +1,14 @@
 @extends('layouts.app')
 
 @section('title', $service->meta_title ?: ($service->title . ' | Retrotech Digital'))
-@section('description', $service->meta_description ?: $service->short_description ?: $service->title)
+@section('description', $service->seoDescription())
 @section('keywords', $service->meta_keywords ?? '')
 @section('canonical', route('webpages.show', ['section' => $service->page_section, 'slug' => $service->slug]))
 @section('og_image', $service->og_image ? (str_starts_with($service->og_image, 'http') ? $service->og_image : (str_starts_with($service->og_image, 'assets/') || str_starts_with($service->og_image, 'storage/') ? asset($service->og_image) : asset('storage/' . $service->og_image))) : asset('assets/images/enterprise.webp'))
+
+@push('head')
+@include('partials.service-schema', ['service' => $service])
+@endpush
 
 @push('styles')
 @include('services.layouts.service-styles')

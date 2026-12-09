@@ -174,8 +174,7 @@ const customPresets = {
   position: absolute;
   bottom: 16px;
   left: 16px;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(8px);
+  background: #0f172a;
   color: #ffffff;
   padding: 8px 14px;
   border-radius: 30px;

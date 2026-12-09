@@ -5,7 +5,7 @@
 <section class="seo-section" data-reveal="split">
     <div class="seo-container seo-split {{ ($data['image_position'] ?? 'left') === 'right' ? 'seo-split-reverse' : '' }}">
         <div class="seo-split-image">
-            @if($imageUrl)<img src="{{ $imageUrl }}" alt="{{ $data['image_alt'] ?? ($data['heading'] ?? 'Section image') }}" loading="lazy">@else
+            @if($imageUrl)<img src="{{ $imageUrl }}" alt="{{ $data['image_alt'] ?? ($data['heading'] ?? 'Section image') }}" loading="lazy" decoding="async">@else
                 <div class="seo-image-placeholder"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
             @endif
         </div>

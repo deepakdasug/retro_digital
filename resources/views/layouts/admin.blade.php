@@ -15,9 +15,7 @@
     margin-bottom: 1.1rem;
     border: 1px solid rgba(216, 230, 219, 0.95);
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: #ffffff;
     box-shadow: 0 2px 12px rgba(20, 40, 26, 0.04);
   }
 
@@ -228,8 +226,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, 0.55);
     z-index: 45;
     opacity: 0;
     transition: opacity 0.25s ease;
@@ -519,6 +516,7 @@
       </div>
       
       <div class="admin-topbar-actions">
+        @include('partials.theme-controls')
         <span class="admin-dashboard-date" title="Current Date">
           <i class="fa-regular fa-calendar"></i>
           <span>{{ now()->format('D, M j, Y') }}</span>

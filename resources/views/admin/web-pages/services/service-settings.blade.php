@@ -145,7 +145,7 @@
 
             <div class="service-settings-field full">
                 <label for="meta_description">SEO Meta Description</label>
-                <textarea id="meta_description" name="meta_description" maxlength="1000" placeholder="Meta description for search engine ranking (150-160 characters recommended)...">{{ old('meta_description', $service->meta_description) }}</textarea>
+                <textarea id="meta_description" name="meta_description" maxlength="1000" placeholder="{{ $isCreate ? 'Describe what visitors will find on this page.' : $service->seoDescription() }}">{{ old('meta_description', $service->meta_description) }}</textarea>
             </div>
 
             <div class="service-settings-field full">

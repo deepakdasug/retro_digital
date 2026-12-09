@@ -3,17 +3,18 @@
 @section('title', 'Retrotech Journal - Enterprise Tech & Software Insights')
 @section('description', 'Practical engineering strategies, software architecture, data security frameworks, and digital growth insights curated by Retrotech Digital architects.')
 @section('canonical', route('blog'))
+@if(request()->filled('q'))
+@section('robots', 'noindex, follow')
+@endif
 
 @push('head')
-<meta name="keywords" content="IT insights, enterprise data security blog, software engineering architecture, Retrotech digital journal">
-
 @if(isset($posts) && $posts->isNotEmpty())
 @php
 $blogSchema = [
     '@context' => 'https://schema.org',
     '@type' => 'Blog',
     'name' => 'The Retrotech Journal',
-    'description' => 'Practical ideas on IT asset management, data security, and responsible technology lifecycle planning.',
+    'description' => 'Practical engineering strategies, software architecture, data security frameworks, and digital growth insights.',
     'url' => url('/blog'),
     'blogPost' => $posts->map(function($p) {
         return [
@@ -35,6 +36,12 @@ $blogSchema = [
 {!! json_encode($blogSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
 </script>
 @endif
+@include('partials.breadcrumb-schema', [
+    'items' => [
+        ['name' => 'Home', 'url' => route('home')],
+        ['name' => 'Blog', 'url' => route('blog')],
+    ],
+])
 @endpush
 
 @push('styles')

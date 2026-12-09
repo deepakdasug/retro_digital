@@ -13,7 +13,7 @@ class ServiceController extends Controller
             ->get()
             ->keyBy('slug');
 
-        $studios = collect($this->studioCatalog())->map(function (array $studio) use ($dbServices) {
+        $studios = collect(config('service_catalog'))->map(function (array $studio) use ($dbServices) {
             $items = collect($studio['items'])->map(function (array $item) use ($dbServices) {
                 $dbRecord = $dbServices->get($item['slug']);
                 $url = $item['slug'] === 'seo-services'
@@ -52,6 +52,20 @@ class ServiceController extends Controller
 
     public function show(string $section, string $slug)
     {
+        // A numeric ID in the URL is never a canonical URL. If it resolves to a
+        // real page, permanently redirect to the descriptive slug instead of
+        // serving duplicate content at /services/1, /services/2, ...
+        if (ctype_digit($slug)) {
+            $page = Service::where('page_section', $section)->find((int) $slug);
+
+            if ($page) {
+                return redirect()->route('webpages.show', [
+                    'section' => $page->page_section,
+                    'slug' => $page->slug,
+                ], 301);
+            }
+        }
+
         $service = Service::with(['sections' => fn ($query) => $query
             ->where('is_active', true)
             ->forPageLayout($section)
@@ -68,168 +82,6 @@ class ServiceController extends Controller
         return view($layout, compact('service'));
     }
 
-    private function studioCatalog(): array
-    {
-        return [
-            [
-                'key' => 'tech',
-                'number' => '01',
-                'title' => 'Tech Development Studio',
-                'kicker' => 'Engineering & Platforms',
-                'description' => 'Resilient web architectures, native mobile applications, multi-tenant SaaS systems, API backbones, and automated WhatsApp & ERP workflows.',
-                'lead_image' => 'assets/images/tech-development/web-development.jpg',
-                'lead_badge' => 'Full-Stack & Cloud Architecture',
-                'items' => [
-                    [
-                        'slug' => 'web-development',
-                        'title' => 'Web Development',
-                        'icon' => 'fa-solid fa-code',
-                        'eyebrow' => 'Lead Engineering Practice',
-                        'summary' => 'High-speed marketing sites, enterprise portals, and dynamic web applications engineered for Core Web Vitals, accessibility, and clean CMS control.',
-                        'deliverables' => ['Laravel & React Architecture', 'Core Web Vitals < 1s', 'Headless & Custom CMS', 'Conversion UX'],
-                        'outcome' => 'Sub-second first paint & maintainable modular components',
-                    ],
-                    [
-                        'slug' => 'mobile-app-development',
-                        'title' => 'Mobile App Development',
-                        'icon' => 'fa-solid fa-mobile-screen-button',
-                        'eyebrow' => 'iOS & Android',
-                        'summary' => 'Cross-platform and native mobile experiences built with Flutter and React Native for smooth offline sync and biometric security.',
-                        'deliverables' => ['Flutter & React Native', 'App Store Release', 'Offline Sync'],
-                        'outcome' => '60/120Hz mobile performance',
-                    ],
-                    [
-                        'slug' => 'custom-application',
-                        'title' => 'Custom Application',
-                        'icon' => 'fa-solid fa-gears',
-                        'eyebrow' => 'Bespoke Systems',
-                        'summary' => 'Internal portals, role-based dashboards, and custom operational software shaped around your exact business logic.',
-                        'deliverables' => ['Workflow Automation', 'RBAC & Audit Logs', 'Legacy Modernization'],
-                        'outcome' => 'Eliminate manual spreadsheets',
-                    ],
-                    [
-                        'slug' => 'salesforce-erpnext-services',
-                        'title' => 'Salesforce & ERPNext Services',
-                        'icon' => 'fa-solid fa-diagram-project',
-                        'eyebrow' => 'CRM & ERP',
-                        'summary' => 'Implementation, custom modules, data migration, and bi-directional sync across Salesforce CRM and ERPNext operations.',
-                        'deliverables' => ['Custom Modules', 'Pipeline Automation', 'Data Migration'],
-                        'outcome' => 'Single source of truth',
-                    ],
-                    [
-                        'slug' => 'saas-application',
-                        'title' => 'SaaS Application',
-                        'icon' => 'fa-solid fa-cloud',
-                        'eyebrow' => 'Multi-Tenant Cloud',
-                        'summary' => 'Multi-tenant SaaS products with tenant isolation, subscription billing, usage metering, and elastic cloud deployment.',
-                        'deliverables' => ['Tenant Isolation', 'Stripe / Razorpay Billing', 'AWS Scaling'],
-                        'outcome' => 'Built for recurring ARR',
-                    ],
-                    [
-                        'slug' => 'api-development',
-                        'title' => 'API Development',
-                        'icon' => 'fa-solid fa-plug',
-                        'eyebrow' => 'Integrations',
-                        'summary' => 'Secure REST and GraphQL APIs, webhook pipelines, and payment/shipping/ERP connectors with OpenAPI documentation.',
-                        'deliverables' => ['REST & GraphQL', 'OAuth2 & Webhooks', 'Rate Limiting'],
-                        'outcome' => '99.95% integration uptime',
-                    ],
-                    [
-                        'slug' => 'software-development',
-                        'title' => 'Software Development',
-                        'icon' => 'fa-solid fa-laptop-code',
-                        'eyebrow' => 'End-to-End Delivery',
-                        'summary' => 'Dedicated product engineering teams taking complex software from technical discovery and QA to long-term SLA maintenance.',
-                        'deliverables' => ['System Architecture', 'Automated QA', '100% IP Handover'],
-                        'outcome' => 'Predictable sprint velocity',
-                    ],
-                    [
-                        'slug' => 'whatsapp-integration',
-                        'title' => 'WhatsApp Integration',
-                        'icon' => 'fa-brands fa-whatsapp',
-                        'eyebrow' => 'Meta Cloud API',
-                        'summary' => 'Official WhatsApp Business Cloud API bots, CRM-triggered notifications, lead qualification flows, and broadcast automation.',
-                        'deliverables' => ['Meta Cloud API', 'Automated Flows', 'CRM Webhooks'],
-                        'outcome' => '24/7 instant lead capture',
-                    ],
-                ],
-            ],
-            [
-                'key' => 'marketing',
-                'number' => '02',
-                'title' => 'Digital Marketing Studio',
-                'kicker' => 'Demand & Revenue Growth',
-                'description' => 'Full-funnel acquisition and retention systems uniting technical SEO, paid media testing, social brand authority, email lifecycle automation, and reputation trust.',
-                'lead_image' => 'assets/images/tech-development/business-growth.jpg',
-                'lead_badge' => 'Technical SEO & Organic Pipeline',
-                'items' => [
-                    [
-                        'slug' => 'seo-services',
-                        'title' => 'Search Engine Optimization',
-                        'icon' => 'fa-solid fa-magnifying-glass-chart',
-                        'eyebrow' => 'Lead Growth Practice',
-                        'summary' => 'Technical site health, search-intent architecture, schema markup, and authoritative content built to compound qualified organic pipeline.',
-                        'deliverables' => ['Technical Crawl & Schema', 'Search Intent Mapping', 'On-Page & Authority Links', 'GA4 Attribution'],
-                        'outcome' => 'Compounding non-paid acquisition & higher-intent leads',
-                    ],
-                    [
-                        'slug' => 'social-media-marketing',
-                        'title' => 'Social Media Marketing',
-                        'icon' => 'fa-brands fa-square-facebook',
-                        'eyebrow' => 'Brand & Community',
-                        'summary' => 'Platform-native calendars, creative direction, and community engagement across LinkedIn, Instagram, and Meta channels.',
-                        'deliverables' => ['Content Calendars', 'Creative Systems', 'Audience Growth'],
-                        'outcome' => 'Consistent brand recall',
-                    ],
-                    [
-                        'slug' => 'paid-marketing',
-                        'title' => 'Paid Marketing',
-                        'icon' => 'fa-solid fa-sack-dollar',
-                        'eyebrow' => 'Google, Meta & LinkedIn',
-                        'summary' => 'Disciplined performance campaigns with structured creative testing, landing page alignment, and weekly ROAS reporting.',
-                        'deliverables' => ['Search & Social Ads', 'A/B Creative Matrix', 'Conversion Tracking'],
-                        'outcome' => 'Lower cost per SQL',
-                    ],
-                    [
-                        'slug' => 'email-marketing',
-                        'title' => 'Email Marketing',
-                        'icon' => 'fa-regular fa-envelope',
-                        'eyebrow' => 'Lifecycle Retention',
-                        'summary' => 'Automated onboarding sequences, behavioral segmentation, and high-deliverability campaigns that turn leads into repeat buyers.',
-                        'deliverables' => ['Drip Automation', 'List Segmentation', 'Deliverability Setup'],
-                        'outcome' => 'Higher repeat revenue',
-                    ],
-                    [
-                        'slug' => 'video-marketing',
-                        'title' => 'Video Marketing',
-                        'icon' => 'fa-solid fa-video',
-                        'eyebrow' => 'Visual Storytelling',
-                        'summary' => 'Short-form social reels, product explainers, and YouTube distribution frameworks built to hold attention and drive action.',
-                        'deliverables' => ['Explainer Scripting', 'Short-Form Reels', 'YouTube SEO'],
-                        'outcome' => 'Faster product trust',
-                    ],
-                    [
-                        'slug' => 'content-marketing',
-                        'title' => 'Content Marketing',
-                        'icon' => 'fa-regular fa-file-lines',
-                        'eyebrow' => 'Editorial Authority',
-                        'summary' => 'Research-backed articles, landing copy, comparison guides, and thought leadership engineered to rank and convert.',
-                        'deliverables' => ['Topic Clusters', 'Conversion Copy', 'Case Studies'],
-                        'outcome' => 'Authority across funnel',
-                    ],
-                    [
-                        'slug' => 'orm-services',
-                        'title' => 'ORM Services',
-                        'icon' => 'fa-solid fa-thumbs-up',
-                        'eyebrow' => 'Brand Trust',
-                        'summary' => 'Proactive online reputation management, review generation workflows, and brand SERP monitoring across search and directories.',
-                        'deliverables' => ['Review Workflows', 'SERP Monitoring', 'Sentiment Tracking'],
-                        'outcome' => 'Protected brand equity',
-                    ],
-                ],
-            ],
-        ];
-    }
 
     private function engagementScenarios(array $studios): array
     {

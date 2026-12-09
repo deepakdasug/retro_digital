@@ -4,6 +4,15 @@
 @section('description', 'Learn about Retrotech Digital: delivering custom web applications, native mobile apps, scalable SaaS architecture, cloud engineering, and WhatsApp solutions.')
 @section('canonical', route('about'))
 
+@push('head')
+@include('partials.breadcrumb-schema', [
+    'items' => [
+        ['name' => 'Home', 'url' => route('home')],
+        ['name' => 'About Us', 'url' => route('about')],
+    ],
+])
+@endpush
+
 @section('content')
   <main class="about-page-main">
 
@@ -343,14 +352,14 @@
           {{-- Discipline 1 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/web-development.jpg') }}" alt="Web Development" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/web-development.webp') }}" alt="Web Development" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-code"></i> Web Architecture</span>
             </div>
             <div class="cap-body">
               <h3 class="cap-title">Web Development</h3>
               <p class="cap-desc">Custom web platforms, headless storefronts, and ultra-fast web apps engineered with Laravel 11, React 19, and Next.js.</p>
-              <a href="#" aria-disabled="true" tabindex="-1" onclick="return false" class="cap-link">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}" class="cap-link">
                 <span>Explore Discipline</span> <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>
@@ -359,14 +368,14 @@
           {{-- Discipline 2 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/mobile-app-development.jpg') }}" alt="Mobile App Development" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}" alt="Mobile App Development" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-mobile-screen"></i> iOS &amp; Android</span>
             </div>
             <div class="cap-body">
               <h3 class="cap-title">Mobile App Development</h3>
               <p class="cap-desc">Intuitive, high-performance native and cross-platform apps built with Flutter, React Native, and Swift for seamless UX.</p>
-              <a href="#" aria-disabled="true" tabindex="-1" onclick="return false" class="cap-link">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'mobile-app-development']) }}" class="cap-link">
                 <span>Explore Discipline</span> <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>
@@ -375,14 +384,14 @@
           {{-- Discipline 3 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/saas-application.jpg') }}" alt="SaaS Application Development" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/saas-application.webp') }}" alt="SaaS Application Development" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-cloud"></i> Multi-Tenant</span>
             </div>
             <div class="cap-body">
               <h3 class="cap-title">Custom SaaS Products</h3>
               <p class="cap-desc">Scalable multi-tenant architectures, automated billing integrations, database isolation, and high-concurrency microservices.</p>
-              <a href="#" aria-disabled="true" tabindex="-1" onclick="return false" class="cap-link">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'saas-application']) }}" class="cap-link">
                 <span>Explore Discipline</span> <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>
@@ -391,14 +400,14 @@
           {{-- Discipline 4 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/whatsapp-integration.jpg') }}" alt="WhatsApp Automation" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/whatsapp-integration.webp') }}" alt="WhatsApp Automation" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-brands fa-whatsapp"></i> Conversational AI</span>
             </div>
             <div class="cap-body">
               <h3 class="cap-title">WhatsApp Marketing Automation</h3>
               <p class="cap-desc">Official WhatsApp Cloud API integrations, automated lead capture, broadcast marketing, and interactive chatbot workflows.</p>
-              <a href="#" aria-disabled="true" tabindex="-1" onclick="return false" class="cap-link">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'whatsapp-integration']) }}" class="cap-link">
                 <span>Explore Discipline</span> <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>
@@ -407,14 +416,14 @@
           {{-- Discipline 5 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/api-development.jpg') }}" alt="API &amp; Microservices" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/api-development.webp') }}" alt="API &amp; Microservices" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-network-wired"></i> Zero-Trust APIs</span>
             </div>
             <div class="cap-body">
               <h3 class="cap-title">API &amp; Cloud Integration</h3>
               <p class="cap-desc">High-throughput REST and GraphQL APIs connecting payment gateways, ERP systems, third-party databases, and microservices.</p>
-              <a href="#" aria-disabled="true" tabindex="-1" onclick="return false" class="cap-link">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'api-development']) }}" class="cap-link">
                 <span>Explore Discipline</span> <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>
@@ -423,14 +432,14 @@
           {{-- Discipline 6 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/crm-development.jpg') }}" alt="CRM &amp; ERP Workflows" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/crm-development.webp') }}" alt="CRM &amp; ERP Workflows" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-gears"></i> Business Automation</span>
             </div>
             <div class="cap-body">
               <h3 class="cap-title">CRM &amp; ERP Solutions</h3>
               <p class="cap-desc">Custom business workflow management, sales pipelines, inventory automation, and internal tool dashboards tailored to your processes.</p>
-              <a href="#" aria-disabled="true" tabindex="-1" onclick="return false" class="cap-link">
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'salesforce-erpnext-services']) }}" class="cap-link">
                 <span>Explore Discipline</span> <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\ImageUrl;
+use App\Support\SeoDescription;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,6 +12,17 @@ use Illuminate\Support\Str;
 class Service extends Model
 {
     use HasFactory;
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => \App\Support\SitemapCache::flush());
+        static::deleted(fn () => \App\Support\SitemapCache::flush());
+    }
 
     protected $fillable = [
         'slug',
@@ -24,6 +36,40 @@ class Service extends Model
         'og_image',
         'schema_markup',
     ];
+
+    public function seoDescription(): string
+    {
+        $override = SeoDescription::text($this->meta_description);
+        if ($override !== '') {
+            return $override;
+        }
+
+        $summary = $this->page_section === 'services'
+            ? collect(config('service_catalog'))->pluck('items')->collapse()->firstWhere('slug', $this->slug)['summary'] ?? null
+            : null;
+        $name = $this->title ?: $this->display_name;
+        $fallback = "Explore {$name} with Retrotech Digital and contact our team about your project.";
+        // Use the same published sections as the public page when there is no catalog entry.
+        $intro = null;
+        if (!$summary && !SeoDescription::text($this->short_description)) {
+            $sections = $this->relationLoaded('sections') ? $this->sections
+                : $this->sections()->where('is_active', true)->forPageLayout($this->page_section)->get();
+            foreach ($sections as $section) {
+                if (!$section->is_active || in_array($section->section_type, ServiceSection::excludedLayoutTypes($this->page_section), true)) {
+                    continue;
+                }
+                foreach (['subtitle', 'description', 'body', 'intro', 'text'] as $key) {
+                    $value = $section->content[$key] ?? null;
+                    if (is_string($value) && SeoDescription::text($value) !== '') {
+                        $intro = $value;
+                        break 2;
+                    }
+                }
+            }
+        }
+
+        return SeoDescription::resolve(null, $fallback, $this->short_description, $summary, $intro);
+    }
 
     public function sections(): HasMany
     {

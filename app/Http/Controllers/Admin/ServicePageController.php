@@ -70,7 +70,7 @@ class ServicePageController extends Controller
                 'required',
                 'string',
                 'max:120',
-                'regex:/^[a-z0-9-]+$/',
+                'regex:/^(?!\d+$)[a-z0-9]+(?:-[a-z0-9]+)*$/',
                 Rule::unique($pageSection === 'industries' ? 'industries' : 'services', 'slug'),
             ],
             'page_section' => ['required', 'string', Rule::in(array_keys(self::PAGE_SECTIONS))],
@@ -128,7 +128,7 @@ class ServicePageController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:200',
-            'slug' => 'required|string|max:120|regex:/^[a-z0-9-]+$/|unique:services,slug,' . $service->id,
+            'slug' => 'required|string|max:120|regex:/^(?!\d+$)[a-z0-9]+(?:-[a-z0-9]+)*$/|unique:services,slug,' . $service->id,
             'page_section' => ['required', 'string', Rule::in(array_keys(self::SERVICE_PAGE_SECTIONS))],
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:1000',

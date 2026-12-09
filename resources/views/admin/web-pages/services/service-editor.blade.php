@@ -30,6 +30,7 @@
         <span>Retrotech Digital · Admin</span>
     </a>
     <div class="service-editor-actions">
+        @include('partials.theme-controls')
         <a href="{{ route('admin.webpages.edit', $service) }}">Page settings</a>
         <a href="{{ route('webpages.show', ['section' => $service->page_section, 'slug' => $service->slug]) }}" target="_blank" rel="noopener">View live page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
     </div>
@@ -73,6 +74,11 @@
         @if(session('success'))
             <div class="service-save-notice service-editor-content" role="status" aria-live="polite">
                 <p>{{ session('success') }}</p>
+                <nav class="service-save-notice-actions">
+                    <a href="{{ route('admin.dashboard', ['tab' => 'webpage']) }}">Go to admin dashboard</a>
+                    <a href="{{ route('admin.webpages.editor', $service) }}" style="background:#fff;color:#2f6f46;">Back to visual editor</a>
+                    <a href="{{ route('webpages.show', ['section' => $service->page_section, 'slug' => $service->slug]) }}" target="_blank" rel="noopener">View page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </nav>
             </div>
         @endif
         <div class="service-editor-content service-save-page-form">

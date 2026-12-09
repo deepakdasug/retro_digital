@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 @php
-  $seoBaseUrl = rtrim(config('app.url'), '/');
+  $seoBaseUrl = rtrim((string) (config('seo.canonical_url') ?: config('app.url')), '/');
   $seoPath = trim(request()->path(), '/');
   $defaultCanonical = $seoBaseUrl . '/' . ($seoPath === '' ? '' : $seoPath);
   $seoNoindex = \App\Support\SeoIndexing::shouldNoindex(request()->getHost());
@@ -14,6 +14,13 @@
   $robotsMeta = $seoNoindex
       ? $defaultRobots
       : $__env->yieldContent('robots', $defaultRobots);
+  $canonicalUrl = html_entity_decode($__env->yieldContent('canonical', $defaultCanonical), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+  // Inline Blade sections have already been escaped. Decode before the final HTML escape.
+  $pageTitle = html_entity_decode($__env->yieldContent('title'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+  $pageTitle = trim($pageTitle) ?: 'Retrotech Digital | Software Development & Digital Marketing';
+  $pageDescription = html_entity_decode($__env->yieldContent('description'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+  $pageDescription = trim($pageDescription) ?: "Learn more about {$pageTitle} from Retrotech Digital.";
+  $organization = config('seo.organization');
   $seoGraph = [
     '@context' => 'https://schema.org',
     '@graph' => [
@@ -21,10 +28,39 @@
         '@type' => 'Organization',
         '@id' => $seoBaseUrl . '/#organization',
         'name' => 'Retrotech Digital',
+        'legalName' => $organization['legal_name'] ?? null,
         'url' => $seoBaseUrl . '/',
         'logo' => [
           '@type' => 'ImageObject',
           'url' => $seoBaseUrl . '/assets/images/logo.png',
+          'width' => 3769,
+          'height' => 1013,
+        ],
+        'image' => $seoBaseUrl . '/assets/images/logo.png',
+        'email' => $organization['email'] ?? null,
+        'telephone' => $organization['telephone'] ?? null,
+        'address' => [
+          '@type' => 'PostalAddress',
+          'streetAddress' => $organization['street'] ?? null,
+          'addressLocality' => $organization['locality'] ?? null,
+          'addressRegion' => $organization['region'] ?? null,
+          'postalCode' => $organization['postal_code'] ?? null,
+          'addressCountry' => $organization['country'] ?? null,
+        ],
+        'contactPoint' => [
+          '@type' => 'ContactPoint',
+          'contactType' => 'customer service',
+          'telephone' => $organization['telephone'] ?? null,
+          'email' => $organization['email'] ?? null,
+          'areaServed' => 'IN',
+          'availableLanguage' => ['en'],
+        ],
+        'sameAs' => [
+          'https://www.linkedin.com/company/retrotech-digital/',
+          'https://www.facebook.com/people/Retrotech-Digital/61592197780253/',
+          'https://www.instagram.com/retrotech_digital/',
+          'https://www.pinterest.com/retrotechdigital/',
+          'https://www.youtube.com/@RetrotechBusinessSolutions',
         ],
       ],
       [
@@ -32,6 +68,7 @@
         '@id' => $seoBaseUrl . '/#website',
         'name' => 'Retrotech Digital',
         'url' => $seoBaseUrl . '/',
+        'inLanguage' => 'en',
         'publisher' => ['@id' => $seoBaseUrl . '/#organization'],
       ],
     ],
@@ -42,31 +79,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#f5fbf6">
+  <script src="{{ asset('js/theme.js') }}?v={{ filemtime(public_path('js/theme.js')) }}"></script>
 
   {{-- Primary SEO --}}
-  <title>@yield('title', 'Retrotech Digital | 360° IT, Software & Digital Solutions')</title>
-  <meta name="description" content="@yield('description', 'Retrotech Digital delivers enterprise web development, mobile apps, custom SaaS architecture, and automated WhatsApp marketing engines.')">
-  @hasSection('keywords')<meta name="keywords" content="@yield('keywords')">@endif
+  <title>{{ $pageTitle }}</title>
+  <meta name="description" content="{{ $pageDescription }}">
   <meta name="robots" content="{{ $robotsMeta }}">
-  <link rel="canonical" href="@yield('canonical', $defaultCanonical)">
+  <link rel="canonical" href="{{ $canonicalUrl }}">
+  @unless (str_contains(strtolower($robotsMeta), 'noindex'))
+    <link rel="alternate" hreflang="en" href="{{ $canonicalUrl }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $canonicalUrl }}">
+  @endunless
+
+  @if (config('seo.google_site_verification'))
+    <meta name="google-site-verification" content="{{ config('seo.google_site_verification') }}">
+  @endif
+  @if (config('seo.bing_site_verification'))
+    <meta name="msvalidate.01" content="{{ config('seo.bing_site_verification') }}">
+  @endif
 
   {{-- Open Graph / Facebook / LinkedIn / WhatsApp --}}
   <meta property="og:site_name" content="Retrotech Digital">
-  <meta property="og:type" content="@yield('og_type', 'website')">
-  <meta property="og:url" content="@yield('canonical', $defaultCanonical)">
-  <meta property="og:title" content="@yield('title', 'Retrotech Digital | 360° IT, Software & Digital Solutions')">
-  <meta property="og:description" content="@yield('description', 'Retrotech Digital delivers enterprise web development, mobile apps, custom SaaS architecture, and automated WhatsApp marketing engines.')">
-  <meta property="og:image" content="@yield('og_image', asset('assets/images/logo.png'))">
-  <meta property="og:image:alt" content="@yield('og_image_alt', 'Retrotech Digital')">
+  <meta property="og:type" content="{{ html_entity_decode($__env->yieldContent('og_type', 'website'), ENT_QUOTES | ENT_HTML5, 'UTF-8') }}">
+  <meta property="og:url" content="{{ $canonicalUrl }}">
+  <meta property="og:title" content="{{ $pageTitle }}">
+  <meta property="og:description" content="{{ $pageDescription }}">
+  <meta property="og:image" content="{{ html_entity_decode($__env->yieldContent('og_image', asset('assets/images/logo.png')), ENT_QUOTES | ENT_HTML5, 'UTF-8') }}">
+  <meta property="og:image:alt" content="{{ html_entity_decode($__env->yieldContent('og_image_alt', 'Retrotech Digital'), ENT_QUOTES | ENT_HTML5, 'UTF-8') }}">
   <meta property="og:locale" content="en_US">
 
   {{-- Twitter Card --}}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="@yield('canonical', $defaultCanonical)">
-  <meta name="twitter:title" content="@yield('title', 'Retrotech Digital | 360° IT, Software & Digital Solutions')">
-  <meta name="twitter:description" content="@yield('description', 'Retrotech Digital delivers enterprise web development, mobile apps, custom SaaS architecture, and automated WhatsApp marketing engines.')">
-  <meta name="twitter:image" content="@yield('og_image', asset('assets/images/logo.png'))">
-  <meta name="twitter:image:alt" content="@yield('og_image_alt', 'Retrotech Digital')">
+  <meta name="twitter:url" content="{{ $canonicalUrl }}">
+  <meta name="twitter:title" content="{{ $pageTitle }}">
+  <meta name="twitter:description" content="{{ $pageDescription }}">
+  <meta name="twitter:image" content="{{ html_entity_decode($__env->yieldContent('og_image', asset('assets/images/logo.png')), ENT_QUOTES | ENT_HTML5, 'UTF-8') }}">
+  <meta name="twitter:image:alt" content="{{ html_entity_decode($__env->yieldContent('og_image_alt', 'Retrotech Digital'), ENT_QUOTES | ENT_HTML5, 'UTF-8') }}">
 
   @unless (request()->routeIs('admin.*'))
     <script type="application/ld+json">@json($seoGraph)</script>
@@ -77,9 +126,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/retrotech-mark.png') }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/retrotech-mark.png') }}">
 
-  {{-- Fonts --}}
+  {{-- Fonts & CDN Hints --}}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
@@ -93,6 +144,7 @@
   {{-- page-specific extras (JSON-LD, preloads, per-page <style>) --}}
   @stack('head')
   @stack('styles')
+  <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v={{ filemtime(public_path('css/theme.css')) }}">
 </head>
 
 <body class="{{ request()->routeIs('home') ? 'home-page' : 'inner-page' }}">
@@ -115,8 +167,8 @@
   @endunless
 
   @unless (request()->routeIs('admin.*'))
-    <script src="{{ asset('js/main.js') }}?v={{ file_exists(public_path('js/main.js')) ? filemtime(public_path('js/main.js')) : '1.0' }}"></script>
-    <script src="{{ asset('js/content-studio.js') }}?v={{ filemtime(public_path('js/content-studio.js')) }}"></script>
+    <script defer src="{{ asset('js/main.js') }}?v={{ file_exists(public_path('js/main.js')) ? filemtime(public_path('js/main.js')) : '1.0' }}"></script>
+    <script defer src="{{ asset('js/content-studio.js') }}?v={{ file_exists(public_path('js/content-studio.js')) ? filemtime(public_path('js/content-studio.js')) : '1.0' }}"></script>
   @endunless
 
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -135,6 +187,17 @@
       }
     });
   </script>
+  @unless (request()->routeIs('admin.*'))
+    @if (config('seo.google_analytics_id'))
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('seo.google_analytics_id') }}"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ config('seo.google_analytics_id') }}');
+      </script>
+    @endif
+  @endunless
   @stack('scripts')
 </body>
 

@@ -348,7 +348,7 @@ class IndustryController extends Controller
                 'required',
                 'string',
                 'max:140',
-                'regex:/^[a-z0-9-]+$/',
+                'regex:/^(?!\d+$)[a-z0-9]+(?:-[a-z0-9]+)*$/',
                 Rule::unique('industries', 'slug')->ignore($industry?->id),
             ],
             'icon' => ['nullable', 'string', 'max:100'],

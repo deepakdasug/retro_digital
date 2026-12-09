@@ -11,11 +11,7 @@
                 Get in Touch
             </span>
             @endunless
-            @if(request()->routeIs('contact.page'))
-                <h1 class="contact-inc-info-title">Let's Grow Your Business</h1>
-            @else
-                <h2 class="contact-inc-info-title">Let's Grow Your Business</h2>
-            @endif
+            <h2 class="contact-inc-info-title">Let's Grow Your Business</h2>
             <p class="contact-inc-info-sub">Have a question or project in mind? Connect with our team for strategic guidance and scalable execution.</p>
 
             <ul class="contact-inc-channels">
@@ -158,7 +154,7 @@
                 {{-- Consent Checkbox --}}
                 <label class="contact-inc-agree" for="contactAgree">
                     <input type="checkbox" name="agree" id="contactAgree" value="1" @checked(old('agree'))>
-                    <span>By submitting this form, I agree to Retrotech's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+                    <span>By submitting this form, I agree to Retrotech's <a href="{{ route('terms') }}">Terms of Service</a> and <a href="{{ route('privacy-policy') }}">Privacy Policy</a>.</span>
                 </label>
                 @error('agree') <span class="contact-inc-error contact-inc-col-full">{{ $message }}</span> @enderror
 

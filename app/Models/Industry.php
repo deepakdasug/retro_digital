@@ -12,6 +12,17 @@ class Industry extends Model
 {
     use HasFactory;
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => \App\Support\SitemapCache::flush());
+        static::deleted(fn () => \App\Support\SitemapCache::flush());
+    }
+
     public const BUILTIN_SECTIONS = [
         'hero',
         'intro',
@@ -87,6 +98,15 @@ class Industry extends Model
         'is_published' => 'boolean',
         'sort_order' => 'integer',
     ];
+
+    public function seoDescription(): string
+    {
+        return \App\Support\SeoDescription::resolve(
+            $this->meta_description,
+            "Explore software development and digital marketing services for {$this->name} businesses from Retrotech Digital.",
+            $this->short_description, $this->hero_description, $this->intro_description, $this->description
+        );
+    }
 
     public function sections(): HasMany
     {

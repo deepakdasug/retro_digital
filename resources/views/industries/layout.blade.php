@@ -4,8 +4,11 @@
     use App\Models\Industry;
 
     $pageTitle = $industry->meta_title ?: ($industry->name . ' Solutions | Retrotech Digital');
-    $pageDescription = (string) ($industry->meta_description ?: ($industry->short_description ?: ($industry->hero_description ?: ($industry->name . ' solutions by Retrotech Digital.'))));
-    $canonicalUrl = $industry->canonical_url ?: route('industries.show', ['slug' => $industry->slug]);
+    $pageDescription = $industry->seoDescription();
+    $canonicalUrl = \App\Support\SeoCanonical::resolve(
+        $industry->canonical_url,
+        route('industries.show', ['slug' => $industry->slug])
+    );
     $ogImage = Industry::resolveImageUrl($industry->og_image ?: $industry->hero_image, 'assets/images/enterprise.webp');
 
     $heroImage = Industry::resolveImageUrl($industry->hero_image);
@@ -26,54 +29,19 @@
 @section('og_image', $ogImage)
 
 @push('head')
-    @if(!empty($industry->schema_markup))
-        @php
-            $rawSchema = trim($industry->schema_markup);
-        @endphp
-        @if(str_contains($rawSchema, '<script'))
-            {!! $rawSchema !!}
+    @php
+        $industryPayload = \App\Support\SeoSchema::industryPage($industry, $canonicalUrl, $pageDescription, $ogImage, $faqs);
+    @endphp
+    @if(!empty($industryPayload['raw_custom']))
+        @if(str_contains($industryPayload['raw_custom'], '<script'))
+            {!! $industryPayload['raw_custom'] !!}
         @else
-            <script type="application/ld+json">{!! $rawSchema !!}</script>
-        @endif
-    @else
-        @php
-            $industrySchema = [
-                '@context' => 'https://schema.org',
-                '@type' => 'Service',
-                '@id' => $canonicalUrl . '#industry-service',
-                'name' => $industry->hero_title ?: $industry->name,
-                'serviceType' => $industry->name . ' Technology & Digital Solutions',
-                'description' => $pageDescription ?: $industry->name,
-                'url' => $canonicalUrl,
-                'provider' => [
-                    '@type' => 'Organization',
-                    'name' => 'Retrotech Digital',
-                    'url' => url('/'),
-                ],
-                'image' => $ogImage,
-            ];
-
-            $faqSchema = null;
-            if ($faqs->isNotEmpty()) {
-                $faqSchema = [
-                    '@context' => 'https://schema.org',
-                    '@type' => 'FAQPage',
-                    'mainEntity' => $faqs->map(fn (array $item) => [
-                        '@type' => 'Question',
-                        'name' => $item['question'],
-                        'acceptedAnswer' => [
-                            '@type' => 'Answer',
-                            'text' => strip_tags($item['answer']),
-                        ],
-                    ])->all(),
-                ];
-            }
-        @endphp
-        <script type="application/ld+json">@json($industrySchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)</script>
-        @if($faqSchema)
-            <script type="application/ld+json">@json($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)</script>
+            <script type="application/ld+json">{!! $industryPayload['raw_custom'] !!}</script>
         @endif
     @endif
+    @foreach($industryPayload['schemas'] as $schemaNode)
+        <script type="application/ld+json">@json($schemaNode, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)</script>
+    @endforeach
 @endpush
 
 @push('styles')

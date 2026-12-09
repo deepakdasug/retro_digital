@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <meta name="theme-color" content="#f5fbf6">
+    <script src="{{ asset('js/theme.js') }}?v={{ filemtime(public_path('js/theme.js')) }}"></script>
     @include('partials.smooth-scroll')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
           integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
@@ -15,11 +17,15 @@
         button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
         .error { color: red; font-size: 14px; margin-bottom: 10px; }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v={{ filemtime(public_path('css/theme.css')) }}">
 </head>
-<body>
+<body class="login-page">
 
 <div class="card">
-    <h2>Login</h2>
+    <header class="login-card-header">
+        <h2>Login</h2>
+        @include('partials.theme-controls')
+    </header>
 
     @if ($errors->any())
         <div class="error">

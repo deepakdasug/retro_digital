@@ -48,6 +48,9 @@ class ServicesPageTest extends TestCase
         ]);
         $service = Service::where('slug', 'custom-service')->firstOrFail();
         $serviceResponse->assertRedirect(route('admin.webpages.editor', $service));
+        $this->assertStringEndsWith('/admin/webpages/custom-service/editor', route('admin.webpages.editor', $service));
+        $this->get("/admin/webpages/{$service->id}/editor")
+            ->assertRedirect(route('admin.webpages.editor', $service));
         $this->get(route('admin.webpages.edit', $service))
             ->assertOk()
             ->assertSee('id="og_image_file" type="file"', false)

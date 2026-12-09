@@ -4,6 +4,15 @@
 @section('description', 'Explore career opportunities at Retrotech Digital. Join our engineering, UI/UX design, and growth teams building modern enterprise technology platforms.')
 @section('canonical', route('careers'))
 
+@push('head')
+@include('partials.breadcrumb-schema', [
+    'items' => [
+        ['name' => 'Home', 'url' => route('home')],
+        ['name' => 'Careers', 'url' => route('careers')],
+    ],
+])
+@endpush
+
 @section('content')
 <main>
   <section class="topic-section">

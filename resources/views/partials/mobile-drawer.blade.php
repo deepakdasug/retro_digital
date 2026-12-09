@@ -1,6 +1,7 @@
 <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" aria-hidden="true" inert data-lenis-prevent>
   <div class="drawer-header">
-    <img src="{{ asset('assets/images/logo.png') }}" alt="Retrotech Logo" class="drawer-logo">
+    <img src="{{ asset('assets/images/logo.png') }}" alt="Retrotech Logo" class="drawer-logo" width="3769" height="1013" decoding="async">
+    @include('partials.theme-controls')
     <button class="drawer-close-btn icon-only-control" id="drawerCloseBtn" aria-label="Close menu" title="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
   </div>
   <ul class="mobile-nav-list">
@@ -54,9 +55,9 @@
           <li><a href="{{ route('industries.show', ['slug' => 'oil-and-gas']) }}">Oil and Gas</a></li>
           <li><a href="{{ route('industries.show', ['slug' => 'finance-and-insurance']) }}">Finance &amp; Insurance</a></li>
           <li><a href="{{ route('industries.show', ['slug' => 'other-industries']) }}">Other Industries</a></li>
-          <li><a href="#" aria-disabled="true" tabindex="-1" onclick="return false">Our Platform</a></li>
-          <li><a href="#" aria-disabled="true" tabindex="-1" onclick="return false">Tech Exploration</a></li>
-          <li><a href="#" aria-disabled="true" tabindex="-1" onclick="return false">Tech Solutions</a></li>
+          <li><a href="{{ route('industries.index') }}">Industries We Serve</a></li>
+          <li><a href="{{ route('services.index') }}">Explore Services</a></li>
+          <li><a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'software-development']) }}">Software Solutions</a></li>
         </ul>
       </details>
     </li>

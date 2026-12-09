@@ -21,7 +21,7 @@
                     <nav class="ind-u-crumb" aria-label="Breadcrumb">
                         <a href="{{ route('home') }}">Home</a>
                         <span aria-hidden="true">/</span>
-                        <span>Industries</span>
+                        <a href="{{ route('industries.index') }}">Industries</a>
                         <span aria-hidden="true">/</span>
                         <strong>{{ $industry->name }}</strong>
                     </nav>
@@ -323,7 +323,7 @@
                                 @if($spotlightImage)
                                     <img src="{{ $spotlightImage }}" alt="{{ $industry->spotlight_heading ?: ($industry->name . ' standards') }}" loading="lazy">
                                 @else
-                                    <img src="{{ asset('assets/images/certificate.png') }}" alt="{{ $industry->spotlight_heading ?: 'Retrotech Digital delivery standards' }}" loading="lazy">
+                                    <img src="{{ asset('assets/images/certificate.webp') }}" alt="{{ $industry->spotlight_heading ?: 'Retrotech Digital delivery standards' }}" loading="lazy">
                                 @endif
                             </div>
 

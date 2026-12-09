@@ -109,6 +109,14 @@ class IndustryController extends Controller
 
     public function show(string $slug)
     {
+        if (ctype_digit($slug)) {
+            $page = Industry::find((int) $slug);
+
+            if ($page) {
+                return redirect()->route('industries.show', ['slug' => $page->slug], 301);
+            }
+        }
+
         $industry = Industry::published()
             ->with(['sections' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')->orderBy('id')])
             ->where('slug', $slug)
@@ -128,7 +136,7 @@ class IndustryController extends Controller
                 'cluster_label' => 'Commerce & Lifestyle',
                 'headline' => 'Commerce platforms built for speed, scale, and conversion.',
                 'short_description' => 'High-converting storefronts, multi-vendor marketplaces, headless checkout, and automated inventory & CRM workflows.',
-                'image' => 'assets/images/tech-development/web-development.jpg',
+                'image' => 'assets/images/tech-development/web-development.webp',
                 'highlights' => [
                     ['icon' => 'fa-solid fa-store', 'title' => 'Multi-Vendor Portals', 'description' => 'Seller onboarding, split commissions, and automated settlement reports.'],
                     ['icon' => 'fa-solid fa-boxes-stacked', 'title' => 'ERP & WMS Sync', 'description' => 'Two-way inventory, SKU pricing, and warehouse dispatch sync.'],
@@ -188,7 +196,7 @@ class IndustryController extends Controller
                 'cluster_label' => 'Specialized & Regulated',
                 'headline' => 'Reliable digital workflows for clinics, hospitals, and MedTech.',
                 'short_description' => 'Patient appointment portals, telemedicine workflows, clinic CRMs, and compliant digital healthcare platforms.',
-                'image' => 'assets/images/tech-development/mobile-app-development.jpg',
+                'image' => 'assets/images/tech-development/mobile-app-development.webp',
                 'highlights' => [
                     ['icon' => 'fa-solid fa-calendar-check', 'title' => 'Doctor & Slot Scheduling', 'description' => 'Real-time specialty and multi-branch booking confirmations.'],
                     ['icon' => 'fa-solid fa-video', 'title' => 'Teleconsultation Workflows', 'description' => 'Video visit scheduling, intake forms, and care summaries.'],
@@ -218,7 +226,7 @@ class IndustryController extends Controller
                 'cluster_label' => 'Specialized & Regulated',
                 'headline' => 'Learning platforms engineered for engagement and scale.',
                 'short_description' => 'Custom LMS platforms, cohort portals, assessments, live classrooms, and student enrollment funnels.',
-                'image' => 'assets/images/tech-development/saas-application.jpg',
+                'image' => 'assets/images/tech-development/saas-application.webp',
                 'highlights' => [
                     ['icon' => 'fa-solid fa-chalkboard-user', 'title' => 'Custom LMS & Course Builder', 'description' => 'Drip schedules, modular lessons, and cohort management.'],
                     ['icon' => 'fa-solid fa-list-check', 'title' => 'Quizzes & Certifications', 'description' => 'Timed assessments and verifiable digital completion certificates.'],
@@ -293,7 +301,7 @@ class IndustryController extends Controller
                 'cluster_label' => 'Specialized & Regulated',
                 'headline' => 'Custom software & growth engines shaped around your niche.',
                 'short_description' => 'Bespoke web applications, SaaS platforms, API integrations, and tailored digital growth programs for specialized sectors.',
-                'image' => 'assets/images/tech-development/api-development.jpg',
+                'image' => 'assets/images/tech-development/api-development.webp',
                 'highlights' => [
                     ['icon' => 'fa-solid fa-code', 'title' => 'Custom Web Applications', 'description' => 'Purpose-built portals, dashboards, and internal tools.'],
                     ['icon' => 'fa-solid fa-cloud', 'title' => 'SaaS & Multi-Tenant Systems', 'description' => 'Subscription billing, tenant isolation, and onboarding flows.'],

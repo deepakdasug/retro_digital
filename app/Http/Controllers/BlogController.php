@@ -85,6 +85,14 @@ class BlogController extends Controller
      */
     public function show(string $slug)
     {
+        if (ctype_digit($slug)) {
+            $page = BlogPost::where('is_published', true)->find((int) $slug);
+
+            if ($page) {
+                return redirect()->route('blog.show', ['slug' => $page->slug], 301);
+            }
+        }
+
         $post = BlogPost::with('faqs')
             ->where('slug', $slug)
             ->where('is_published', true)

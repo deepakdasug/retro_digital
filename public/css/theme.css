@@ -1,0 +1,498 @@
+/* Shared theme controls and semantic dark palette.
+   Loaded after page styles so every public layout uses the same preference. */
+:root {
+  color-scheme: light;
+  --mode-bg: #f5fbf6;
+  --mode-surface: #ffffff;
+  --mode-raised: #edf7f0;
+  --mode-text: #123324;
+  --mode-muted: #536c5d;
+  --mode-accent: #047857;
+  --mode-border: #c8dfd0;
+}
+
+.header-inner { gap: 20px; }
+.header-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.theme-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  flex-shrink: 0;
+  border: 1px solid var(--mode-border);
+  border-radius: 999px;
+  background: var(--mode-surface);
+  color: var(--mode-muted);
+}
+.theme-controls .theme-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.theme-choice svg { display: block; flex-shrink: 0; pointer-events: none; }
+.theme-controls .theme-choice:hover { color: var(--mode-accent); background: var(--mode-raised); }
+html[data-theme="light"] .theme-choice[data-theme-choice="light"],
+html[data-theme="dark"] .theme-choice[data-theme-choice="dark"] {
+  color: var(--mode-accent);
+  background: var(--mode-raised);
+  border-color: var(--mode-border);
+}
+.theme-controls .theme-choice:focus-visible {
+  outline: 2px solid var(--mode-accent);
+  outline-offset: 3px;
+}
+.drawer-header { gap: 10px; }
+.drawer-header .theme-controls { margin-left: auto; }
+.login-card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.login-card-header h2 { margin: 0; }
+
+@media (max-width: 991px) {
+  .header-actions { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .header-inner { gap: 8px; }
+  .header-actions { gap: 10px; }
+  .site-header .brand-logo img { max-width: 132px; height: auto; }
+  .drawer-header .drawer-logo { max-width: 120px; height: auto; }
+}
+@media (pointer: coarse) {
+  .theme-controls .theme-choice { width: 36px; height: 36px; }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --mode-bg: #0b1511;
+  --mode-surface: #12221b;
+  --mode-raised: #1b3227;
+  --mode-text: #e6f3eb;
+  --mode-muted: #b0c5b8;
+  --mode-accent: #6ee7b7;
+  --mode-border: #355344;
+  --vib-page-bg: var(--mode-bg);
+  --vib-mint-bg: #101f18;
+  --vib-mint-soft: var(--mode-raised);
+  --vib-ink: var(--mode-text);
+  --vib-ink-soft: #ccdfd2;
+  --vib-ink-muted: var(--mode-muted);
+  --vib-line: var(--mode-border);
+  --vib-line-strong: #59876e;
+  --vib-shadow-sm: 0 2px 8px rgb(0 0 0 / 20%);
+  --vib-shadow-md: 0 12px 32px -8px rgb(0 0 0 / 30%);
+  --vib-shadow-lg: 0 28px 60px -16px rgb(0 0 0 / 40%);
+  --blog-page-bg: var(--mode-bg);
+  --blog-card-bg: var(--mode-surface);
+  --blog-mint-bg: var(--mode-surface);
+  --blog-mint-soft: var(--mode-raised);
+  --blog-ink-primary: var(--mode-text);
+  --blog-ink-secondary: var(--vib-ink-soft);
+  --blog-ink-muted: var(--mode-muted);
+  --blog-border-light: var(--mode-border);
+  --blog-border-hover: #59876e;
+  --faq-page-bg: var(--mode-bg);
+  --faq-card-bg: var(--mode-surface);
+  --faq-mint-bg: var(--mode-surface);
+  --faq-mint-soft: var(--mode-raised);
+  --faq-ink-primary: var(--mode-text);
+  --faq-ink-secondary: var(--vib-ink-soft);
+  --faq-ink-muted: var(--mode-muted);
+  --faq-border-light: var(--mode-border);
+  --faq-border-hover: #59876e;
+  --lp-page-bg: var(--mode-bg);
+  --lp-mint-bg: var(--mode-surface);
+  --lp-mint-soft: var(--mode-raised);
+  --lp-ink-primary: var(--mode-text);
+  --lp-ink-secondary: var(--vib-ink-soft);
+  --lp-ink-muted: var(--mode-muted);
+  --lp-border-light: var(--mode-border);
+  --lp-border-hover: #59876e;
+  --seo-ink: var(--mode-text);
+  --seo-muted: var(--mode-muted);
+  --seo-line: var(--mode-border);
+  --seo-soft: var(--mode-surface);
+  --color-page-bg: var(--mode-bg);
+  --color-mint-bg: var(--mode-surface);
+  --color-mint-soft: var(--mode-raised);
+  --color-ink-primary: var(--mode-text);
+  --color-ink-secondary: var(--vib-ink-soft);
+  --color-ink-muted: var(--mode-muted);
+  --color-border-light: var(--mode-border);
+  --color-border-hover: #59876e;
+  --color-glass: rgb(18 34 27 / 92%);
+}
+
+html[data-theme="dark"] body {
+  background: var(--mode-bg);
+  color: var(--mode-text);
+}
+
+/* Navigation, including the fixed/scrolled header and both mega menus. */
+html[data-theme="dark"] body .site-header.scrolled,
+html[data-theme="dark"] body.inner-page .site-header {
+  background: rgb(11 21 17 / 97%);
+  border-color: var(--mode-border);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 25%);
+}
+html[data-theme="dark"] :is(.dropdown-menu, .services-mega-menu, .mobile-nav-drawer) {
+  background: var(--mode-surface);
+  border-color: var(--mode-border);
+}
+html[data-theme="dark"] :is(.nav-link, .dropdown-arrow, .dropdown-text strong, .services-mega-group h2,
+  .services-mega-links a, .industries-mega-list strong, .services-mega-card-copy strong,
+  .mobile-nav-link, .mobile-services-links a, .drawer-close-btn) {
+  color: var(--mode-text) !important;
+}
+html[data-theme="dark"] :is(.services-mega-group p, .industries-mega-list small, .services-mega-card-copy small) {
+  color: var(--mode-muted);
+}
+html[data-theme="dark"] :is(.services-mega-card, .dropdown-arrow-indicator, .mobile-services-links) {
+  background: var(--mode-raised);
+  border-color: var(--mode-border);
+}
+html[data-theme="dark"] .site-header .hamburger-bar { background: var(--mode-text); }
+html[data-theme="dark"] :is(.brand-logo img, .drawer-logo) {
+  background: #f5fbf6;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+/* Main page canvases. Photo/video backgrounds retain their original overlays. */
+html[data-theme="dark"] :is(
+  .topic-section, .services-section, .home-services-section, .process-section,
+  .testimonials-section, .contact-section, .about-hero-section, .about-manifesto-section,
+  .about-values-section, .about-team-section, .about-process-section,
+  .blog-hero-section, .faq-hero-section, .blog-post-page, .sp-theme-page,
+  .so-masthead, .io-masthead, .seo-service-page, .seo-section, .seo-cta-section,
+  .seo-lp-services, .seo-lp-process, .seo-lp-intent, .seo-lp-technical,
+  .seo-lp-faq, .seo-lp-proof, .seo-lp-results, .seo-lp-why
+) {
+  background: var(--mode-bg) !important;
+  color: var(--mode-text);
+  border-color: var(--mode-border);
+}
+
+/* Cards, inset surfaces, and forms. */
+html[data-theme="dark"] :is(
+  .service-card, .service-card-content, .sc-content, .about-proof-ribbon,
+  .acred-card, .pillar-tile-item, .pti-content, .testi-card, .testimonial-card,
+  .process-card, .contact-inc-info-card, .contact-inc-form-card, .modal-card,
+  .services-filter-bar, .sc-floating-badge, .legal-notice, .blog-post,
+  .blog-hero-eyebrow, .faq-hero-eyebrow, .faq-search-wrap,
+  .seo-feature-card, .seo-faq-item, .seo-lp-service-card, .seo-lp-timeline-card,
+  .seo-lp-intent-cards article, .seo-lp-faq-item, .seo-lp-proof-item,
+  .seo-lp-result-card, .seo-lp-technical-card, .cc-dropdown, .cc-search-wrap,
+  .cc-picker, .cc-search-input
+) {
+  background: var(--mode-surface) !important;
+  border-color: var(--mode-border) !important;
+  color: var(--mode-text);
+  box-shadow: 0 8px 28px -18px rgb(0 0 0 / 50%);
+}
+html[data-theme="dark"] :is(.srv-overview, .ind-overview) {
+  --so-white: var(--mode-surface);
+  --io-white: var(--mode-surface);
+}
+html[data-theme="dark"] .ind-page {
+  --ind-white: var(--mode-surface);
+  --ind-mint-soft: var(--mode-raised);
+  --ind-mint-bg: var(--mode-surface);
+  --ind-sage-surface: var(--mode-raised);
+  --ind-rule: var(--mode-border);
+  --ind-rule-strong: #59876e;
+}
+
+html[data-theme="dark"] :is(
+  .redefining-heading, .word-modern, .word-workplace, .services-heading,
+  .bento-heading, .about-hero-title, .apr-val, .acred-title, .pti-title,
+  .sc-title, .sc-title a, .service-card-content h3, .contact-inc-info-title,
+  .contact-inc-form-title, .contact-inc-label, .contact-inc-channel-val,
+  .blog-post-header h1, .blog-post-content h2, .blog-post-content h3,
+  .blog-post-content h4, .legal-document-section h2,
+  .seo-section-heading h2, .seo-split-copy h2, .seo-feature-card h3,
+  .seo-rich-wrap h2, .seo-faq-item summary
+) { color: var(--mode-text) !important; }
+html[data-theme="dark"] :is(
+  .topic-subtext, .services-subtitle, .bento-subtitle, .about-hero-subtitle,
+  .apr-lbl, .acred-subtitle, .pti-desc, .sc-desc, .service-card-content p,
+  .contact-inc-info-sub, .contact-inc-form-sub, .contact-inc-channel-lbl,
+  .contact-inc-trust-item, .blog-post-content, .blog-post-excerpt,
+  .blog-post-meta, .legal-document-section p, .legal-updated
+) { color: var(--mode-muted) !important; }
+html[data-theme="dark"] :is(
+  .about-more-link, .sc-action-btn, .pti-icon, .pti-kpi, .blog-top-ribbon,
+  .faq-top-ribbon, .seo-text-link, .seo-eyebrow, .service-eyebrow,
+  .so-eyebrow, .io-eyebrow, .ind-u-kicker, .seo-lp-overline
+) { color: var(--mode-accent); }
+
+html[data-theme="dark"] :is(input:not([type="submit"]):not([type="button"]), textarea, select) {
+  background-color: var(--mode-bg) !important;
+  color: var(--mode-text) !important;
+  border-color: var(--mode-border) !important;
+  accent-color: #10b981;
+}
+html[data-theme="dark"] :is(input, textarea)::placeholder { color: #96b0a0; opacity: 1; }
+html[data-theme="dark"] :is(input, textarea, select):focus {
+  border-color: var(--mode-accent) !important;
+  outline-color: var(--mode-accent);
+}
+html[data-theme="dark"] option { background: var(--mode-surface); color: var(--mode-text); }
+html[data-theme="dark"] .cc-option:hover { background: var(--mode-raised); }
+html[data-theme="dark"] .blog-post-content :is(th, .callout, .badge),
+html[data-theme="dark"] .blog-faqs-list details {
+  background: var(--mode-surface) !important;
+  border-color: var(--mode-border) !important;
+}
+html[data-theme="dark"] .blog-faqs-section :is(h2, summary, details > div) {
+  color: var(--mode-text) !important;
+  border-color: var(--mode-border) !important;
+}
+html[data-theme="dark"] .blog-post-content :is(td, th) { border-color: var(--mode-border); }
+html[data-theme="dark"] .blog-post-content blockquote { color: var(--mode-muted); }
+
+/* The administration header shares the same controls and saved preference. */
+html[data-theme="dark"] :is(.admin-topbar, .admin-dashboard-card, .admin-panel, .admin-card) {
+  background: var(--mode-surface) !important;
+  color: var(--mode-text);
+  border-color: var(--mode-border);
+}
+html[data-theme="dark"] :is(.admin-topbar-title h1, .admin-topbar-user-name) { color: var(--mode-text); }
+html[data-theme="dark"] :is(.admin-dashboard-kicker, .admin-topbar-user-role) { color: var(--mode-muted); }
+
+/* Legacy page components use literal light colors rather than shared tokens. */
+html[data-theme="dark"] :is(
+  .about-page-main, .about-capabilities-section, .about-assurance-section,
+  .io-banner, .io-niche-band, .ind-u-cta, .site-footer,
+  .seo-lp-content, .seo-lp-cta
+) { background: var(--mode-bg) !important; }
+
+html[data-theme="dark"] :is(
+  .wsc-floating-pill, .retrotech-vs-agency-card, .rvs-col-dim, .rvs-col-typical,
+  .rvs-footer-bar, .industry-card-pro, .ind-carousel-ctrls, .home-blog-card-pro,
+  .faq-help-card, .faq-acc-item, .phone-field-wrap, .about-breadcrumb,
+  .bento-kicker-badge, .about-btn-secondary, .manifesto-card, .value-card,
+  .tn-content-card, .cap-card, .so-wb-panel, .so-wb-stack-item,
+  .seo-lp-audit-stamp, .seo-lp-audit-item, .seo-lp-content-list-panel,
+  .seo-lp-content-list-panel article, .seo-lp-content-board article,
+  .ind-u-pill, .ind-u-btn--outline, .ind-u-arch-frame,
+  .blog-hero-pill, .blog-filter-dock, .advisory-badge, .faq-hero-search-box,
+  .faq-mini-pill, .faq-deck-toolbar, .faq-answer-inner,
+  .contact-intro-eyebrow, .contact-intro-steps li, .io-layers-table tbody tr,
+  .io-niche-box, .service-card-art, .service-card-art i
+) {
+  background: var(--mode-surface) !important;
+  color: var(--mode-text);
+  border-color: var(--mode-border) !important;
+}
+
+html[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--mode-text) !important;
+}
+html[data-theme="dark"] :is(
+  .blog-spotlight-title a, .blog-card-title a, .faq-acc-item summary,
+  .faq-question, .faq-nav-btn, .wsc-title-accent, .rvs-brand-title,
+  .rvs-f-item, .contact-intro-steps strong, .cc-code,
+  .seo-lp-audit-stamp strong, .seo-lp-audit-item h3, .seo-lp-content-list-panel h3,
+  .blog-post-meta strong, .footer-heading, .footer-nav a, .footer-contact-item
+) { color: var(--mode-text) !important; }
+
+html[data-theme="dark"] :is(
+  .contact-intro p, .contact-intro-steps span, .wsc-desc, .wsc-deliv-item,
+  .rvs-table td, .rvs-table th, .faq-answer-inner, .faq-acc-answer,
+  .seo-lp-audit-copy > p, .seo-lp-audit-item p, .seo-lp-audit-stamp,
+  .seo-lp-content-list-panel p, .footer-description, .footer-copyright,
+  .footer-bottom, .footer-bottom a
+) { color: var(--mode-muted) !important; }
+
+html[data-theme="dark"] :is(
+  .blog-hero-title span, .faq-hero-title span, .blog-spotlight-meta,
+  .blog-spotlight-read, .blog-card-readmore, .blog-card-readtime-badge,
+  .faq-category-tag, .wsc-kicker-tag, .contact-inc-badge, .contact-inc-channel-icon,
+  .contact-intro-eyebrow, .acred-live-badge, .sc-tag, .seo-lp-kicker
+) { color: var(--mode-accent) !important; }
+
+html[data-theme="dark"] :is(.seo-gradient-text, .admin-topbar-title h1) {
+  background-image: linear-gradient(100deg, #e6f3eb, #6ee7b7) !important;
+}
+html[data-theme="dark"] :is(.req, .contact-inc-error) { color: #fda4af; }
+html[data-theme="dark"] :is(.so-wb-tab, .sfb-btn) { color: var(--mode-text); }
+html[data-theme="dark"] :is(.so-wb-tab:not(.is-active), .sfb-btn:not(.active)) {
+  background: var(--mode-raised);
+}
+
+/* Custom service sections are rendered inside same-origin srcdoc frames. */
+html[data-theme="dark"] :is(
+  .smm-marquee-band, .smm-svc, .smm-bento, .smm-proc, .smm-platforms,
+  .smm-case, .smm-pricing, .smm-faq
+) { background: var(--mode-bg) !important; color: var(--mode-text) !important; }
+html[data-theme="dark"] :is(
+  .smm-kpi-grid, .smm-bcard, .smm-b-icon, .smm-b-quote, .smm-case-card,
+  .smm-plan, .smm-faq-contact, .smm-faq-item, .smm-step-dot, .smm-btag
+) {
+  background: var(--mode-surface) !important;
+  border-color: var(--mode-border) !important;
+  color: var(--mode-text) !important;
+}
+html[data-theme="dark"] .smm-svc-row::before { background: var(--mode-raised) !important; }
+html[data-theme="dark"] :is(
+  .smm-brand, .smm-kpi strong, .smm-row-title, .smm-b-quote p,
+  .smm-plan-price, .smm-faq-contact strong, .smm-faq-item summary
+) { color: var(--mode-text) !important; }
+html[data-theme="dark"] :is(
+  .smm-marquee-label, .smm-kpi span, .smm-row-desc, .smm-b-icon p,
+  .smm-b-list li, .smm-step p, .smm-plat-hint, .smm-case-card > p,
+  .smm-case-metrics span, .smm-case-card blockquote p, .smm-plan-desc,
+  .smm-plan li, .smm-plan-price em, .smm-price-note, .smm-faq-item p,
+  .smm-svc-head p, .smm-bento-head > p, .smm-proc-head p,
+  .smm-plat-head p, .smm-price-head p, .smm-faq-side > p
+) { color: var(--mode-muted) !important; }
+html[data-theme="dark"] :is(
+  .smm-kicker, .smm-bento-kicker, .smm-proc-kicker, .smm-plat-kicker,
+  .smm-price-kicker, .smm-faq-kicker, .smm-plan-name, .smm-case-client,
+  .smm-case-metrics strong, .smm-case-flag, .smm-b-quote span
+) { color: var(--mode-accent) !important; }
+
+html[data-theme="dark"] .admin-dashboard-page {
+  --av-ink: var(--mode-text);
+  --av-mint-soft: var(--mode-raised);
+  --av-line: var(--mode-border);
+  background: var(--mode-bg);
+  color: var(--mode-text);
+}
+html[data-theme="dark"] :is(
+  .admin-sidebar, .admin-stat-card, .admin-data-table, .admin-table-card,
+  .admin-content-panel, .admin-form-card, .admin-section-card,
+  .service-editor-topbar, .service-editor-intro, .service-editor-section,
+  .service-editor-section-content, .service-editor-edit, .service-settings-card,
+  .service-add-section, .service-add-section-fields, .service-repeater-item,
+  .service-section-preview-dialog, .service-section-preview-dialog-content
+) {
+  background: var(--mode-surface) !important;
+  color: var(--mode-text);
+  border-color: var(--mode-border) !important;
+}
+html[data-theme="dark"] :is(
+  .admin-data-table th, .admin-data-table td, .admin-sidebar-link,
+  .admin-sidebar-bottom > a, .admin-topbar-user-info strong,
+  .service-editor-brand, .service-field label, .service-settings-field label,
+  .service-add-section-layout > label, .service-add-section-order > label
+) { color: var(--mode-text) !important; }
+html[data-theme="dark"] :is(
+  .admin-data-table th, .service-editor-section-bar,
+  .service-editor-edit summary, .service-section-preview-dialog-header
+) { background: var(--mode-raised) !important; color: var(--mode-text); }
+
+/* Keep foreground accents bright without changing the brand's button fills. */
+html[data-theme="dark"] :is(
+  .io-hero-title span, .so-hero-title span, .io-stat-val, .io-eyebrow,
+  .io-cluster-strip small, .io-dossier-meta, .io-dossier-secondary-link,
+  .io-cluster-code, .io-layer-code, .io-layer-link, .ind-u-inline-link,
+  .ind-u-arch-code, .ind-u-arch-tag, .ind-u-arch-status, .ind-u-acc-num,
+  .ind-u-faq a, .so-matrix-num, .so-rail-num, .so-studio-count,
+  .so-lead-badge, .so-explore-link, .so-ledger-outcome, .so-stage-artifact,
+  .mc-tag, .vc-num, .vc-footer, .cap-link, .about-breadcrumb a,
+  .icp-action-link, .hbcp-cat, .hbcp-link, .fhc-link-btn,
+  .blog-grid-count, .blog-tag-chip, .card-read-link, .read-time,
+  .author-crest, .faq-search-counter-badge, .faq-nav-count-total,
+  .btn-toggle-all, .faq-ask-link, .seo-lp-audit-index,
+  .contact-inc-form a, .blog-top-ribbon .divider, .faq-top-ribbon .divider
+) { color: var(--mode-accent) !important; }
+html[data-theme="dark"] :is(.bento-heading-gradient, .services-heading-accent) {
+  background-image: linear-gradient(100deg, #6ee7b7, #d1fae5) !important;
+}
+html[data-theme="dark"] .hero-word-with { color: #c4b5fd; }
+html[data-theme="dark"] :is(
+  .pti-number, .icp-img-tag, .icp-kpi-badge, .hbcp-read-badge,
+  .blog-card-readtime-badge, .badge-spotlight-featured, .faq-feedback-btn,
+  .mc-chips span, .so-wb-meta span
+) {
+  background: var(--mode-raised) !important;
+  color: var(--mode-text) !important;
+  border-color: var(--mode-border) !important;
+}
+html[data-theme="dark"] :is(
+  .wsc-floating-pill strong, .rvs-dim-text strong, .rvs-muted-title,
+  .author-info strong, .faq-active-topic-info span, .so-rail-link.is-current
+) { color: var(--mode-text) !important; }
+html[data-theme="dark"] :is(.rvs-brand-sub, .rvs-cell-inner small) { color: var(--mode-muted); }
+html[data-theme="dark"] :is(.rvs-badge-highlight, .rvs-yes, .rvs-f-dot) { color: var(--mode-accent); }
+html[data-theme="dark"] .rvs-no { color: #fda4af; }
+html[data-theme="dark"] :is(.fhc-wa-btn, .ind-u-btn--wa) {
+  background: var(--mode-surface) !important;
+  color: var(--mode-accent) !important;
+  border-color: var(--mode-border);
+}
+html[data-theme="dark"] :is(.seo-lp-button, .so-wb-tab.is-active) {
+  background: #047857;
+  color: #ffffff;
+}
+html[data-theme="dark"] :is(.seo-lp-button, .so-wb-tab.is-active):hover { background: #065f46; }
+
+html[data-theme="dark"] :is(
+  .admin-metric-card, .admin-traffic-panel, .admin-insight-panel,
+  .admin-topbar-user, .admin-publishing-summary > div, .admin-insight-latest,
+  .admin-traffic-summary > span, .admin-chart-ranges, .admin-chart-tooltip,
+  .service-editor-preview, .seo-lp-results-metrics article
+) {
+  background: var(--mode-surface) !important;
+  color: var(--mode-text);
+  border-color: var(--mode-border) !important;
+  box-shadow: none;
+}
+html[data-theme="dark"] :is(
+  .admin-metric-card strong, .admin-sidebar-user strong, .admin-insight-panel strong,
+  .admin-traffic-summary b, .admin-breakdown-item strong
+) { color: var(--mode-text) !important; }
+html[data-theme="dark"] :is(
+  .admin-metric-label, .admin-metric-card small, .admin-sidebar-user small,
+  .admin-insight-panel p, .admin-insight-panel small, .admin-insight-panel span,
+  .admin-traffic-heading p, .service-editor-intro > p, .service-editor-url > span,
+  .service-field small, .service-settings-card > p
+) { color: var(--mode-muted) !important; }
+html[data-theme="dark"] :is(
+  .service-editor-brand span, .admin-brand img
+) {
+  background: none !important;
+  color: var(--mode-text) !important;
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme="dark"] .admin-brand img { background: #f5fbf6 !important; border-radius: 6px; padding: 4px; }
+.service-editor-actions .theme-controls .theme-choice {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  color: var(--mode-muted);
+  border-color: transparent;
+}
+html[data-theme] .service-editor-actions .theme-choice[aria-pressed="true"] {
+  background: var(--mode-raised);
+  color: var(--mode-accent);
+  border-color: var(--mode-border);
+}
+html[data-theme="dark"] .error-page-wrapper { background: var(--mode-bg); }
+html[data-theme="dark"] :is(.error-card-box, .login-page .card) {
+  background: var(--mode-surface);
+  color: var(--mode-text);
+  border-color: var(--mode-border);
+}
+html[data-theme="dark"] :is(.error-card-box p, .error-card-box small) { color: var(--mode-muted); }
+html[data-theme="dark"] .login-page .error { color: #fda4af; }
+html[data-theme="dark"] .seo-lp-local { background: var(--mode-bg); }
+html[data-theme="dark"] :is(.seo-lp-map, .seo-lp-map-label) {
+  background: var(--mode-surface);
+  color: var(--mode-text);
+  border-color: var(--mode-border);
+}
+@media (max-width: 640px) {
+  .admin-topbar, .service-editor-topbar { flex-wrap: wrap; }
+  .admin-topbar-actions, .service-editor-actions { flex-wrap: wrap; }
+  .admin-topbar-actions { margin-left: auto; }
+}

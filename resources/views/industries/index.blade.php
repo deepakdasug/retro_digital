@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Industries We Serve | Sector Software & Growth Solutions - Retrotech Digital')
-@section('description', 'Explore Retrotech Digital solutions across 12 industry verticals: Ecommerce, Real Estate, Manufacturing, Healthcare, Finance, EdTech, Logistics, Travel, Media, Beauty, Oil & Gas, and bespoke sectors.')
+@section('description', 'Find software and digital marketing services for your industry, from ecommerce and manufacturing to healthcare, finance, education, and logistics.')
 @section('keywords', 'industries software solutions, ecommerce development, real estate CRM, manufacturing ERPNext, healthcare patient portals, fintech onboarding, Retrotech Digital')
 @section('canonical', route('industries.index'))
 @section('og_image', asset('assets/images/enterprise.webp'))
@@ -28,6 +28,12 @@
     ];
 @endphp
 <script type="application/ld+json">@json($industriesSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)</script>
+@include('partials.breadcrumb-schema', [
+    'items' => [
+        ['name' => 'Home', 'url' => route('home')],
+        ['name' => 'Industries', 'url' => route('industries.index')],
+    ],
+])
 @endpush
 
 @push('styles')

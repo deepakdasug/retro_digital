@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Retrotech Digital | 360° IT, Software & Digital Solutions')
-@section('description', 'Accelerate enterprise growth with Retrotech Digital. We engineer bespoke web platforms, mobile applications, custom SaaS architectures, and WhatsApp automation.')
-@section('canonical', route('home'))
+@section('title', 'Software Development & Digital Marketing | Retrotech Digital')
+@section('description', 'Retrotech Digital builds web and mobile applications, SaaS platforms and WhatsApp automation, alongside SEO and digital marketing services for growing businesses.')
+@section('canonical', rtrim(route('home'), '/') . '/')
 @section('og_type', 'website')
 
 @section('content')
@@ -13,7 +13,7 @@
   <main class="hero-section" id="home">
     <div class="hero-content hero-content-new">
       <h1 class="hero-title-main">
-        Business Made Easy<br><span class="hero-title-gradient"><span class="hero-word-with">with</span> <span
+        Business Made Easy <br><span class="hero-title-gradient"><span class="hero-word-with">with</span> <span
             class="hero-word-retrotech">Retrotech</span></span>
       </h1>
       <p class="hero-desc-main">
@@ -100,9 +100,9 @@
                 <span class="acred-live-badge"><span class="acred-pulse"></span>Certified</span>
               </div>
               <div class="acred-certificate-frame">
-                <img src="{{ asset('assets/images/certificate.png') }}"
+                <img src="{{ asset('assets/images/certificate.webp') }}"
                   alt="Retrotech Digital Certificate of Excellence for IT Services and Digital Marketing Solutions"
-                  loading="lazy">
+                  loading="lazy" decoding="async">
               </div>
             </div>
 
@@ -121,7 +121,7 @@
                   <picture>
                     <source srcset="{{ asset('assets/images/tech-development/custom-application.webp') }}"
                       type="image/webp">
-                    <img src="{{ asset('assets/images/tech-development/custom-application.jpg') }}"
+                    <img src="{{ asset('assets/images/tech-development/custom-application.webp') }}"
                       alt="End-to-End Solutions" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
                   <span class="pti-number">01</span>
@@ -142,7 +142,7 @@
                 <div class="pti-thumb-wrap">
                   <picture>
                     <source srcset="{{ asset('assets/images/tech-development/ai-automation.webp') }}" type="image/webp">
-                    <img src="{{ asset('assets/images/tech-development/ai-automation.jpg') }}"
+                    <img src="{{ asset('assets/images/tech-development/ai-automation.webp') }}"
                       alt="AI & Automation Excellence" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
                   <span class="pti-number">02</span>
@@ -163,7 +163,7 @@
                 <div class="pti-thumb-wrap">
                   <picture>
                     <source srcset="{{ asset('assets/images/tech-development/business-growth.webp') }}" type="image/webp">
-                    <img src="{{ asset('assets/images/tech-development/business-growth.jpg') }}"
+                    <img src="{{ asset('assets/images/tech-development/business-growth.webp') }}"
                       alt="Business Growth Focus" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
                   <span class="pti-number">03</span>
@@ -185,7 +185,7 @@
                   <picture>
                     <source srcset="{{ asset('assets/images/tech-development/clients-success-strategies.webp') }}"
                       type="image/webp">
-                    <img src="{{ asset('assets/images/tech-development/clients-success-strategies.jpg') }}"
+                    <img src="{{ asset('assets/images/tech-development/clients-success-strategies.webp') }}"
                       alt="Client Success Strategy" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
                   <span class="pti-number">04</span>
@@ -282,7 +282,7 @@
         {{-- Card 1: Web Development & Architecture --}}
         <article class="service-card" data-anim="up" data-category="web-mobile">
           <div class="sc-media">
-            <img src="{{ asset('assets/images/tech-development/web-development.jpg') }}"
+            <img src="{{ asset('assets/images/tech-development/web-development.webp') }}"
               alt="Web Development &amp; Architecture" loading="lazy" decoding="async">
             <div class="sc-media-overlay"></div>
             <span class="sc-floating-badge"><i class="fa-solid fa-code"></i> Web Systems</span>
@@ -317,7 +317,7 @@
             <picture>
               <source srcset="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}"
                 type="image/webp">
-              <img src="{{ asset('assets/images/tech-development/mobile-app-development.jpg') }}"
+              <img src="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}"
                 alt="Mobile Application Development" loading="lazy" decoding="async">
             </picture>
             <div class="sc-media-overlay"></div>
@@ -350,7 +350,7 @@
         {{-- Card 3: Custom Software Development --}}
         <article class="service-card" data-anim="up" data-category="enterprise">
           <div class="sc-media">
-            <x-home-photo photo="1555066931-4365d14bab8c" fallback="tech-development/software-development.jpg"
+            <x-home-photo photo="1555066931-4365d14bab8c" fallback="tech-development/software-development.webp"
               alt="Custom Enterprise Software Development" />
             <div class="sc-media-overlay"></div>
             <span class="sc-floating-badge"><i class="fa-solid fa-server"></i> Bespoke Systems</span>
@@ -384,7 +384,7 @@
           <div class="sc-media">
             <picture>
               <source srcset="{{ asset('assets/images/tech-development/api-development.webp') }}" type="image/webp">
-              <img src="{{ asset('assets/images/tech-development/api-development.jpg') }}"
+              <img src="{{ asset('assets/images/tech-development/api-development.webp') }}"
                 alt="SaaS Application & Cloud Platform Development" loading="lazy" decoding="async">
             </picture>
             <div class="sc-media-overlay"></div>
@@ -448,7 +448,7 @@
         {{-- Card 6: WhatsApp Business API & AI Automation --}}
         <article class="service-card" data-anim="up" data-category="growth">
           <div class="sc-media">
-            <x-home-photo photo="1611162616475-46b635cb6868" fallback="tech-development/whatsapp-integration.jpg"
+            <x-home-photo photo="1611162616475-46b635cb6868" fallback="tech-development/whatsapp-integration.webp"
               alt="WhatsApp Business API & Conversational AI" />
             <div class="sc-media-overlay"></div>
             <span class="sc-floating-badge"><i class="fa-brands fa-whatsapp"></i> Conversational AI</span>
@@ -946,8 +946,8 @@
             data-anim="left" data-industry-cat="commerce">
             {{-- Image 19: E-Commerce Storefronts --}}
             <div class="icp-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/web-development.jpg') }}" alt="E-Commerce &amp; Retail"
-                loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/web-development.webp') }}" alt="E-Commerce &amp; Retail"
+                loading="lazy" decoding="async">
               <div class="icp-img-overlay"></div>
               <span class="icp-img-tag">E-Commerce</span>
             </div>
@@ -977,7 +977,7 @@
               <picture>
                 <source srcset="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}"
                   type="image/webp">
-                <img src="{{ asset('assets/images/tech-development/mobile-app-development.jpg') }}"
+                <img src="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}"
                   alt="Healthcare &amp; MedTech" loading="lazy" decoding="async">
               </picture>
               <div class="icp-img-overlay"></div>
@@ -1006,7 +1006,7 @@
             data-anim="down" data-industry-cat="fintech">
             {{-- Image 21: Banking & FinTech --}}
             <div class="icp-img-wrap">
-              <x-home-photo photo="1559526324-c1f275fbfa32" fallback="tech-development/crm-development.jpg"
+              <x-home-photo photo="1559526324-c1f275fbfa32" fallback="tech-development/crm-development.webp"
                 alt="Banking & FinTech" />
               <div class="icp-img-overlay"></div>
               <span class="icp-img-tag">FinTech</span>
@@ -1062,8 +1062,8 @@
             data-anim="left" data-industry-cat="enterprise">
             {{-- Image 23: Education & EdTech --}}
             <div class="icp-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/saas-application.jpg') }}" alt="Education &amp; EdTech"
-                loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/saas-application.webp') }}" alt="Education &amp; EdTech"
+                loading="lazy" decoding="async">
               <div class="icp-img-overlay"></div>
               <span class="icp-img-tag">EdTech</span>
             </div>
@@ -1090,8 +1090,8 @@
             data-anim="up" data-industry-cat="enterprise">
             {{-- Image 24: SaaS & Tech Startups --}}
             <div class="icp-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/api-development.jpg') }}" alt="SaaS &amp; Tech Startups"
-                loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/api-development.webp') }}" alt="SaaS &amp; Tech Startups"
+                loading="lazy" decoding="async">
               <div class="icp-img-overlay"></div>
               <span class="icp-img-tag">Startups</span>
             </div>

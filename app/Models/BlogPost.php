@@ -10,6 +10,12 @@ class BlogPost extends Model
 {
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        static::saved(fn () => \App\Support\SitemapCache::flush());
+        static::deleted(fn () => \App\Support\SitemapCache::flush());
+    }
+
     protected $fillable = [
     // Basic Content & Media
     'title', 
@@ -88,7 +94,7 @@ class BlogPost extends Model
     {
         return ImageUrl::resolve(
             $this->image_path,
-            'assets/images/tech-development/web-development.jpg'
+            'assets/images/tech-development/web-development.webp'
         );
     }
 

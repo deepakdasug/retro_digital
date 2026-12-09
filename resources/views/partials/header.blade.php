@@ -2,7 +2,7 @@
   <div class="header-inner">
 
     <a href="{{ route('home') }}#home" class="brand-logo" aria-label="Retrotech Home">
-      <img id="brandLogoImg" src="{{ asset('assets/images/logo.png') }}" alt="Retrotech Logo">
+      <img id="brandLogoImg" src="{{ asset('assets/images/logo.png') }}" alt="Retrotech Logo" width="3769" height="1013" fetchpriority="high" decoding="async">
     </a>
 
     <nav class="main-nav" aria-label="Main Navigation">
@@ -21,7 +21,7 @@
             <div class="dropdown-arrow-indicator"></div>
             <div class="services-mega-columns">
               <section class="services-mega-group" aria-labelledby="marketing-services-heading">
-                <h2 id="marketing-services-heading"><a href="{{ route('services.seo') }}">Digital Marketing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
+                <h2 id="marketing-services-heading"><a href="{{ route('services.index') }}#studio-marketing">Digital Marketing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
                 <p>Grow your reach through SEO, paid campaigns, social media, and content marketing.</p>
                 <ul class="services-mega-links">
                   <li><a href="{{ route('services.seo') }}"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>Search Engine Optimization</a></li>
@@ -35,7 +35,7 @@
               </section>
 
               <section class="services-mega-group" aria-labelledby="development-services-heading">
-                <h2 id="development-services-heading"><a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}">Tech Development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
+                <h2 id="development-services-heading"><a href="{{ route('services.index') }}#studio-tech">Tech Development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
                 <p>Plan and support the digital systems your organization relies on every day.</p>
                 <ul class="services-mega-links">
                   <li><a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}"><i class="fa-solid fa-code" aria-hidden="true"></i>Web Development</a></li>
@@ -67,7 +67,7 @@
             <div class="services-mega-cards">
               <a href="{{ route('services.seo') }}" class="services-mega-card"><span class="services-mega-card-copy"><strong>Search Engine Optimization</strong><small>Improve organic visibility with search-focused website and content optimization.</small></span><img class="services-mega-card-art" src="{{ asset('assets/images/enterprise.webp') }}" alt="Search engine optimization services" loading="lazy"></a>
               <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}" class="services-mega-card"><span class="services-mega-card-copy"><strong>Web Development</strong><small>Build responsive websites and web applications around your business requirements.</small></span><img class="services-mega-card-art" src="{{ asset('assets/images/enterprise.webp') }}" alt="Web development services" loading="lazy"></a>
-              <a href="{{ route('services.seo') }}" class="services-mega-card"><span class="services-mega-card-copy"><strong>Digital Marketing Services</strong><small>Grow your online presence with SEO, social media marketing, PPC advertising, content creation, and data-driven digital marketing strategies.</small></span><img class="services-mega-card-art" src="{{ asset('assets/images/enterprise.webp') }}" alt="Digital Marketing Services" loading="lazy"></a>
+              <a href="{{ route('services.index') }}#studio-marketing" class="services-mega-card"><span class="services-mega-card-copy"><strong>Digital Marketing Services</strong><small>Grow your online presence with SEO, social media marketing, PPC advertising, content creation, and data-driven digital marketing strategies.</small></span><img class="services-mega-card-art" src="{{ asset('assets/images/enterprise.webp') }}" alt="Digital Marketing Services" loading="lazy" decoding="async"></a>
             </div>
           </div>
         </li>
@@ -100,15 +100,15 @@
 
               <section class="services-mega-group services-mega-platforms" aria-label="Platforms and solutions">
                 <article>
-                  <h2><a href="#" aria-disabled="true" tabindex="-1" onclick="return false">Our Platform <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
+                  <h2><a href="{{ route('industries.index') }}">Industries We Serve <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
                   <p>Bring technology lifecycle services together around your organization’s needs.</p>
                 </article>
                 <article>
-                  <h2><a href="#" aria-disabled="true" tabindex="-1" onclick="return false">Tech Exploration <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
+                  <h2><a href="{{ route('services.index') }}">Explore Services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
                   <p>Explore practical ways to improve how your team works with technology.</p>
                 </article>
                 <article>
-                  <h2><a href="#" aria-disabled="true" tabindex="-1" onclick="return false">Tech Solutions <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
+                  <h2><a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'software-development']) }}">Software Solutions <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
                   <p>Find support for equipment, data, and operational requirements.</p>
                 </article>
               </section>
@@ -118,7 +118,7 @@
 
         {{-- Insight dropdown --}}
         <li class="nav-item has-dropdown">
-          <a href="#" role="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+          <a href="{{ route('blog') }}" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
             Insights <i class="fa-solid fa-caret-down dropdown-arrow"></i>
           </a>
           <div class="dropdown-menu glass-panel">
@@ -139,11 +139,14 @@
       </ul>
     </nav>
 
-    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-controls="mobileNavDrawer" aria-expanded="false">
-      <span class="hamburger-bar"></span>
-      <span class="hamburger-bar"></span>
-      <span class="hamburger-bar"></span>
-    </button>
+    <div class="header-actions">
+      @include('partials.theme-controls')
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-controls="mobileNavDrawer" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
 
   </div>
 </header>

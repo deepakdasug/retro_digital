@@ -55,6 +55,7 @@ trait RendersCustomSectionSrcdoc
 
         return '<!doctype html><html lang="en"><head><meta charset="utf-8">'
             .'<meta name="viewport" content="width=device-width, initial-scale=1">'
+            .'<script src="'.htmlspecialchars(asset('js/theme.js').'?v='.filemtime(public_path('js/theme.js')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"></script>'
             .'<link rel="preconnect" href="https://fonts.googleapis.com">'
             .'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             .'<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
@@ -67,6 +68,7 @@ trait RendersCustomSectionSrcdoc
             .'img { max-width: 100%; height: auto; }'
             .(string) ($content['css'] ?? '')
             .'</style><link rel="stylesheet" href="'.htmlspecialchars(asset('css/custom-section-theme.css').'?v='.filemtime(public_path('css/custom-section-theme.css')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'">'
+            .'<link rel="stylesheet" href="'.htmlspecialchars(asset('css/theme.css').'?v='.filemtime(public_path('css/theme.css')), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'">'
             .'</head><body>'
             .'<div id="custom-section-root">'
             .$html

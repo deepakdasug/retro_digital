@@ -5,12 +5,15 @@
     $post->canonical_url,
     route('blog.show', $post->slug)
   );
+  $articleDescription = \App\Support\SeoDescription::resolve(
+    $post->meta_description, "Read {$post->title} in the Retrotech Journal.", $post->excerpt, $post->content_html
+  );
   $articleImage = $post->image_url;
   $articleSchema = $post->schema_markup ?: array_filter([
     '@context' => 'https://schema.org',
     '@type' => 'BlogPosting',
     'headline' => $post->title,
-    'description' => $post->meta_description ?: $post->excerpt,
+    'description' => $articleDescription,
     'image' => $articleImage,
     'datePublished' => $post->published_at?->toIso8601String(),
     'author' => ['@type' => 'Person', 'name' => $post->author_name],
@@ -32,7 +35,7 @@
 @endphp
 
 @section('title', $post->meta_title ?: ($post->title . ' - Retrotech Insights'))
-@section('description', $post->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($post->excerpt ?: $post->content_html), 155))
+@section('description', $articleDescription)
 @if(!($isAdminPreview ?? false))
 @section('canonical', $articleUrl)
 @endif
@@ -52,6 +55,13 @@
 @if($faqSchema)
 <script type="application/ld+json">@json($faqSchema)</script>
 @endif
+@include('partials.breadcrumb-schema', [
+    'items' => [
+        ['name' => 'Home', 'url' => route('home')],
+        ['name' => 'Blog', 'url' => route('blog')],
+        ['name' => $post->title, 'url' => $articleUrl],
+    ],
+])
 @endpush
 
 @section('content')

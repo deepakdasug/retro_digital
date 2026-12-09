@@ -4,8 +4,8 @@
       <div class="footer-grid">
 
         <div class="footer-brand">
-          <a class="footer-logo" href="#home" aria-label="Retrotech home">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Retrotech Business Solutions Pvt Ltd">
+          <a class="footer-logo" href="{{ route('home') }}" aria-label="Retrotech home">
+            <img src="{{ asset('assets/images/logo.png') }}" alt="Retrotech Business Solutions Pvt Ltd" width="3769" height="1013" loading="lazy" decoding="async">
           </a>
           <p class="footer-description">Empowering businesses with cutting-edge digital marketing solutions and proven
             SEO strategies.</p>
@@ -20,9 +20,9 @@
                 <i class="fa-solid fa-phone" aria-hidden="true"></i>
                 <span>+91 99108 36538</span>
               </a>
-              <a href="mailto:info@retrotech.in" class="footer-contact-item">
+              <a href="mailto:{{ config('seo.organization.email', 'info@retrotechdigital.com') }}" class="footer-contact-item">
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-                <span>info@retrotech.in</span>
+                <span>{{ config('seo.organization.email', 'info@retrotechdigital.com') }}</span>
               </a>
             </li>
           </ul>
@@ -35,9 +35,10 @@
             <li><a href="{{ route('home') }}">Home</a></li>
             <li><a href="{{ route('services.index') }}">Services</a></li>
             <li><a href="{{ route('industries.index') }}">Industries</a></li>
-            <li><a href="{{ route('faqs') }}">Faqs</a></li>
+            <li><a href="{{ route('faqs') }}">FAQs</a></li>
             <li><a href="{{ route('blog') }}">Blog</a></li>
             <li><a href="{{ route('about') }}">About Us</a></li>
+            <li><a href="{{ route('careers') }}">Careers</a></li>
             <li><a href="{{ route('contact.page') }}#contact">Contact Us</a></li>
           </ul>
         </section>
@@ -45,7 +46,7 @@
         <section class="footer-column" aria-labelledby="footer-our-services-heading">
           <h2 class="footer-heading" id="footer-our-services-heading">Our Services</h2>
           <ul class="footer-nav">
-            <li><a href="{{ route('services.seo') }}">Digital Marketing</a></li>
+            <li><a href="{{ route('services.index') }}#studio-marketing">Digital Marketing</a></li>
             <li><a href="{{ route('services.seo') }}">Search Engine Optimization</a></li>
             <li><a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'social-media-marketing']) }}">Social Media Marketing</a></li>
             <li><a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'paid-marketing']) }}">Paid Marketing</a></li>
@@ -106,7 +107,11 @@
 
   <div class="footer-bottom">
     <div class="footer-inner footer-bottom-inner">
-      <p>&copy; {{ date('Y') }} Retrotech Business Solution PVT LTD | All Rights Reserved</p>
+      <p>&copy; {{ date('Y') }} {{ config('seo.organization.legal_name', 'Retrotech Business Solutions Pvt Ltd') }} | All Rights Reserved</p>
+      <nav class="footer-legal-links" aria-label="Legal">
+        <a href="{{ route('privacy-policy') }}">Privacy Policy</a>
+        <a href="{{ route('terms') }}">Terms &amp; Conditions</a>
+      </nav>
     </div>
   </div>
 </footer>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'IT, Software & Digital Marketing Services | Retrotech Digital')
-@section('description', 'Explore all 15 Retrotech Digital services across Tech Development and Digital Marketing: web apps, mobile apps, SaaS, APIs, Salesforce & ERPNext, WhatsApp automation, SEO, and paid media.')
+@section('description', 'Explore web and mobile development, Salesforce and ERPNext integration, WhatsApp automation, SEO, and paid marketing services from Retrotech Digital.')
 @section('keywords', 'IT services, web development, mobile app development, SaaS application, API development, WhatsApp integration, SEO services, paid marketing, Retrotech Digital')
 @section('canonical', route('services.index'))
 @section('og_image', asset('assets/images/enterprise.webp'))
@@ -29,6 +29,12 @@
     ];
 @endphp
 <script type="application/ld+json">@json($servicesCatalogSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)</script>
+@include('partials.breadcrumb-schema', [
+    'items' => [
+        ['name' => 'Home', 'url' => route('home')],
+        ['name' => 'Services', 'url' => route('services.index')],
+    ],
+])
 @endpush
 
 @push('styles')
