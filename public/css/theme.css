@@ -16,13 +16,16 @@
 .theme-controls {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
+  gap: 6px;
+  padding: 0;
   flex-shrink: 0;
-  border: 1px solid var(--mode-border);
-  border-radius: 999px;
-  background: var(--mode-surface);
-  color: var(--mode-muted);
+  border: 0;
+  background: transparent;
+  color: var(--mode-text);
+}
+body.home-page .site-header:not(.scrolled) .theme-controls {
+  --mode-accent: #6ee7b7;
+  color: #ffffff;
 }
 .theme-controls .theme-choice {
   display: inline-flex;
@@ -31,20 +34,19 @@
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: 50%;
+  border: 0;
+  border-radius: 4px;
   background: transparent;
   color: inherit;
   cursor: pointer;
   touch-action: manipulation;
 }
 .theme-choice svg { display: block; flex-shrink: 0; pointer-events: none; }
-.theme-controls .theme-choice:hover { color: var(--mode-accent); background: var(--mode-raised); }
+.theme-controls .theme-choice:hover { color: var(--mode-accent); }
 html[data-theme="light"] .theme-choice[data-theme-choice="light"],
 html[data-theme="dark"] .theme-choice[data-theme-choice="dark"] {
   color: var(--mode-accent);
-  background: var(--mode-raised);
-  border-color: var(--mode-border);
+  background: transparent;
 }
 .theme-controls .theme-choice:focus-visible {
   outline: 2px solid var(--mode-accent);
@@ -473,9 +475,9 @@ html[data-theme="dark"] .admin-brand img { background: #f5fbf6 !important; borde
   border-color: transparent;
 }
 html[data-theme] .service-editor-actions .theme-choice[aria-pressed="true"] {
-  background: var(--mode-raised);
+  background: transparent;
   color: var(--mode-accent);
-  border-color: var(--mode-border);
+  border-color: transparent;
 }
 html[data-theme="dark"] .error-page-wrapper { background: var(--mode-bg); }
 html[data-theme="dark"] :is(.error-card-box, .login-page .card) {

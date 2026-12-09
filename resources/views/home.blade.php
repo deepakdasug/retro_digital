@@ -478,39 +478,6 @@
         </article>
       </div>
 
-      {{-- Strategic Partnership Consultation Banner --}}
-      <div class="services-consult-banner" data-anim="up">
-        <div class="scb-glow-accent" aria-hidden="true"></div>
-        <div class="scb-content">
-          <div class="scb-icon-box" aria-hidden="true">
-            <i class="fa-solid fa-handshake"></i>
-          </div>
-          <div class="scb-text-group">
-            <div class="scb-kicker">
-              <i class="fa-solid fa-circle-check"></i> Strategic Technology Partnership
-            </div>
-            <h3 class="scb-heading">Have a Custom Architecture or Enterprise Requirement?</h3>
-            <p class="scb-desc">
-              Speak directly with our senior technology leads and solutions architects for a free technical consultation.
-            </p>
-            <div class="scb-trust-row">
-              <span><i class="fa-solid fa-clock"></i> 24-Hour Response</span>
-              <span><i class="fa-solid fa-shield-halved"></i> Signed NDA</span>
-              <span><i class="fa-solid fa-code"></i> 100% IP Handover</span>
-            </div>
-          </div>
-        </div>
-        <div class="scb-actions">
-          <a href="{{ route('contact.page') }}" class="scb-btn-primary contact-page-link">
-            <span>Get Free Consultation</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <a href="https://wa.me/919910836538" class="scb-btn-wa" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-whatsapp"></i>
-            <span>WhatsApp</span>
-          </a>
-        </div>
-      </div>
     </div>
   </section>
 
