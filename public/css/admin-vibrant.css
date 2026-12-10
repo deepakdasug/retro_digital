@@ -671,6 +671,23 @@
   color: var(--av-emerald-deep);
 }
 
+/* Webpage record filters */
+.admin-dashboard-page .webpage-record-tab {
+  box-sizing: border-box;
+  height: 36px;
+  margin: 0;
+  padding: 0 0.85rem;
+  border: 1px solid var(--mode-border);
+  border-radius: 8px;
+  background: var(--mode-surface);
+  color: var(--mode-accent);
+}
+
+.admin-dashboard-page .webpage-record-tab[aria-selected="true"] {
+  background: #27623c;
+  color: #fff;
+}
+
 /* Force remaining legacy accent variants into the green palette */
 .admin-dashboard-page .admin-chart-series button:last-child i {
   color: #16a34a;

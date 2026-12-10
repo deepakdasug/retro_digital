@@ -330,11 +330,11 @@
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;" role="tablist" aria-label="Webpage record types">
-          <button type="button" class="admin-inline-link webpage-record-tab is-active" data-webpage-record="services" role="tab" aria-selected="true" aria-controls="webpage-record-services" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#27623c;color:#fff;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-screwdriver-wrench" style="margin-right:0.4rem;"></i>Services <span>({{ $pageCounts->get('services', 0) }})</span></button>
+          <button type="button" class="admin-inline-link webpage-record-tab is-active" data-webpage-record="services" role="tab" aria-selected="true" aria-controls="webpage-record-services"><i class="fa-solid fa-screwdriver-wrench" style="margin-right:0.4rem;"></i>Services <span>({{ $pageCounts->get('services', 0) }})</span></button>
           @can('industries.view')
-          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="industries" role="tab" aria-selected="false" aria-controls="webpage-record-industries" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-industry" style="margin-right:0.4rem;"></i>Industries <span>({{ $industriesCount }})</span></button>
+          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="industries" role="tab" aria-selected="false" aria-controls="webpage-record-industries"><i class="fa-solid fa-industry" style="margin-right:0.4rem;"></i>Industries <span>({{ $industriesCount }})</span></button>
           @endcan
-          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="others" role="tab" aria-selected="false" aria-controls="webpage-record-others" style="margin:0;height:36px;box-sizing:border-box;border:1px solid #cfe0d3;background:#fff;color:#27623c;padding:0 0.85rem;border-radius:8px;"><i class="fa-solid fa-layer-group" style="margin-right:0.4rem;"></i>Others <span>({{ $pageCounts->except('services')->sum() }})</span></button>
+          <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="others" role="tab" aria-selected="false" aria-controls="webpage-record-others"><i class="fa-solid fa-layer-group" style="margin-right:0.4rem;"></i>Others <span>({{ $pageCounts->except('services')->sum() }})</span></button>
         </div>
         <form action="{{ route('admin.dashboard') }}" method="GET" style="display:flex;gap:0.5rem;max-width:100%;margin:0;" role="search">
           <input type="hidden" name="tab" value="webpage">
@@ -565,7 +565,7 @@
                   </span>
                 </td>
                 <td>
-                  <div style="max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #4b5563;" title="{{ $testimonial->content }}">
+                  <div style="max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--mode-muted);" title="{{ $testimonial->content }}">
                     “{{ $testimonial->content }}”
                   </div>
                 </td>
@@ -778,34 +778,34 @@
                 <tr>
                   <td>
                     <div style="display:flex; align-items:center; gap:0.55rem;">
-                      <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:6px; background:{{ in_array($role->name, ['super-admin', 'admin']) ? '#ecfdf5' : '#dcfce7' }}; color:{{ in_array($role->name, ['super-admin', 'admin']) ? '#059669' : '#047857' }}; font-size:0.85rem;">
+                      <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:6px; background:var(--mode-raised); color:var(--mode-accent); font-size:0.85rem;">
                         <i class="fa-solid {{ in_array($role->name, ['super-admin', 'admin']) ? 'fa-crown' : 'fa-user-tag' }}"></i>
                       </span>
                       <div>
-                        <strong style="font-size:0.92rem; color:#1e293b; text-transform:capitalize;">{{ str_replace('-', ' ', $role->name) }}</strong>
+                        <strong style="font-size:0.92rem; color:var(--mode-text); text-transform:capitalize;">{{ str_replace('-', ' ', $role->name) }}</strong>
                         @if(in_array($role->name, ['super-admin', 'admin']))
-                          <small style="display:block; font-size:0.7rem; color:#059669; font-weight:600;">System Protected</small>
+                          <small style="display:block; font-size:0.7rem; color:var(--mode-accent); font-weight:600;">System Protected</small>
                         @endif
                       </div>
                     </div>
                   </td>
-                  <td><span style="font-family:monospace; font-size:0.8rem; background:#f1f5f9; padding:0.2rem 0.5rem; border-radius:4px; color:#475569;">{{ $role->guard_name }}</span></td>
-                  <td><span style="font-weight:600; color:#334155; font-size:0.88rem;">{{ $role->users_count }} user(s)</span></td>
+                  <td><span style="font-family:monospace; font-size:0.8rem; background:var(--mode-raised); padding:0.2rem 0.5rem; border-radius:4px; color:var(--mode-muted);">{{ $role->guard_name }}</span></td>
+                  <td><span style="font-weight:600; color:var(--mode-text); font-size:0.88rem;">{{ $role->users_count }} user(s)</span></td>
                   <td>
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; max-width:550px;">
                       @if($role->name === 'super-admin')
-                        <span style="display:inline-flex; align-items:center; gap:0.3rem; font-size:0.75rem; font-weight:700; background:#dcfce7; color:#15803d; padding:0.25rem 0.6rem; border-radius:9999px;">
+                        <span style="display:inline-flex; align-items:center; gap:0.3rem; font-size:0.75rem; font-weight:700; background:var(--mode-raised); color:var(--mode-accent); padding:0.25rem 0.6rem; border-radius:9999px;">
                           <i class="fa-solid fa-asterisk" style="font-size:0.65rem;"></i> All System Permissions (Wildcard)
                         </span>
                       @else
-                        <span style="font-weight:700; color:#047857; background:#d1fae5; padding:0.2rem 0.55rem; border-radius:9999px; font-size:0.75rem;">
+                        <span style="font-weight:700; color:var(--mode-accent); background:var(--mode-raised); padding:0.2rem 0.55rem; border-radius:9999px; font-size:0.75rem;">
                           {{ $role->permissions->count() }} permissions
                         </span>
                         @foreach($role->permissions->take(4) as $perm)
-                          <span style="font-size:0.72rem; background:#f1f5f9; color:#475569; border:1px solid #e2e8f0; padding:0.15rem 0.45rem; border-radius:4px;">{{ $perm->name }}</span>
+                          <span style="font-size:0.72rem; background:var(--mode-raised); color:var(--mode-muted); border:1px solid var(--mode-border); padding:0.15rem 0.45rem; border-radius:4px;">{{ $perm->name }}</span>
                         @endforeach
                         @if($role->permissions->count() > 4)
-                          <span style="font-size:0.72rem; color:#64748b; font-weight:600;">+{{ $role->permissions->count() - 4 }} more</span>
+                          <span style="font-size:0.72rem; color:var(--mode-muted); font-weight:600;">+{{ $role->permissions->count() - 4 }} more</span>
                         @endif
                       @endif
                     </div>
@@ -846,9 +846,9 @@
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem;">
           <div>
             <h3 style="margin:0; font-size:1.1rem; color:#1a2e20; font-weight:750;">
-              <i class="fa-solid fa-users-gear" style="color:#047857; margin-right:0.4rem;"></i> User Role Assignment
+              <i class="fa-solid fa-users-gear" style="color:var(--mode-accent); margin-right:0.4rem;"></i> User Role Assignment
             </h3>
-            <p style="margin:0.25rem 0 0; font-size:0.85rem; color:#64748b;">Grant or update roles for administrator staff users.</p>
+            <p style="margin:0.25rem 0 0; font-size:0.85rem; color:var(--mode-muted);">Grant or update roles for administrator staff users.</p>
           </div>
         </div>
 
@@ -867,23 +867,23 @@
                 <tr>
                   <td>
                     <div class="admin-person-cell">
-                      <span class="admin-person-avatar" style="background:linear-gradient(135deg, #10b981 0%, #047857 100%); color:#fff; font-weight:750;">
+                      <span class="admin-person-avatar" style="background:linear-gradient(135deg, #10b981 0%, var(--mode-accent) 100%); color:#fff; font-weight:750;">
                         {{ mb_strtoupper(mb_substr($usr->name, 0, 1)) }}
                       </span>
                       <div>
-                        <strong style="color:#1e293b;">{{ $usr->name }}</strong>
-                        <a href="mailto:{{ $usr->email }}" style="color:#64748b; font-size:0.8rem; text-decoration:none;">{{ $usr->email }}</a>
+                        <strong style="color:var(--mode-text);">{{ $usr->name }}</strong>
+                        <a href="mailto:{{ $usr->email }}" style="color:var(--mode-muted); font-size:0.8rem; text-decoration:none;">{{ $usr->email }}</a>
                       </div>
                     </div>
                   </td>
                   <td>
                     @php($primaryRole = $usr->roles->pluck('name')->first() ?: ($usr->is_admin ? 'super-admin' : 'None'))
-                    <span style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:9999px; background:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#ecfdf5' : '#dcfce7' }}; color:{{ in_array($primaryRole, ['super-admin', 'admin']) ? '#059669' : '#047857' }}; border:1px solid {{ in_array($primaryRole, ['super-admin', 'admin']) ? '#a7f3d0' : '#86efac' }};">
+                    <span style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:9999px; background:var(--mode-raised); color:var(--mode-accent); border:1px solid var(--mode-border);">
                       <i class="fa-solid fa-shield"></i> {{ ucwords(str_replace('-', ' ', $primaryRole)) }}
                     </span>
                   </td>
                   <td>
-                    <span style="font-size:0.8rem; font-weight:600; color:{{ $usr->is_admin ? '#059669' : '#64748b' }};">
+                    <span style="font-size:0.8rem; font-weight:600; color:{{ $usr->is_admin ? 'var(--mode-accent)' : 'var(--mode-muted)' }};">
                       <i class="fa-solid {{ $usr->is_admin ? 'fa-circle-check' : 'fa-circle-xmark' }}"></i> {{ $usr->is_admin ? 'Yes (Admin)' : 'No' }}
                     </span>
                   </td>
@@ -892,7 +892,7 @@
                     <form action="{{ route('admin.roles.assign-user') }}" method="POST" style="display:flex; align-items:center; gap:0.5rem; margin:0;">
                       @csrf
                       <input type="hidden" name="user_id" value="{{ $usr->id }}">
-                      <select name="role" style="padding:0.4rem 0.65rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem; background:#fff; color:#1e293b; min-width:140px;">
+                      <select name="role" style="padding:0.4rem 0.65rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem; background:#fff; color:var(--mode-text); min-width:140px;">
                         @foreach($roleOptions as $r)
                           <option value="{{ $r->name }}" {{ $usr->hasRole($r->name) ? 'selected' : '' }}>
                             {{ ucwords(str_replace('-', ' ', $r->name)) }}
@@ -904,7 +904,7 @@
                       </button>
                     </form>
                     @else
-                    <span style="font-size:0.8rem; color:#94a3b8;">Restricted</span>
+                    <span style="font-size:0.8rem; color:var(--mode-muted);">Restricted</span>
                     @endcan
                   </td>
                 </tr>
@@ -926,8 +926,6 @@
       recordButtons.forEach((button) => {
         const selected = button.dataset.webpageRecord === recordName;
         button.classList.toggle('is-active', selected);
-        button.style.background = selected ? '#27623c' : '#fff';
-        button.style.color = selected ? '#fff' : '#27623c';
         button.setAttribute('aria-selected', String(selected));
       });
 

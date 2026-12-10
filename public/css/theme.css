@@ -464,6 +464,83 @@ html[data-theme="dark"] :is(
   -webkit-text-fill-color: currentColor;
 }
 html[data-theme="dark"] .admin-brand img { background: #f5fbf6 !important; border-radius: 6px; padding: 4px; }
+
+/* Dashboard tabs share the same surfaces and text palette as Overview. */
+html[data-theme="dark"] .admin-dashboard-page .admin-dashboard-main > .admin-dashboard-section:not([hidden]),
+html[data-theme="dark"] .admin-dashboard-page :is(.admin-table-scroll, .ind-actions-menu, .admin-blog-detail, .admin-detail-grid) {
+  background: var(--mode-surface);
+  color: var(--mode-text);
+  border-color: var(--mode-border);
+}
+html[data-theme="dark"] .admin-dashboard-page .admin-card {
+  background: var(--mode-surface) !important;
+  border-color: var(--mode-border) !important;
+}
+html[data-theme="dark"] .admin-dashboard-page :is(
+  .admin-sidebar-collapse-btn, .admin-mobile-menu-btn, .admin-mobile-close-btn,
+  .admin-secondary-button, .ind-actions-trigger, .admin-section-total,
+  .admin-service-tag, .admin-status-badge, .admin-person-avatar, .admin-empty-icon,
+  .admin-article-placeholder, .admin-blog-detail-meta span, .admin-pagination-pages > *,
+  .admin-insight-empty, .admin-source-chips span, .admin-source-chips b, .admin-activity-item > a,
+  .admin-dashboard-date, .admin-topbar-site-link, .admin-dashboard-logout
+) {
+  background: var(--mode-raised) !important;
+  color: var(--mode-accent) !important;
+  border-color: var(--mode-border) !important;
+}
+html[data-theme="dark"] .admin-dashboard-page :is(
+  .admin-detail-row > td, .admin-data-table tbody tr:hover, .admin-data-table code
+) {
+  background: var(--mode-raised);
+  color: var(--mode-text);
+}
+html[data-theme="dark"] .admin-dashboard-page .admin-data-table :is(td, th) {
+  border-color: var(--mode-border);
+}
+html[data-theme="dark"] .admin-dashboard-page .admin-data-table td strong {
+  color: var(--mode-text) !important;
+}
+html[data-theme="dark"] .admin-dashboard-page :is(
+  .admin-section-heading p, .admin-section-eyebrow, .admin-sidebar-caption,
+  .admin-date-secondary, .admin-detail-grid > div > span, .admin-detail-message p,
+  .admin-blog-detail-excerpt, .admin-table-empty > span:last-child, .admin-pagination,
+  .admin-status-badge.is-draft, .admin-pagination-pages [aria-disabled="true"]
+) { color: var(--mode-muted) !important; }
+html[data-theme="dark"] .admin-dashboard-page :is(
+  .admin-data-table td a, .admin-article-title-button, .admin-section-total i,
+  .admin-secondary-button i, .admin-inline-link:not(.webpage-record-tab)
+) { color: var(--mode-accent) !important; }
+html[data-theme="dark"] .admin-dashboard-page .ind-actions-item {
+  color: var(--mode-text);
+}
+html[data-theme="dark"] .admin-dashboard-page .ind-actions-item.is-danger {
+  color: #ffb4ac;
+}
+html[data-theme="dark"] .admin-dashboard-page :is(
+  .admin-sidebar-link:not(.is-active), .admin-sidebar-collapse-btn,
+  .admin-mobile-close-btn, .admin-mobile-menu-btn, .admin-secondary-button,
+  .ind-actions-item, .ind-actions-trigger, .admin-pagination-pages a, .webpage-record-tab
+):is(:hover, :focus-visible) {
+  background: #264936 !important;
+  color: var(--mode-text) !important;
+}
+html[data-theme="dark"] .admin-dashboard-page :is(
+  .admin-sidebar-link.is-active, .webpage-record-tab[aria-selected="true"],
+  .admin-pagination-pages [aria-current="page"]
+) {
+  background: #27623c !important;
+  color: #fff !important;
+}
+html[data-theme="dark"] .admin-dashboard-page .admin-sidebar-link > :is(i, span, svg) {
+  color: inherit !important;
+}
+html[data-theme="dark"] .admin-dashboard-page .admin-sidebar-link > svg {
+  stroke: currentColor !important;
+}
+html[data-theme="dark"] .admin-dashboard-page :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--mode-accent);
+  outline-offset: 2px;
+}
 .service-editor-actions .theme-controls .theme-choice {
   width: 32px;
   height: 32px;
