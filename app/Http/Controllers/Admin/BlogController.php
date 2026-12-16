@@ -42,6 +42,8 @@ class BlogController extends Controller
             $post = BlogPost::create([
                 'title' => $data['title'],
                 'slug' => $slug,
+                'render_page_slug' => $data['render_page_slug'] ?? null,
+                'view_order' => $data['view_order'] ?? 0,
                 'excerpt' => $data['excerpt'],
                 'image_path' => $imagePath,
                 'featured_image_width' => $data['featured_image_width'] ?? null,
@@ -115,6 +117,8 @@ class BlogController extends Controller
             $post->update([
                 'title' => $data['title'],
                 'slug' => $request->filled('slug') ? $this->uniqueSlug($request->input('slug'), $post) : $this->uniqueSlug($data['title'], $post),
+                'render_page_slug' => $data['render_page_slug'] ?? null,
+                'view_order' => array_key_exists('view_order', $data) ? ($data['view_order'] ?? 0) : $post->view_order,
                 'excerpt' => $data['excerpt'],
                 'image_path' => $newImagePath,
                 'featured_image_width' => $data['featured_image_width'] ?? null,
@@ -162,8 +166,10 @@ class BlogController extends Controller
             ->filter()
             ->unique();
 
-        $post->faqs()->delete();
-        $post->delete();
+        DB::transaction(function () use ($post) {
+            $post->delete();
+            $post->faqs()->get()->each->delete();
+        });
 
         foreach ($paths as $path) {
             Storage::disk('public')->delete($path);
@@ -210,6 +216,8 @@ class BlogController extends Controller
         return $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255'],
+            'render_page_slug' => ['nullable', 'string', 'max:255'],
+            'view_order' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
             'excerpt' => ['required', 'string', 'max:1000'],
             'content' => ['nullable', 'string', 'max:5000000'],
             'content_blocks' => ['nullable', 'string', 'max:5000000'],
@@ -511,7 +519,7 @@ class BlogController extends Controller
     private function syncFaqs(BlogPost $post, mixed $rawFaqs): void
     {
         if (!is_array($rawFaqs)) {
-            $post->faqs()->delete();
+            $post->faqs()->get()->each->delete();
             return;
         }
 
@@ -538,10 +546,11 @@ class BlogController extends Controller
                 $existingFaq = $post->faqs()->where('id', $faqId)->first();
                 if ($existingFaq) {
                     $existingFaq->update([
+                        'render_page_slug' => $post->slug,
                         'question' => $question,
                         'answer' => $answer,
                         'order' => $order,
-                        'sort_order' => $order,
+                        'view_order' => $order,
                         'is_published' => true,
                         'updated_by' => auth()->id(),
                     ]);
@@ -551,12 +560,13 @@ class BlogController extends Controller
             }
 
             $newFaq = $post->faqs()->create([
+                'render_page_slug' => $post->slug,
                 'model_type' => 'blog',
                 'model_id' => $post->id,
                 'question' => $question,
                 'answer' => $answer,
                 'order' => $order,
-                'sort_order' => $order,
+                'view_order' => $order,
                 'is_published' => true,
                 'created_by' => auth()->id(),
                 'updated_by' => auth()->id(),
@@ -565,7 +575,7 @@ class BlogController extends Controller
             $retainedIds[] = $newFaq->id;
         }
 
-        $post->faqs()->whereNotIn('id', $retainedIds)->delete();
+        $post->faqs()->whereNotIn('id', $retainedIds)->get()->each->delete();
     }
 
     private function authorizeAdmin(): void

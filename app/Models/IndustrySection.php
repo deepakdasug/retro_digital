@@ -16,14 +16,14 @@ class IndustrySection extends Model
         'industry_id',
         'section_type',
         'content',
-        'sort_order',
+        'view_order',
         'is_active',
     ];
 
     protected $casts = [
         'content' => 'array',
         'is_active' => 'boolean',
-        'sort_order' => 'integer',
+        'view_order' => 'integer',
     ];
 
     public static function availableTemplates(): array

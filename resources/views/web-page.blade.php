@@ -460,9 +460,9 @@
         @endif
 
         {{-- 7. FAQ ACCORDION --}}
-        @if ($sType === 'faqs' || $sType === 'faq')
+        @if (($sType === 'faqs' || $sType === 'faq') && (request()->is('admin/*') || !empty(\App\Support\PageContent::faqItems())))
             @php
-                $faqs = $c['items'] ?? [];
+                $faqs = request()->is('admin/*') ? ($c['items'] ?? []) : \App\Support\PageContent::faqItems();
             @endphp
             <section class="py-24 bg-[#f7fbf7] border-b border-[#d7e5d9]">
                 <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">

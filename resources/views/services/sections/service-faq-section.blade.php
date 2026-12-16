@@ -1,3 +1,4 @@
+@if(request()->is('admin/*') || !empty($data['items']))
 <section class="seo-section seo-section-soft">
     <div class="seo-container seo-faq-wrap">
         <div class="seo-section-heading">
@@ -17,3 +18,4 @@
         </div>
     </div>
 </section>
+@endif

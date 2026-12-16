@@ -121,6 +121,10 @@ Route::get('/terms-and-conditions', fn () => view('legal', [
 */
 
 Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/slugs', [\App\Http\Controllers\Admin\SlugController::class, 'index'])
+        ->name('admin.slugs.index')
+        ->middleware('throttle:120,1');
+
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
     // Blog CRUD (Create, Read, Update, Delete)

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class BlogPost extends Model
 {
-    use HasFactory;
+    use HasFactory, Concerns\RegistersSlugs, Concerns\HasPageViewOrder;
 
     protected static function booted(): void
     {
@@ -20,6 +20,8 @@ class BlogPost extends Model
     // Basic Content & Media
     'title', 
     'slug', 
+    'render_page_slug',
+    'view_order',
     'excerpt', 
     'content_blocks', 
     'image_path', // Featured Image
@@ -61,6 +63,7 @@ class BlogPost extends Model
         'is_published' => 'boolean',
         'comment_status' => 'boolean',
         'published_at' => 'datetime',
+        'view_order' => 'integer',
     ];
 
     public function getContentHtmlAttribute(): string

@@ -216,14 +216,17 @@ class BlogFaqManagementTest extends TestCase
             'published_at' => now(),
         ]);
 
-        $post->faqs()->create([
-            'model_type' => 'blog',
-            'model_id' => $post->id,
-            'question' => 'Is this post informative?',
-            'answer' => 'Yes, very informative.',
-            'order' => 1,
-            'is_published' => true,
-        ]);
+        for ($index = 0; $index < 5; $index++) {
+            $post->faqs()->create([
+                'model_type' => 'blog',
+                'model_id' => $post->id,
+                'question' => 'Is this post informative?',
+                'render_page_slug' => $post->slug,
+                'answer' => 'Yes, very informative.',
+                'order' => 1,
+                'is_published' => true,
+            ]);
+        }
 
         $response = $this->get(route('blog.show', $post->slug));
 

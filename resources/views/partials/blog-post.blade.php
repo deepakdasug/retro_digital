@@ -46,7 +46,7 @@
 
   <div class="blog-post-content ck-content">{!! $post->content_html !!}</div>
 
-  @if($post->faqs && $post->faqs->count() > 0)
+  @if($post->faqs && (($isAdminPreview ?? false) || request()->is('admin/*') || $post->faqs->isNotEmpty()))
     <section class="blog-faqs-section" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
       <h2 style="font-size: 1.5rem; font-weight: 700; color: #1a202c; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;">
         <i class="fa-solid fa-circle-question" style="color: #0f766e;"></i> Frequently Asked Questions

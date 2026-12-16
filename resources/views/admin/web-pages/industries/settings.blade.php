@@ -127,8 +127,8 @@
             </div>
 
             <div class="service-settings-field">
-                <label for="sort_order">Sort Order</label>
-                <input id="sort_order" type="number" min="0" name="sort_order" value="{{ old('sort_order', $industry->sort_order ?? 0) }}">
+                <label for="view_order">View order</label>
+                <input id="view_order" type="number" min="0" name="view_order" value="{{ old('view_order', $industry->view_order ?? 0) }}">
             </div>
 
             <div class="service-settings-field full">

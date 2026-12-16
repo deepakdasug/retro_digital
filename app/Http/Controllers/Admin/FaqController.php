@@ -17,7 +17,9 @@ class FaqController extends Controller
 
     public function create()
     {
-        return view('admin.faqs.create', ['faq' => new Faq()]);
+        return view('admin.faqs.create', [
+            'faq' => new Faq(),
+        ]);
     }
 
     public function store(FaqRequest $request)
@@ -35,7 +37,9 @@ class FaqController extends Controller
 
     public function edit(Faq $faq)
     {
-        return view('admin.faqs.edit', compact('faq'));
+        return view('admin.faqs.edit', [
+            'faq' => $faq,
+        ]);
     }
 
     public function update(FaqRequest $request, Faq $faq)

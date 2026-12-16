@@ -16,13 +16,12 @@ class FaqRequest extends FormRequest
         return [
             'question'         => ['required', 'string', 'max:255'],
             'answer'           => ['required', 'string'],
+            'render_page_slug' => ['nullable', 'string', 'max:255'],
             'category'         => ['nullable', 'string', 'max:100'],
             'subcategory'      => ['nullable', 'string', 'max:100'],
-            'sort_order'       => ['nullable', 'integer', 'min:0'],
+            'view_order'       => ['nullable', 'integer', 'min:0', 'max:2147483647'],
             'is_published'     => ['boolean'],
             'is_featured'      => ['boolean'],
-            'meta_title'       => ['nullable', 'string', 'max:255'],
-            'meta_description' => ['nullable', 'string', 'max:500'],
         ];
     }
 
@@ -31,7 +30,6 @@ class FaqRequest extends FormRequest
         $this->merge([
             'is_published' => $this->boolean('is_published'),
             'is_featured'  => $this->boolean('is_featured'),
-            'sort_order'   => $this->input('sort_order', 0),
         ]);
     }
 }

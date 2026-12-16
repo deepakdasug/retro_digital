@@ -46,7 +46,7 @@
                             </div>
                         </td>
                         <td><code>/who-we-serve/{{ $industry->slug }}</code></td>
-                        <td>{{ $industry->sort_order }}</td>
+                        <td>{{ $industry->view_order }}</td>
                         <td>
                             <span class="admin-status-badge {{ $industry->is_published ? '' : 'is-draft' }}">
                                 <span></span>{{ $industry->is_published ? 'Published' : 'Draft' }}

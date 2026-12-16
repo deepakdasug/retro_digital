@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Faq extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, Concerns\RegistersSlugs, Concerns\HasPageViewOrder;
 
     protected $table = 'faqs';
 
@@ -16,15 +16,14 @@ class Faq extends Model
         'model_type',
         'model_id',
         'question',
+        'render_page_slug',
         'answer',
         'order',
         'category',
         'subcategory',
-        'sort_order',
+        'view_order',
         'is_published',
         'is_featured',
-        'meta_title',
-        'meta_description',
         'created_by',
         'updated_by',
     ];
@@ -34,7 +33,7 @@ class Faq extends Model
         'order'        => 'integer',
         'is_published' => 'boolean',
         'is_featured'  => 'boolean',
-        'sort_order'   => 'integer',
+        'view_order'   => 'integer',
     ];
 
     public function scopePublished($q)
@@ -44,7 +43,7 @@ class Faq extends Model
 
     public function scopeOrdered($q)
     {
-        return $q->orderBy('sort_order')->orderBy('id');
+        return $q->orderBy('view_order')->orderBy('id');
     }
 
     public function scopeForModel($q, string $modelType, int|string $modelId)

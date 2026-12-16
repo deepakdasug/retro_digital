@@ -4,7 +4,7 @@
 </div>
 <div class="service-field">
     <label for="section-order-{{ $section->id }}">Display order</label>
-    <input id="section-order-{{ $section->id }}" type="number" value="{{ old('sections.' . $section->id . '.sort_order', $position) }}" min="1" max="{{ $totalSections }}" data-section-order data-section-id="{{ $section->id }}">
+    <input id="section-order-{{ $section->id }}" type="number" value="{{ old('sections.' . $section->id . '.view_order', $position) }}" min="1" max="{{ $totalSections }}" data-section-order data-section-id="{{ $section->id }}">
     <small>Position 1–{{ $totalSections }}. Other sections shift to make room.</small>
 </div>
 @if($section->section_type === 'custom')

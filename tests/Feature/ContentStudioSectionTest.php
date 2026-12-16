@@ -45,13 +45,13 @@ class ContentStudioSectionTest extends TestCase
         $technical = $service->sections()->create([
             'section_type' => 'seo_technical',
             'content' => ['heading' => 'Excluded technical content'],
-            'sort_order' => 1,
+            'view_order' => 1,
             'is_active' => true,
         ]);
         $hero = $service->sections()->create([
             'section_type' => 'seo_hero',
             'content' => ['heading' => 'Shared hero heading'],
-            'sort_order' => 2,
+            'view_order' => 2,
             'is_active' => true,
         ]);
 
@@ -91,7 +91,7 @@ class ContentStudioSectionTest extends TestCase
                 'body' => 'Intro copy.',
                 'items' => [],
             ],
-            'sort_order' => 1,
+            'view_order' => 1,
             'is_active' => true,
         ]);
 
@@ -160,7 +160,7 @@ class ContentStudioSectionTest extends TestCase
 
         $response = $this->actingAs($admin)->post(route('admin.webpages.sections.store', $service), [
             'section_type' => 'seo_content',
-            'sort_order' => 1,
+            'view_order' => 1,
             'content' => [
                 'banner_image' => UploadedFile::fake()->image('principle.png'),
             ],

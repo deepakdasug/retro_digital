@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 class Service extends Model
 {
-    use HasFactory;
+    use HasFactory, Concerns\RegistersSlugs;
 
     public function getRouteKeyName(): string
     {
@@ -74,7 +74,7 @@ class Service extends Model
     public function sections(): HasMany
     {
         return $this->hasMany(ServiceSection::class)
-            ->orderBy('sort_order');
+            ->orderBy('view_order');
     }
 
     /**

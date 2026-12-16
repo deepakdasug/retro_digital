@@ -36,8 +36,8 @@ class AdminPaginationTest extends TestCase
             Testimonial::create([
                 'name' => "Reviewer {$suffix}", 'content' => 'Great service.', 'rating' => $number <= 6 ? 5 : 3,
             ]);
-            Faq::create(['question' => "Question {$suffix}?", 'answer' => 'Answer', 'sort_order' => $number]);
-            Industry::create(['name' => "Industry {$suffix}", 'slug' => "industry-{$suffix}", 'sort_order' => $number]);
+            Faq::create(['question' => "Question {$suffix}?", 'answer' => 'Answer', 'view_order' => $number]);
+            Industry::create(['name' => "Industry {$suffix}", 'slug' => "industry-{$suffix}", 'view_order' => $number]);
             foreach (['services', 'others'] as $section) {
                 Service::create([
                     'title' => "Page {$suffix}", 'slug' => "{$section}-{$suffix}", 'page_section' => $section,

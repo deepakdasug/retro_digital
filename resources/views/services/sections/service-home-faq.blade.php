@@ -9,6 +9,7 @@
     $secondaryLink = trim((string) ($data['help_secondary_link'] ?? ''));
 @endphp
 
+@if(request()->is('admin/*') || $items->isNotEmpty())
 <section class="faq-section-home section-library section-library-faq" id="faqs">
     <div class="bento-container">
         <div class="faq-split-layout">
@@ -86,3 +87,4 @@
         </div>
     </div>
 </section>
+@endif

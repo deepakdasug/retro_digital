@@ -91,7 +91,7 @@ class SectionLibraryTest extends TestCase
 
             $store = $this->actingAs($admin)->post(route('admin.webpages.sections.store', $service), [
                 'section_type' => $type,
-                'sort_order' => 1,
+                'view_order' => 1,
                 'content' => $case['content'],
             ]);
             $store->assertRedirect(route('admin.webpages.editor', $service));
@@ -127,7 +127,7 @@ class SectionLibraryTest extends TestCase
 
         $this->actingAs($admin)->post(route('admin.industries.sections.store', $industry), [
             'section_type' => 'industry_hero',
-            'sort_order' => 1,
+            'view_order' => 1,
             'content' => $content,
         ])->assertRedirect(route('admin.industries.editor', $industry));
 

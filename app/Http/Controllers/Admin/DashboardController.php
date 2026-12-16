@@ -24,6 +24,10 @@ class DashboardController extends Controller
         $blogs = BlogPost::latest()->get();
         $contactRecords = Contact::latest()->orderByDesc('id')
             ->paginate(10, ['*'], 'contacts_page')->appends(['tab' => 'contacts']);
+
+        $contactsCount = $contactRecords->total();
+        $blogsCount = $blogRecords->total();
+        
         $blogRecords = BlogPost::latest()->orderByDesc('id')
             ->paginate(10, ['*'], 'blogs_page')->appends(['tab' => 'blogs']);
         $testimonials = Testimonial::latest()->orderByDesc('id')

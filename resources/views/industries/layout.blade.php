@@ -17,7 +17,7 @@
 
     $features = collect($industry->features ?? [])->filter(fn ($item) => is_array($item) && (!empty($item['title']) || !empty($item['description'])))->values();
     $reasons = collect($industry->reasons ?? [])->filter(fn ($item) => is_array($item) && (!empty($item['title']) || !empty($item['description'])))->values();
-    $faqs = collect($industry->faqs ?? [])->filter(fn ($item) => is_array($item) && !empty($item['question']) && !empty($item['answer']))->values();
+    $faqs = collect(\App\Support\PageContent::faqItems());
 @endphp
 
 @section('title', $pageTitle)

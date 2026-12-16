@@ -48,11 +48,11 @@ class VideoMarketingPageSeeder extends Seeder
 
     private function writeSections(Service $service): void
     {
-        foreach ($this->sections() as $sortOrder => [$type, $content]) {
+        foreach ($this->sections() as $viewOrder => [$type, $content]) {
             $service->sections()->create([
                 'section_type' => $type,
                 'content' => $content,
-                'sort_order' => $sortOrder,
+                'view_order' => $viewOrder,
                 'is_active' => true,
             ]);
         }

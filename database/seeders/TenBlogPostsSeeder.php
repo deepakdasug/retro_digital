@@ -339,7 +339,7 @@ class TenBlogPostsSeeder extends Seeder
                     'question' => $faqItem['question'],
                     'answer' => $faqItem['answer'],
                     'order' => $index + 1,
-                    'sort_order' => $index + 1,
+                    'view_order' => $index + 1,
                     'is_published' => true,
                 ]);
             }

@@ -39,7 +39,7 @@ class IndustriesPageTest extends TestCase
             'hero_title' => 'Custom DB Manufacturing Headline',
             'short_description' => 'DB-driven manufacturing summary.',
             'is_published' => true,
-            'sort_order' => 1,
+            'view_order' => 1,
         ]);
 
         Industry::create([
@@ -49,7 +49,7 @@ class IndustriesPageTest extends TestCase
             'hero_title' => 'Supply Chain Software for AgriTech',
             'short_description' => 'Farm-to-market digital workflows.',
             'is_published' => true,
-            'sort_order' => 2,
+            'view_order' => 2,
         ]);
 
         $response = $this->get(route('industries.index'));

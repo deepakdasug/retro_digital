@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Faq;
 use Illuminate\Http\Request;
 
 class FaqController extends Controller
@@ -13,11 +12,7 @@ class FaqController extends Controller
     public function index(Request $request)
     {
         try {
-            $allFaqs = Faq::query()
-                ->where('is_published', true)
-                ->orderBy('sort_order', 'asc')
-                ->orderBy('id', 'asc')
-                ->get();
+            $allFaqs = \App\Support\PageContent::faqs();
 
             // Extract unique non-empty categories
             $categories = $allFaqs->pluck('category')
@@ -40,4 +35,3 @@ class FaqController extends Controller
         ]);
     }
 }
-

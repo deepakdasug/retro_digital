@@ -36,7 +36,7 @@ const sectionTypeSelect = addSectionForm?.querySelector('select[name="section_ty
 const sectionFieldsContainer = addSectionForm?.querySelector('[data-add-section-fields]');
 const addSectionSubmit = addSectionForm?.querySelector('[data-add-section-submit]');
 const sectionOrderContainer = addSectionForm?.querySelector('.service-add-section-order');
-const sectionPositionInput = addSectionForm?.querySelector('[name="sort_order"]');
+const sectionPositionInput = addSectionForm?.querySelector('[name="view_order"]');
 const hasExistingFaq = @json((bool) ($hasExistingFaq ?? false));
 const sectionPreviewButton = document.querySelector('[data-preview-section]');
 const insertionPreview = document.querySelector('[data-insertion-preview]');

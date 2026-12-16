@@ -20,7 +20,7 @@
     'mainEntityOfPage' => $articleUrl,
   ]);
 
-  $faqSchema = ($post->faqs && $post->faqs->count() > 0) ? [
+  $faqSchema = ($post->faqs && $post->faqs->isNotEmpty()) ? [
     '@context' => 'https://schema.org',
     '@type' => 'FAQPage',
     'mainEntity' => $post->faqs->map(fn($f) => [

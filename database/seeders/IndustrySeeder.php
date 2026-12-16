@@ -18,7 +18,7 @@ class IndustrySeeder extends Seeder
         }
     }
 
-    private function buildPayload(array $item, int $sortOrder): array
+    private function buildPayload(array $item, int $viewOrder): array
     {
         $name = $item['name'];
 
@@ -80,7 +80,7 @@ class IndustrySeeder extends Seeder
             'meta_keywords' => $item['meta_keywords'],
             'og_image' => $item['hero_image'],
             'is_published' => true,
-            'sort_order' => $sortOrder,
+            'view_order' => $viewOrder,
         ];
     }
 

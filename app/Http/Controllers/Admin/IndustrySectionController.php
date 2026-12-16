@@ -17,7 +17,7 @@ class IndustrySectionController extends Controller
         $templates = IndustrySection::availableTemplates();
         $validated = $request->validate([
             'section_type' => ['required', 'string', Rule::in(array_keys($templates))],
-            'sort_order' => ['required', 'integer', 'min:1', 'max:' . ($industry->sections()->count() + 1)],
+            'view_order' => ['required', 'integer', 'min:1', 'max:' . ($industry->sections()->count() + 1)],
             'content' => ['nullable', 'array'],
         ] + $this->contentRules($templates[$request->input('section_type')] ?? []));
 
@@ -29,14 +29,14 @@ class IndustrySectionController extends Controller
             $newSection = $industry->sections()->create([
                 'section_type' => $validated['section_type'],
                 'content' => $content,
-                'sort_order' => count($orderedSections) + 1,
+                'view_order' => count($orderedSections) + 1,
                 'is_active' => true,
             ]);
 
-            array_splice($orderedSections, $validated['sort_order'] - 1, 0, [$newSection]);
+            array_splice($orderedSections, $validated['view_order'] - 1, 0, [$newSection]);
             foreach ($orderedSections as $index => $section) {
-                if ($section->sort_order !== $index + 1) {
-                    $section->update(['sort_order' => $index + 1]);
+                if ($section->view_order !== $index + 1) {
+                    $section->update(['view_order' => $index + 1]);
                 }
             }
         });
@@ -55,7 +55,7 @@ class IndustrySectionController extends Controller
 
         $validated = $request->validate([
             'editing_section_id' => ['required', 'integer', Rule::in([$section->id])],
-            'sort_order' => ['required', 'integer', 'min:1', 'max:' . $industry->sections()->count()],
+            'view_order' => ['required', 'integer', 'min:1', 'max:' . $industry->sections()->count()],
             'is_active' => ['nullable', 'boolean'],
             'content' => ['nullable', 'array'],
         ] + $this->contentRules($template));
@@ -88,15 +88,15 @@ class IndustrySectionController extends Controller
                 fn (IndustrySection $item): bool => $item->id !== $section->id
             ));
 
-            array_splice($orderedSections, $validated['sort_order'] - 1, 0, [$section]);
+            array_splice($orderedSections, $validated['view_order'] - 1, 0, [$section]);
 
             foreach ($orderedSections as $index => $item) {
-                $attributes = ['sort_order' => $index + 1];
+                $attributes = ['view_order' => $index + 1];
                 if ($item->id === $section->id) {
                     $attributes['content'] = $content;
                     $attributes['is_active'] = $request->boolean('is_active');
                 }
-                if ($item->sort_order !== $attributes['sort_order'] || $item->id === $section->id) {
+                if ($item->view_order !== $attributes['view_order'] || $item->id === $section->id) {
                     $item->update($attributes);
                 }
             }
@@ -119,8 +119,8 @@ class IndustrySectionController extends Controller
 
             $remainingSections = $sections->reject(fn (IndustrySection $item): bool => $item->id === $section->id);
             foreach ($remainingSections->values() as $index => $item) {
-                if ($item->sort_order !== $index + 1) {
-                    $item->update(['sort_order' => $index + 1]);
+                if ($item->view_order !== $index + 1) {
+                    $item->update(['view_order' => $index + 1]);
                 }
             }
         });

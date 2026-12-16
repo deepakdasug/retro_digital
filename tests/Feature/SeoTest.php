@@ -24,7 +24,7 @@ class SeoTest extends TestCase
         ]);
         foreach ([false, true] as $visible) {
             $page->sections()->create([
-                'section_type' => 'hero', 'sort_order' => (int) $visible, 'is_active' => $visible,
+                'section_type' => 'hero', 'view_order' => (int) $visible, 'is_active' => $visible,
                 'content' => ['title' => $page->title, 'subtitle' => $visible
                     ? 'Build customer portals for orders &amp; returns.'
                     : 'Draft copy for review.'],
@@ -92,6 +92,7 @@ class SeoTest extends TestCase
         $post = BlogPost::create([
             'title' => 'Categoryless Article',
             'slug' => 'categoryless-article',
+            'render_page_slug' => 'blog',
             'excerpt' => 'A published article without a category.',
             'content_blocks' => [['type' => 'html', 'content' => '<p>Article body</p>']],
             'author_name' => 'Editorial Team',
@@ -330,7 +331,7 @@ class SeoTest extends TestCase
 
         $service->sections()->create([
             'section_type' => 'faq',
-            'sort_order' => 1,
+            'view_order' => 1,
             'is_active' => true,
             'content' => [
                 'items' => [
@@ -338,6 +339,15 @@ class SeoTest extends TestCase
                 ],
             ],
         ]);
+
+        for ($index = 0; $index < 5; $index++) {
+            \App\Models\Faq::create([
+                'question' => 'How long does delivery take?',
+                'answer' => 'Typically 4 to 8 weeks.',
+                'render_page_slug' => 'web-development',
+                'is_published' => true,
+            ]);
+        }
 
         $response = $this->get(route('webpages.show', ['section' => 'services', 'slug' => 'web-development']));
         $response->assertOk();

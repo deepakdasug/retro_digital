@@ -6,6 +6,7 @@
     $accent = trim((string) ($data['accent'] ?? ''));
 @endphp
 
+@if(request()->is('admin/*') || $items->count() >= \App\Support\PageContent::MIN_POSTS)
 <section class="home-blog-section section-library" id="articles">
     <div class="bento-container">
         @if($heading !== '' || $accent !== '' || filled($data['subheading'] ?? null) || filled($data['eyebrow'] ?? null))
@@ -78,3 +79,4 @@
         @endif
     </div>
 </section>
+@endif

@@ -92,7 +92,7 @@ class ServicesPageTest extends TestCase
             'slug' => 'manufacturing',
             'icon' => 'fa-solid fa-industry',
             'is_published' => true,
-            'sort_order' => 1,
+            'view_order' => 1,
         ]);
 
         $response = $this->get(route('services.index'));

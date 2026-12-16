@@ -69,7 +69,7 @@ class ServiceController extends Controller
         $service = Service::with(['sections' => fn ($query) => $query
             ->where('is_active', true)
             ->forPageLayout($section)
-            ->orderBy('sort_order')->orderBy('id')])
+            ->orderBy('view_order')->orderBy('id')])
             ->where('page_section', $section)
             ->where('slug', $slug)
             ->firstOrFail();

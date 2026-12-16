@@ -242,6 +242,7 @@
     </div>
 </section>
 @elseif($layout === 'seo_faq')
+@if(request()->is('admin/*') || !empty($data['items']))
 <section class="seo-lp seo-lp-faq seo-reveal-up" data-reveal="up">
     <div class="seo-lp-container">
         <header class="seo-lp-faq-heading seo-stagger">
@@ -259,6 +260,7 @@
         </div>
     </div>
 </section>
+@endif
 @elseif($layout === 'seo_cta')
 <section class="seo-lp seo-lp-cta seo-reveal-up" data-reveal="up">
     <div class="seo-lp-container">

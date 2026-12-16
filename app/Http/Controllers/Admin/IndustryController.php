@@ -28,7 +28,7 @@ class IndustryController extends Controller
     {
         $industry = new Industry([
             'is_published' => true,
-            'sort_order' => (Industry::max('sort_order') ?? 0) + 1,
+            'view_order' => (Industry::max('view_order') ?? 0) + 1,
         ]);
 
         return view('admin.web-pages.industries.settings', [
@@ -67,7 +67,7 @@ class IndustryController extends Controller
 
     public function editor(Industry $industry)
     {
-        $industry->load(['sections' => fn ($query) => $query->orderBy('sort_order')->orderBy('id')]);
+        $industry->load(['sections' => fn ($query) => $query->orderBy('view_order')->orderBy('id')]);
 
         $sectionsMeta = [
             'hero' => 'Hero Banner',
@@ -110,12 +110,12 @@ class IndustryController extends Controller
     public function storeSection(Request $request, Industry $industry)
     {
         $templates = config('section_templates', []);
-        $industry->load(['sections' => fn ($query) => $query->orderBy('sort_order')->orderBy('id')]);
+        $industry->load(['sections' => fn ($query) => $query->orderBy('view_order')->orderBy('id')]);
         $tokens = $industry->orderedSectionTokens();
 
         $validated = $request->validate([
             'section_type' => 'required|string|in:' . implode(',', array_keys($templates)),
-            'sort_order' => 'required|integer|min:1|max:' . (count($tokens) + 1),
+            'view_order' => 'required|integer|min:1|max:' . (count($tokens) + 1),
             'content' => 'nullable|array',
         ]);
 
@@ -131,11 +131,11 @@ class IndustryController extends Controller
             $newSection = $industry->sections()->create([
                 'section_type' => $validated['section_type'],
                 'content' => $content,
-                'sort_order' => count($tokens) + 1,
+                'view_order' => count($tokens) + 1,
                 'is_active' => true,
             ]);
 
-            array_splice($tokens, $validated['sort_order'] - 1, 0, ['section:' . $newSection->id]);
+            array_splice($tokens, $validated['view_order'] - 1, 0, ['section:' . $newSection->id]);
             $tokens = array_values($tokens);
             $industry->update(['section_order' => $tokens]);
 
@@ -144,7 +144,7 @@ class IndustryController extends Controller
 
         $successMessage = $validated['section_type'] === 'custom'
             ? 'Custom section added.'
-            : 'Section added at position ' . $validated['sort_order'] . '.';
+            : 'Section added at position ' . $validated['view_order'] . '.';
 
         return redirect()
             ->route('admin.industries.editor', $industry)
@@ -218,7 +218,7 @@ class IndustryController extends Controller
             $rules[$field . '_file'] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'];
         }
 
-        $sections = $industry->sections()->orderBy('sort_order')->orderBy('id')->get();
+        $sections = $industry->sections()->orderBy('view_order')->orderBy('id')->get();
         $rules = array_merge($rules, [
             'sections' => ['nullable', 'array'],
             'removed_sections' => ['nullable', 'array'],
@@ -322,7 +322,7 @@ class IndustryController extends Controller
             $id = (int) substr($token, strlen('section:'));
             $section = $sectionsById->get($id);
             if ($section) {
-                $section->update(['sort_order' => $position + 1]);
+                $section->update(['view_order' => $position + 1]);
             }
         }
     }
@@ -353,7 +353,7 @@ class IndustryController extends Controller
             ],
             'icon' => ['nullable', 'string', 'max:100'],
             'short_description' => ['nullable', 'string', 'max:255'],
-            'sort_order' => ['nullable', 'integer', 'min:0'],
+            'view_order' => ['nullable', 'integer', 'min:0'],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:1000'],
             'meta_keywords' => ['nullable', 'string', 'max:1000'],
@@ -369,7 +369,7 @@ class IndustryController extends Controller
         unset($validated['og_image_file']);
 
         $validated['is_published'] = $request->boolean('is_published');
-        $validated['sort_order'] = (int) ($validated['sort_order'] ?? 0);
+        $validated['view_order'] = (int) ($validated['view_order'] ?? 0);
 
         return $validated;
     }

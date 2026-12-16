@@ -34,7 +34,7 @@ class SocialMediaMarketingSectionsSeeder extends Seeder
                         'css' => $section['css'],
                         'js' => $section['js'] ?? '// This section is fully editable from the admin panel.',
                     ],
-                    'sort_order' => $index + 1,
+                    'view_order' => $index + 1,
                     'is_active' => true,
                 ]);
             }

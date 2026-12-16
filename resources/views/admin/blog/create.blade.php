@@ -203,6 +203,18 @@
                 </div>
             </div>
 
+            <div class="form-group">
+                <label for="renderPageSlug" class="form-label">Render Page Slug (Optional)</label>
+                <input type="text" name="render_page_slug" id="renderPageSlug" value="{{ old('render_page_slug', $post?->render_page_slug) }}" maxlength="255" class="form-control" autocomplete="off">
+                @include('admin.partials.slug-options', ['inputId' => 'renderPageSlug'])
+            </div>
+
+            <div class="form-group">
+                <label for="viewOrder" class="form-label">View order</label>
+                <input type="number" name="view_order" id="viewOrder" value="{{ old('view_order', $post?->view_order ?? 0) }}" min="0" max="2147483647" class="form-control">
+                <small style="color: #718096;">Choose a position to shift other blogs on this page automatically. Use 0 or leave blank to append; positions beyond the last item go to the end.</small>
+            </div>
+
             <input type="hidden" name="title" id="titleInput" value="{{ old('title', $post?->title) }}">
             <input type="hidden" name="excerpt" id="excerptInput" value="{{ old('excerpt', $post?->excerpt) }}">
             <input type="hidden" name="category" id="categoryInput" value="{{ old('category', $post?->category) }}">

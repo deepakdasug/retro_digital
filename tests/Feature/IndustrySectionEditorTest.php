@@ -73,7 +73,7 @@ class IndustrySectionEditorTest extends TestCase
 
         $storeResponse = $this->actingAs($admin)->post(route('admin.industries.sections.store', $industry), [
             'section_type' => 'rich_text',
-            'sort_order' => 2,
+            'view_order' => 2,
             'content' => [
                 'eyebrow' => 'Compliance',
                 'heading' => 'Audit-Ready FinTech Stack',
@@ -108,7 +108,7 @@ class IndustrySectionEditorTest extends TestCase
         $added = $industry->sections()->create([
             'section_type' => 'rich_text',
             'content' => ['eyebrow' => 'Old', 'heading' => 'Old Heading', 'body' => 'Old body'],
-            'sort_order' => 8,
+            'view_order' => 8,
             'is_active' => true,
         ]);
         $industry->update(['section_order' => array_merge(
@@ -180,7 +180,7 @@ class IndustrySectionEditorTest extends TestCase
 
         $store = $this->actingAs($admin)->post(route('admin.industries.sections.store', $industry), [
             'section_type' => 'custom',
-            'sort_order' => 8,
+            'view_order' => 8,
             'content' => [
                 'html' => '<section class="custom-ind"><h2>Fleet Telemetry</h2></section>',
                 'css' => '.custom-ind { padding: 20px; }',
@@ -221,7 +221,7 @@ class IndustrySectionEditorTest extends TestCase
 
         $store = $this->actingAs($admin)->post(route('admin.industries.sections.store', $industry), [
             'section_type' => 'seo_audit',
-            'sort_order' => 8,
+            'view_order' => 8,
             'content' => [
                 'kicker' => 'Retail Opportunity Audit',
                 'title' => 'Where Commerce Teams Win',

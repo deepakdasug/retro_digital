@@ -20,7 +20,7 @@ class IndustrySectionsTest extends TestCase
             'name' => 'Healthcare',
             'slug' => 'healthcare',
             'is_published' => true,
-            'sort_order' => 1,
+            'view_order' => 1,
         ]);
 
         $this->get(route('admin.industries.editor', $industry))
@@ -37,7 +37,7 @@ class IndustrySectionsTest extends TestCase
 
         $this->post(route('admin.industries.sections.store', $industry), [
             'section_type' => 'rich_text',
-            'sort_order' => 1,
+            'view_order' => 1,
             'content' => [
                 'eyebrow' => 'Industry insight',
                 'heading' => 'Technology for healthcare teams',
@@ -68,19 +68,19 @@ class IndustrySectionsTest extends TestCase
             'name' => 'Healthcare',
             'slug' => 'healthcare',
             'is_published' => true,
-            'sort_order' => 1,
+            'view_order' => 1,
         ]);
 
         $first = $industry->sections()->create([
             'section_type' => 'rich_text',
             'content' => ['heading' => 'First section', 'body' => 'Original copy'],
-            'sort_order' => 1,
+            'view_order' => 1,
             'is_active' => true,
         ]);
         $second = $industry->sections()->create([
             'section_type' => 'rich_text',
             'content' => ['heading' => 'Second section', 'body' => 'More copy'],
-            'sort_order' => 2,
+            'view_order' => 2,
             'is_active' => true,
         ]);
 
@@ -92,10 +92,10 @@ class IndustrySectionsTest extends TestCase
         $this->from(route('admin.industries.editor', $industry))
             ->put(route('admin.industries.sections.update', [$industry, $first]), [
                 'editing_section_id' => $first->id,
-                'sort_order' => 0,
+                'view_order' => 0,
                 'content' => ['heading' => 'Keep this text after validation'],
             ])
-            ->assertSessionHasErrors('sort_order');
+            ->assertSessionHasErrors('view_order');
 
         $this->get(route('admin.industries.editor', $industry))
             ->assertOk()
@@ -104,7 +104,7 @@ class IndustrySectionsTest extends TestCase
 
         $this->put(route('admin.industries.sections.update', [$industry, $first]), [
             'editing_section_id' => $first->id,
-            'sort_order' => 2,
+            'view_order' => 2,
             'is_active' => '0',
             'content' => [
                 'eyebrow' => '',
@@ -115,12 +115,12 @@ class IndustrySectionsTest extends TestCase
 
         $this->assertDatabaseHas('industry_sections', [
             'id' => $first->id,
-            'sort_order' => 2,
+            'view_order' => 2,
             'is_active' => false,
         ]);
         $this->assertDatabaseHas('industry_sections', [
             'id' => $second->id,
-            'sort_order' => 1,
+            'view_order' => 1,
         ]);
         $this->assertSame('Updated healthcare section', $first->fresh()->content['heading']);
 

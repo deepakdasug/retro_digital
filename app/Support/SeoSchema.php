@@ -56,11 +56,14 @@ class SeoSchema
         $questions = [];
 
         foreach ($sections as $section) {
-            if (! in_array($section->section_type ?? '', ['seo_faq', 'faq'], true)) {
+            if (! in_array($section->section_type ?? '', ['seo_faq', 'faq', 'home_faq'], true)) {
                 continue;
             }
 
             $items = is_array($section->content['items'] ?? null) ? $section->content['items'] : [];
+            if (request()->route() && ! request()->is('admin/*')) {
+                $items = PageContent::faqItems();
+            }
             foreach ($items as $item) {
                 if (! is_array($item)) {
                     continue;
@@ -84,7 +87,7 @@ class SeoSchema
             }
         }
 
-        return $questions;
+        return collect($questions)->unique('name')->values()->all();
     }
 
     /**
@@ -214,7 +217,7 @@ class SeoSchema
 
         $sectionFaqQuestions = static::faqQuestionsFromSections($industry->sections->where('is_active', true));
 
-        $allFaqQuestions = array_merge($faqQuestions, $sectionFaqQuestions);
+        $allFaqQuestions = collect(array_merge($faqQuestions, $sectionFaqQuestions))->unique('name')->values()->all();
         if ($allFaqQuestions !== []) {
             $schemas[] = [
                 '@context' => 'https://schema.org',

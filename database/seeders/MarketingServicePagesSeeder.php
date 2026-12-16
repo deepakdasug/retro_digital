@@ -31,11 +31,11 @@ class MarketingServicePagesSeeder extends Seeder
 
     private function writeSections(Service $service, array $sections): void
     {
-        foreach ($sections as $sortOrder => [$type, $content]) {
+        foreach ($sections as $viewOrder => [$type, $content]) {
             $service->sections()->create([
                 'section_type' => $type,
                 'content' => $content,
-                'sort_order' => $sortOrder,
+                'view_order' => $viewOrder,
                 'is_active' => true,
             ]);
         }

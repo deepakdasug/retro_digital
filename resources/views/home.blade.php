@@ -1432,13 +1432,13 @@
   ========================================================================= --}}
   @php
     try {
-      $recentPosts = \App\Models\BlogPost::where('is_published', true)->latest('published_at')->take(3)->get();
+      $recentPosts = \App\Support\PageContent::posts();
     } catch (\Throwable $e) {
       $recentPosts = collect();
     }
   @endphp
 
-  @if($recentPosts->isNotEmpty())
+  @if($recentPosts->count() >= \App\Support\PageContent::MIN_POSTS)
     @php
       $blogImageFallbacks = [
         asset('assets/images/it-asset-management.jpg'),
@@ -1503,6 +1503,7 @@
   {{-- =========================================================================
   10. FREQUENTLY ASKED QUESTIONS (Split Support Canvas)
   ========================================================================= --}}
+  @if(\App\Support\PageContent::faqs()->isNotEmpty())
   <section class="faq-section-home" id="faqs">
     <div class="bento-container">
       <div class="faq-split-layout">
@@ -1545,97 +1546,26 @@
 
         {{-- Right Accordion Stack --}}
         <div class="faq-accordion-group">
+          @foreach(\App\Support\PageContent::faqs() as $faq)
           <details class="faq-acc-item" name="homepage-faqs">
             <summary class="faq-acc-summary">
               <div class="faq-acc-meta">
-                <span class="faq-category-tag">SERVICES SCOPE</span>
-                <h3 class="faq-acc-q">What IT services does your company provide?</h3>
+                @if($faq->category)<span class="faq-category-tag">{{ $faq->category }}</span>@endif
+                <h3 class="faq-acc-q">{{ $faq->question }}</h3>
               </div>
               <span class="faq-acc-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
             </summary>
             <div class="faq-acc-content">
-              <p>Retrotech provides 360° IT and digital solutions including custom Website Development, Mobile App
-                Development, Enterprise Software, SaaS Products, SEO, Paid Marketing, and WhatsApp Marketing Automation.
-              </p>
+              <p>{!! nl2br(e($faq->answer)) !!}</p>
             </div>
           </details>
 
-          <details class="faq-acc-item" name="homepage-faqs">
-            <summary class="faq-acc-summary">
-              <div class="faq-acc-meta">
-                <span class="faq-category-tag">TAILORED SOLUTIONS</span>
-                <h3 class="faq-acc-q">Do you provide customized solutions for businesses?</h3>
-              </div>
-              <span class="faq-acc-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-            </summary>
-            <div class="faq-acc-content">
-              <p>Yes. We create customized websites, applications, and digital platforms that match your unique business
-                workflows, branding guidelines, and long-term scaling objectives.</p>
-            </div>
-          </details>
-
-          <details class="faq-acc-item" name="homepage-faqs">
-            <summary class="faq-acc-summary">
-              <div class="faq-acc-meta">
-                <span class="faq-category-tag">TIMELINE &amp; SPRINT</span>
-                <h3 class="faq-acc-q">How long does it take to complete an IT project?</h3>
-              </div>
-              <span class="faq-acc-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-            </summary>
-            <div class="faq-acc-content">
-              <p>Project timelines depend on the scope and complexity. Standard business websites typically launch in 2 to
-                4 weeks, while custom web applications, mobile apps, or enterprise SaaS platforms follow agile sprint
-                milestones ranging from 6 to 12 weeks.</p>
-            </div>
-          </details>
-
-          <details class="faq-acc-item" name="homepage-faqs">
-            <summary class="faq-acc-summary">
-              <div class="faq-acc-meta">
-                <span class="faq-category-tag">POST-LAUNCH SLA</span>
-                <h3 class="faq-acc-q">Do you provide support after the project is completed?</h3>
-              </div>
-              <span class="faq-acc-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-            </summary>
-            <div class="faq-acc-content">
-              <p>Yes, we provide dedicated post-launch support, ongoing maintenance, performance optimization, security
-                monitoring, and scaling assistance so your digital product continues to run smoothly.</p>
-            </div>
-          </details>
-
-          <details class="faq-acc-item" name="homepage-faqs">
-            <summary class="faq-acc-summary">
-              <div class="faq-acc-meta">
-                <span class="faq-category-tag">IP &amp; SECURITY</span>
-                <h3 class="faq-acc-q">Who owns the source code and intellectual property?</h3>
-              </div>
-              <span class="faq-acc-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-            </summary>
-            <div class="faq-acc-content">
-              <p>You retain 100% full intellectual property (IP) and source code ownership upon project completion and
-                milestone handover. We provide clean Git repositories, complete documentation, and zero proprietary
-                lock-in.</p>
-            </div>
-          </details>
-
-          <details class="faq-acc-item" name="homepage-faqs">
-            <summary class="faq-acc-summary">
-              <div class="faq-acc-meta">
-                <span class="faq-category-tag">TECH STACK</span>
-                <h3 class="faq-acc-q">What technologies and frameworks do you specialize in?</h3>
-              </div>
-              <span class="faq-acc-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-            </summary>
-            <div class="faq-acc-content">
-              <p>We work with modern, high-performance tech stacks: Laravel 11, React 19, Vue.js, Node.js, Python,
-                Flutter, React Native, Swift, Redis, PostgreSQL, MySQL, Docker, and AWS / Cloudflare edge infrastructure.
-              </p>
-            </div>
-          </details>
+          @endforeach
         </div>
       </div>
     </div>
   </section>
+  @endif
 
 
 @endsection

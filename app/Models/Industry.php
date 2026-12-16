@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Industry extends Model
 {
-    use HasFactory;
+    use HasFactory, Concerns\RegistersSlugs;
 
     public function getRouteKeyName(): string
     {
@@ -87,7 +87,7 @@ class Industry extends Model
         'og_image',
         'schema_markup',
         'is_published',
-        'sort_order',
+        'view_order',
     ];
 
     protected $casts = [
@@ -96,7 +96,7 @@ class Industry extends Model
         'faqs' => 'array',
         'section_order' => 'array',
         'is_published' => 'boolean',
-        'sort_order' => 'integer',
+        'view_order' => 'integer',
     ];
 
     public function seoDescription(): string
@@ -110,7 +110,7 @@ class Industry extends Model
 
     public function sections(): HasMany
     {
-        return $this->hasMany(IndustrySection::class)->orderBy('sort_order')->orderBy('id');
+        return $this->hasMany(IndustrySection::class)->orderBy('view_order')->orderBy('id');
     }
 
     /**
@@ -151,7 +151,7 @@ class Industry extends Model
 
     public function scopeOrdered(Builder $query): Builder
     {
-        return $query->orderBy('sort_order')->orderBy('name');
+        return $query->orderBy('view_order')->orderBy('name');
     }
 
     /**

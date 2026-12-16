@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Faq;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class FaqAdminTest extends TestCase
@@ -16,6 +17,12 @@ class FaqAdminTest extends TestCase
         return User::factory()->create(['is_admin' => true]);
     }
 
+    public function test_faq_database_does_not_contain_seo_columns(): void
+    {
+        $this->assertFalse(Schema::hasColumn('faqs', 'meta_title'));
+        $this->assertFalse(Schema::hasColumn('faqs', 'meta_description'));
+    }
+
     public function test_admin_can_manage_faqs(): void
     {
         $admin = $this->createAdminUser();
@@ -23,7 +30,7 @@ class FaqAdminTest extends TestCase
             'question' => 'How does delivery work?',
             'answer' => 'We arrange delivery with you.',
             'category' => 'Orders',
-            'sort_order' => 1,
+            'view_order' => 1,
             'is_published' => true,
         ]);
 
@@ -35,7 +42,9 @@ class FaqAdminTest extends TestCase
 
         $this->get(route('admin.faqs.create'))
             ->assertOk()
-            ->assertSee('Save FAQ');
+            ->assertSee('Save FAQ')
+            ->assertDontSee('SEO title')
+            ->assertDontSee('SEO description');
         $this->get(route('admin.faqs.edit', $faq))
             ->assertOk()
             ->assertSee('How does delivery work?');
@@ -44,7 +53,7 @@ class FaqAdminTest extends TestCase
             'question' => 'Can I change my order?',
             'answer' => 'Contact us to update your order.',
             'category' => 'Orders',
-            'sort_order' => 3,
+            'view_order' => 3,
             'is_published' => 1,
         ])->assertRedirect(route('admin.faqs.index'));
 
@@ -58,14 +67,14 @@ class FaqAdminTest extends TestCase
             'question' => 'How are orders delivered?',
             'answer' => 'We coordinate delivery with you.',
             'category' => 'Orders',
-            'sort_order' => 2,
+            'view_order' => 2,
             'is_published' => 1,
         ])->assertRedirect(route('admin.faqs.index'));
 
         $this->assertDatabaseHas('faqs', [
             'id' => $faq->id,
             'question' => 'How are orders delivered?',
-            'sort_order' => 2,
+            'view_order' => 2,
             'is_published' => true,
             'updated_by' => $admin->id,
         ]);
@@ -96,17 +105,19 @@ class FaqAdminTest extends TestCase
     {
         $published = Faq::create([
             'question' => 'What is the dynamic database question?',
+            'render_page_slug' => 'faqs',
             'answer' => 'This answer comes straight from the MySQL database.',
             'category' => 'Database Testing',
-            'sort_order' => 1,
+            'view_order' => 1,
             'is_published' => true,
         ]);
 
         $draft = Faq::create([
             'question' => 'Hidden draft question?',
+            'render_page_slug' => 'faqs',
             'answer' => 'This should not appear publicly.',
             'category' => 'Database Testing',
-            'sort_order' => 2,
+            'view_order' => 2,
             'is_published' => false,
         ]);
 

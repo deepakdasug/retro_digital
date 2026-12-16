@@ -92,7 +92,7 @@ class ServicePageController extends Controller
                 'name' => $validated['title'],
                 'slug' => $validated['slug'],
                 'icon' => 'fa-solid fa-industry',
-                'sort_order' => (Industry::max('sort_order') ?? 0) + 1,
+                'view_order' => (Industry::max('view_order') ?? 0) + 1,
                 'is_published' => true,
                 'meta_title' => $validated['meta_title'] ?? null,
                 'meta_description' => $validated['meta_description'] ?? null,
@@ -151,7 +151,7 @@ class ServicePageController extends Controller
     public function editor(Service $service)
     {
         $service->load(['sections' => fn ($query) => $query
-            ->forPageLayout($service->page_section)->orderBy('sort_order')->orderBy('id')]);
+            ->forPageLayout($service->page_section)->orderBy('view_order')->orderBy('id')]);
         $templates = $this->layoutTemplates($service);
         $sectionLabels = self::PAGE_SECTIONS;
 
@@ -165,7 +165,7 @@ class ServicePageController extends Controller
         $templates = $this->layoutTemplates($service);
         $validated = $request->validate([
             'section_type' => 'required|string|in:' . implode(',', array_keys($templates)),
-            'sort_order' => 'required|integer|min:1|max:' . ($service->sections()->forPageLayout($service->page_section)->count() + 1),
+            'view_order' => 'required|integer|min:1|max:' . ($service->sections()->forPageLayout($service->page_section)->count() + 1),
             'content' => 'nullable|array',
         ]);
 
@@ -173,17 +173,17 @@ class ServicePageController extends Controller
             $content = $this->customSectionContent($request, 'content');
 
             DB::transaction(function () use ($service, $validated, $content): void {
-                $orderedSections = $service->sections()->forPageLayout($service->page_section)->orderBy('sort_order')->orderBy('id')->get()->all();
+                $orderedSections = $service->sections()->forPageLayout($service->page_section)->orderBy('view_order')->orderBy('id')->get()->all();
                 $newSection = $service->sections()->create([
                     'section_type' => 'custom',
                     'content' => $content,
-                    'sort_order' => count($orderedSections) + 1,
+                    'view_order' => count($orderedSections) + 1,
                     'is_active' => true,
                 ]);
 
-                array_splice($orderedSections, $validated['sort_order'] - 1, 0, [$newSection]);
+                array_splice($orderedSections, $validated['view_order'] - 1, 0, [$newSection]);
                 foreach ($orderedSections as $index => $section) {
-                    $section->update(['sort_order' => $index + 1]);
+                    $section->update(['view_order' => $index + 1]);
                 }
             });
 
@@ -253,21 +253,21 @@ class ServicePageController extends Controller
         }
 
         DB::transaction(function () use ($service, $validated, $content): void {
-            $orderedSections = $service->sections()->forPageLayout($service->page_section)->orderBy('sort_order')->orderBy('id')->get()->all();
+            $orderedSections = $service->sections()->forPageLayout($service->page_section)->orderBy('view_order')->orderBy('id')->get()->all();
             $newSection = $service->sections()->create([
                 'section_type' => $validated['section_type'],
                 'content' => $content,
-                'sort_order' => count($orderedSections) + 1,
+                'view_order' => count($orderedSections) + 1,
                 'is_active' => true,
             ]);
 
-            array_splice($orderedSections, $validated['sort_order'] - 1, 0, [$newSection]);
+            array_splice($orderedSections, $validated['view_order'] - 1, 0, [$newSection]);
             foreach ($orderedSections as $index => $section) {
-                $section->update(['sort_order' => $index + 1]);
+                $section->update(['view_order' => $index + 1]);
             }
         });
 
-        return redirect()->route('admin.webpages.editor', $service)->with('success', 'Section added at position ' . $validated['sort_order'] . '.');
+        return redirect()->route('admin.webpages.editor', $service)->with('success', 'Section added at position ' . $validated['view_order'] . '.');
     }
 
     public function previewSection(Request $request, Service $service, string $type)
@@ -325,11 +325,11 @@ class ServicePageController extends Controller
                 $rightPosition = $orderLookup[$right->id] ?? PHP_INT_MAX;
 
                 return ($leftPosition <=> $rightPosition)
-                    ?: ($left->sort_order <=> $right->sort_order)
+                    ?: ($left->view_order <=> $right->view_order)
                     ?: ($left->id <=> $right->id);
             });
             foreach ($remainingSections as $index => $item) {
-                $item->update(['sort_order' => $index + 1]);
+                $item->update(['view_order' => $index + 1]);
             }
             if ($request->has('schema_markup')) {
                 $service->schema_markup = $request->input('schema_markup');
@@ -413,8 +413,8 @@ class ServicePageController extends Controller
     {
         abort_unless((int) $section->service_id === (int) $service->id, 404);
         $section->delete();
-        $service->sections()->orderBy('sort_order')->orderBy('id')->get()
-            ->each(fn (ServiceSection $item, int $index) => $item->update(['sort_order' => $index + 1]));
+        $service->sections()->orderBy('view_order')->orderBy('id')->get()
+            ->each(fn (ServiceSection $item, int $index) => $item->update(['view_order' => $index + 1]));
 
         return redirect()->route('admin.webpages.editor', $service)->with('success', 'Section removed.');
     }

@@ -12,8 +12,7 @@ class BlogController extends Controller
      */
     public function index(Request $request)
     {
-        $query = BlogPost::query()
-            ->where('is_published', true);
+        $query = \App\Support\PageContent::postsQuery();
 
         // Optional search filter
         if ($request->filled('q')) {
@@ -31,7 +30,7 @@ class BlogController extends Controller
             $query->where('category', $request->input('category'));
         }
 
-        $allPosts = $query->latest('published_at')
+        $allPosts = $query->orderBy('view_order')->latest('published_at')
             ->orderBy('id', 'desc')
             ->get();
 
@@ -93,28 +92,19 @@ class BlogController extends Controller
             }
         }
 
-        $post = BlogPost::with('faqs')
+        $post = BlogPost::query()
             ->where('slug', $slug)
             ->where('is_published', true)
             ->firstOrFail();
 
-        // Related posts in same category or latest
-        $relatedPosts = BlogPost::where('is_published', true)
+        $post->setRelation('faqs', \App\Support\PageContent::faqs());
+
+        $relatedPosts = \App\Support\PageContent::postsQuery()
             ->where('id', '!=', $post->id)
-            ->when($post->category, function ($q) use ($post) {
-                $q->where('category', $post->category);
-            })
+            ->orderBy('view_order')
             ->latest('published_at')
             ->take(3)
             ->get();
-
-        if ($relatedPosts->isEmpty()) {
-            $relatedPosts = BlogPost::where('is_published', true)
-                ->where('id', '!=', $post->id)
-                ->latest('published_at')
-                ->take(3)
-                ->get();
-        }
 
         return view('blog.show', [
             'post' => $post,
@@ -122,4 +112,3 @@ class BlogController extends Controller
         ]);
     }
 }
-

@@ -27,7 +27,7 @@
             <div class="service-add-section-control-row service-add-section-bottom-row">
                 <div class="service-add-section-order">
                     <label for="new-section-order">Insert at position</label>
-                    <input id="new-section-order" type="number" name="sort_order" min="1" max="{{ $newSectionPosition }}" value="{{ old('sort_order', $newSectionPosition) }}" required>
+                    <input id="new-section-order" type="number" name="view_order" min="1" max="{{ $newSectionPosition }}" value="{{ old('view_order', $newSectionPosition) }}" required>
                     <small>Choose 1–{{ $newSectionPosition }}. Existing sections shift down.</small>
                 </div>
                 <div class="service-add-section-actions">
