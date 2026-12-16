@@ -20,20 +20,19 @@ class DashboardController extends Controller
     {
         $this->authorizeAdmin();
 
-        $contacts = Contact::latest()->get();
-        $blogs = BlogPost::latest()->get();
         $contactRecords = Contact::latest()->orderByDesc('id')
             ->paginate(10, ['*'], 'contacts_page')->appends(['tab' => 'contacts']);
-
+        $blogRecords = BlogPost::latest()->orderByDesc('id')
+            ->paginate(10, [
+                'id', 'title', 'slug', 'category', 'tags', 'author_name', 'author_designation',
+                'excerpt', 'image_path', 'is_published', 'published_at', 'updated_at', 'reading_time', 'comment_status',
+            ], 'blogs_page')->appends(['tab' => 'blogs']);
         $contactsCount = $contactRecords->total();
         $blogsCount = $blogRecords->total();
-        
-        $blogRecords = BlogPost::latest()->orderByDesc('id')
-            ->paginate(10, ['*'], 'blogs_page')->appends(['tab' => 'blogs']);
         $testimonials = Testimonial::latest()->orderByDesc('id')
             ->paginate(10, ['*'], 'testimonials_page')->appends(['tab' => 'testimonials']);
-        $faqsCount = Faq::count();
-        $faqs = Faq::ordered()->orderBy('id')->paginate(10, ['*'], 'faqs_page')->appends(['tab' => 'faqs']);
+        $faqs = Faq::ordered()->paginate(10, ['*'], 'faqs_page')->appends(['tab' => 'faqs']);
+        $faqsCount = $faqs->total();
         $testimonialsCount = $testimonials->total();
         $averageRating = number_format((float) Testimonial::avg('rating'), 1);
         $fiveStarCount = Testimonial::where('rating', '>=', 5)->count();
@@ -79,68 +78,86 @@ class DashboardController extends Controller
             ->paginate(10, ['*'], 'industries_page')
             ->appends(['tab' => 'webpage', 'record' => 'industries', 'webpage_search' => $webpageSearch]);
 
-
-        $contactsThisMonth = Contact::where('created_at', '>=', now()->startOfMonth())->count();
-        $contactsThisWeek = Contact::where('created_at', '>=', now()->startOfWeek())->count();
-        $publishedBlogs = $blogs->where('is_published', true)->count();
-        $draftBlogs = $blogs->count() - $publishedBlogs;
-        $contactServices = $contacts->groupBy(fn ($contact) => $contact->service ?: 'General enquiry')
-            ->map->count()->sortDesc();
-        $contactSources = $contacts->groupBy(fn ($contact) => $contact->referral_source ?: 'Not specified')
-            ->map->count()->sortDesc();
-        $companyEnquiries = $contacts->filter(fn ($contact) => filled($contact->company_name))->count();
-        $enquiriesWithWebsite = $contacts->filter(fn ($contact) => filled($contact->website_url))->count();
-        $enquiriesWithMessage = $contacts->filter(fn ($contact) => filled($contact->message))->count();
-        $enquiriesWithoutCompany = $contacts->count() - $companyEnquiries;
-        $blogsThisMonth = $blogs->filter(fn ($blog) => $blog->created_at?->gte(now()->startOfMonth()))->count();
-        $latestContact = $contacts->first();
-        $latestBlog = $blogs->first();
-        $blogAuthors = $blogs->groupBy(fn ($blog) => $blog->author_name ?: 'Unknown author')->map->count()->sortDesc();
-        $blogContentCount = $blogs->filter(fn ($blog) => filled(strip_tags($blog->content_html)))->count();
-        $blogsWithoutImage = $blogs->filter(fn ($blog) => blank($blog->image_path))->count();
-        $blogsWithoutBody = $blogs->count() - $blogContentCount;
-        $averageArticleWords = $blogs->count()
-            ? (int) round($blogs->sum(fn ($blog) => str_word_count(strip_tags($blog->content_html))) / $blogs->count())
-            : 0;
-        $blogsUpdatedThisWeek = $blogs->filter(fn ($blog) => $blog->updated_at?->gte(now()->startOfWeek()))->count();
-        $recentActivityCount = $contactsThisWeek + $blogsUpdatedThisWeek;
-        $recentContacts = $contacts->take(8);
-        $recentBlogs = $blogs->take(8);
+        $today = now()->startOfDay();
+        $month = $today->copy()->startOfMonth();
+        $week = $today->copy()->startOfWeek();
+        $contactStats = Contact::query()->selectRaw("
+            COUNT(CASE WHEN created_at >= ? THEN 1 END) AS this_month,
+            COUNT(CASE WHEN created_at >= ? THEN 1 END) AS this_week,
+            COUNT(NULLIF(TRIM(company_name), '')) AS companies,
+            COUNT(NULLIF(TRIM(website_url), '')) AS websites,
+            COUNT(NULLIF(TRIM(message), '')) AS messages
+        ", [$month, $week])->first();
+        $contactsThisMonth = (int) $contactStats->this_month;
+        $contactsThisWeek = (int) $contactStats->this_week;
+        $companyEnquiries = (int) $contactStats->companies;
+        $enquiriesWithWebsite = (int) $contactStats->websites;
+        $enquiriesWithMessage = (int) $contactStats->messages;
+        $enquiriesWithoutCompany = $contactsCount - $companyEnquiries;
+        $contactServices = Contact::query()
+            ->selectRaw("COALESCE(NULLIF(service, ''), 'General enquiry') AS label, COUNT(*) AS total")
+            ->groupBy('label')->orderByDesc('total')->pluck('total', 'label');
+        $contactSources = Contact::query()
+            ->selectRaw("COALESCE(NULLIF(referral_source, ''), 'Not specified') AS label, COUNT(*) AS total")
+            ->groupBy('label')->orderByDesc('total')->pluck('total', 'label');
         $serviceCategoryCount = $contactServices->count();
-        $publicationRate = $blogs->count() ? round($publishedBlogs / $blogs->count() * 100) : 0;
-        $dailyChart = function (int $days) use ($contacts, $blogs): array {
-            $points = collect(range($days - 1, 0))->map(function (int $daysAgo) use ($contacts, $blogs): array {
-                $date = now()->subDays($daysAgo);
-                $key = $date->toDateString();
 
-                return [
-                    'label' => $date->format('M j'),
-                    'contacts' => $contacts->filter(fn ($contact) => $contact->created_at?->toDateString() === $key)->count(),
-                    'blogs' => $blogs->filter(fn ($blog) => $blog->created_at?->toDateString() === $key)->count(),
-                ];
-            });
+        $blogStats = BlogPost::query()->selectRaw("
+            COUNT(CASE WHEN is_published = 1 THEN 1 END) AS published,
+            COUNT(CASE WHEN created_at >= ? THEN 1 END) AS this_month,
+            COUNT(CASE WHEN updated_at >= ? THEN 1 END) AS this_week,
+            COUNT(*) - COUNT(NULLIF(TRIM(image_path), '')) AS missing_images
+        ", [$month, $week])->first();
+        $publishedBlogs = (int) $blogStats->published;
+        $draftBlogs = $blogsCount - $publishedBlogs;
+        $blogsThisMonth = (int) $blogStats->this_month;
+        $blogsUpdatedThisWeek = (int) $blogStats->this_week;
+        $blogsWithoutImage = (int) $blogStats->missing_images;
+        $blogAuthors = BlogPost::query()
+            ->selectRaw("COALESCE(NULLIF(author_name, ''), 'Unknown author') AS label, COUNT(*) AS total")
+            ->groupBy('label')->orderByDesc('total')->pluck('total', 'label');
+        $blogContentCount = BlogPost::formattedContentCount();
+        $publicationRate = $blogsCount ? round($publishedBlogs / $blogsCount * 100) : 0;
+        $recentActivityCount = $contactsThisWeek + $blogsUpdatedThisWeek;
 
-            return ['labels' => $points->pluck('label')->all(), 'contacts' => $points->pluck('contacts')->all(), 'blogs' => $points->pluck('blogs')->all()];
-        };
-        $monthlyPoints = collect(range(5, 0))->map(function (int $monthsAgo) use ($contacts, $blogs): array {
-            $month = now()->startOfMonth()->subMonths($monthsAgo);
-            $key = $month->format('Y-m');
+        // The overview must always show the latest items, even on page 2 of a tab.
+        $recentContacts = $contactRecords->onFirstPage()
+            ? $contactRecords->getCollection()->take(5)
+            : Contact::latest()->orderByDesc('id')->limit(5)->get(['name', 'email', 'service', 'created_at']);
+        $latestContact = $recentContacts->first();
+        $latestBlog = $blogRecords->onFirstPage()
+            ? $blogRecords->first()
+            : BlogPost::latest()->orderByDesc('id')->first(['title', 'updated_at', 'is_published']);
+        $overviewDrafts = BlogPost::where('is_published', false)->latest()->orderByDesc('id')
+            ->limit(4)->get(['id', 'slug', 'title', 'updated_at']);
 
+        // Two bounded daily series feed all three charts, including zero-activity dates.
+        $start = $month->copy()->subMonths(5);
+        $dailyTotals = static fn ($query) => $query->where('created_at', '>=', $start)
+            ->selectRaw('DATE(created_at) AS activity_date, COUNT(*) AS total')
+            ->groupBy('activity_date')->pluck('total', 'activity_date');
+        $contactsByDay = $dailyTotals(Contact::query());
+        $blogsByDay = $dailyTotals(BlogPost::query());
+        $byMonth = static fn ($days) => $days->groupBy(fn ($count, $date) => substr($date, 0, 7))->map->sum();
+        $chart = static function ($dates, $contacts, $blogs, $key, $label): array {
             return [
-                'label' => $month->format('M Y'),
-                'contacts' => $contacts->filter(fn ($contact) => $contact->created_at?->format('Y-m') === $key)->count(),
-                'blogs' => $blogs->filter(fn ($blog) => $blog->created_at?->format('Y-m') === $key)->count(),
+                'labels' => $dates->map(fn ($date) => $date->format($label))->all(),
+                'contacts' => $dates->map(fn ($date) => (int) $contacts->get($date->format($key), 0))->all(),
+                'blogs' => $dates->map(fn ($date) => (int) $blogs->get($date->format($key), 0))->all(),
             ];
-        });
+        };
+        $days = collect(range(29, 0))->map(fn ($offset) => $today->copy()->subDays($offset));
+        $months = collect(range(5, 0))->map(fn ($offset) => $month->copy()->subMonths($offset));
         $overviewChartData = [
-            '7d' => $dailyChart(7),
-            '30d' => $dailyChart(30),
-            '6m' => ['labels' => $monthlyPoints->pluck('label')->all(), 'contacts' => $monthlyPoints->pluck('contacts')->all(), 'blogs' => $monthlyPoints->pluck('blogs')->all()],
+            '7d' => $chart($days->slice(-7)->values(), $contactsByDay, $blogsByDay, 'Y-m-d', 'M j'),
+            '30d' => $chart($days, $contactsByDay, $blogsByDay, 'Y-m-d', 'M j'),
+            '6m' => $chart($months, $byMonth($contactsByDay), $byMonth($blogsByDay), 'Y-m', 'M Y'),
         ];
 
         return view('admin.dashboard', compact(
-            'contacts',
-            'blogs',
+            'contactsCount',
+            'blogsCount',
+            'overviewDrafts',
             'contactRecords',
             'blogRecords',
             'contactsThisMonth',
@@ -157,12 +174,9 @@ class DashboardController extends Controller
             'blogAuthors',
             'blogContentCount',
             'blogsWithoutImage',
-            'blogsWithoutBody',
-            'averageArticleWords',
             'blogsUpdatedThisWeek',
             'recentActivityCount',
             'recentContacts',
-            'recentBlogs',
             'serviceCategoryCount',
             'publicationRate',
             'overviewChartData',

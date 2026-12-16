@@ -10,7 +10,8 @@ class IndustryController extends Controller
     {
         $dbIndustries = Industry::published()
             ->ordered()
-            ->get()
+            ->get(['slug', 'name', 'features', 'icon', 'hero_title', 'hero_image',
+                'short_description', 'hero_description'])
             ->keyBy('slug');
 
         $catalog = collect($this->industryCatalog())->map(function (array $item, int $idx) use ($dbIndustries) {

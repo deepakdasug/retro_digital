@@ -1108,7 +1108,7 @@ $blogSchema = [
               <span class="badge-spotlight-featured"><i class="fa-solid fa-star"></i> Featured</span>
             </div>
             <a href="{{ route('blog.show', $featuredPost->slug) }}" style="display: block; width: 100%; height: 100%;">
-              <img src="{{ $featuredPost->image_url }}" alt="{{ $featuredPost->title }}" class="spotlight-image">
+              <img src="{{ $featuredPost->image_url }}" alt="{{ $featuredPost->title }}" class="spotlight-image" fetchpriority="high" decoding="async">
             </a>
           </div>
 

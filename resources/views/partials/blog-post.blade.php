@@ -41,7 +41,7 @@
       : 'center';
   @endphp
   @if($post->image_path && $post->image_url)
-    <img src="{{ $post->image_url }}" alt="{{ $post->title }}" class="blog-post-featured-image blog-post-featured-image--width-{{ $featuredImageWidthClass }} blog-post-featured-image--align-{{ $featuredImageAlignment }}">
+    <img src="{{ $post->image_url }}" alt="{{ $post->title }}" fetchpriority="high" decoding="async" class="blog-post-featured-image blog-post-featured-image--width-{{ $featuredImageWidthClass }} blog-post-featured-image--align-{{ $featuredImageAlignment }}">
   @endif
 
   <div class="blog-post-content ck-content">{!! $post->content_html !!}</div>

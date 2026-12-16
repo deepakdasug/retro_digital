@@ -38,12 +38,16 @@ class PageContent
 
     public static function faqs(): Collection
     {
-        return self::remember('faqs', fn () => self::faqsQuery()->get());
+        return self::remember('faqs', fn () => self::faqsQuery()
+            ->get(['id', 'question', 'answer', 'category', 'subcategory', 'is_featured', 'view_order']));
     }
 
     public static function posts(): Collection
     {
-        return self::remember('posts', fn () => self::postsQuery()->orderBy('view_order')->latest('published_at')->orderByDesc('id')->limit(3)->get());
+        return self::remember('posts', fn () => self::postsQuery()
+            ->select(['id', 'title', 'slug', 'excerpt', 'image_path', 'category', 'published_at', 'reading_time'])
+            ->selectRaw("CASE WHEN COALESCE(excerpt, '') = '' THEN content_blocks END AS content_blocks")
+            ->orderBy('view_order')->latest('published_at')->orderByDesc('id')->limit(3)->get());
     }
 
     private static function remember(string $type, callable $load): Collection

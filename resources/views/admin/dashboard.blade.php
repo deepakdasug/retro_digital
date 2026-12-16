@@ -6,7 +6,7 @@
 @section('admin-content')
     <section id="section-overview" class="admin-overview-section" role="tabpanel" aria-label="Dashboard overview">
     <section class="admin-dashboard-metrics" aria-label="Website overview">
-      <article class="admin-metric-card"><div class="admin-metric-icon is-green"><i class="fa-regular fa-address-card"></i></div><div><span class="admin-metric-label">Total enquiries</span><strong>{{ $contacts->count() }}</strong><small>{{ $contactsThisWeek }} received this week</small></div></article>
+      <article class="admin-metric-card"><div class="admin-metric-icon is-green"><i class="fa-regular fa-address-card"></i></div><div><span class="admin-metric-label">Total enquiries</span><strong>{{ $contactsCount }}</strong><small>{{ $contactsThisWeek }} received this week</small></div></article>
       <article class="admin-metric-card"><div class="admin-metric-icon is-violet"><i class="fa-regular fa-newspaper"></i></div><div><span class="admin-metric-label">Published articles</span><strong>{{ $publishedBlogs }}</strong><small>{{ $blogsThisMonth }} created this month</small></div></article>
       <article class="admin-metric-card"><div class="admin-metric-icon is-orange"><i class="fa-solid fa-star"></i></div><div><span class="admin-metric-label">Testimonials</span><strong>{{ $testimonialsCount }}</strong><small>{{ $averageRating }} avg rating</small></div></article>
     </section>
@@ -14,7 +14,7 @@
     <section class="admin-traffic-panel" aria-label="Interactive contact and blog activity">
       <div class="admin-traffic-heading">
         <div><span class="admin-section-eyebrow">SITE ACTIVITY</span><h2>Enquiries &amp; publishing</h2><p>Explore how contact enquiries and blog publishing change over time.</p></div>
-        <div class="admin-traffic-summary"><span><i></i><b id="chartContactTotal">{{ $contacts->count() }}</b> contacts</span><span><i></i><b id="chartBlogTotal">{{ $blogs->count() }}</b> articles</span></div>
+        <div class="admin-traffic-summary"><span><i></i><b id="chartContactTotal">{{ $contactsCount }}</b> contacts</span><span><i></i><b id="chartBlogTotal">{{ $blogsCount }}</b> articles</span></div>
       </div>
       <div class="admin-traffic-controls" aria-label="Graph options">
         <div class="admin-chart-ranges" role="group" aria-label="Time period">
@@ -40,14 +40,14 @@
         @if($contactServices->isNotEmpty())
           <div class="admin-breakdown-list">
             @foreach($contactServices->take(5) as $service => $count)
-              @php($share = $contacts->count() ? round($count / $contacts->count() * 100) : 0)
+              @php($share = $contactsCount ? round($count / $contactsCount * 100) : 0)
               <div class="admin-breakdown-item"><div><strong>{{ $service }}</strong><span>{{ $count }} {{ \Illuminate\Support\Str::plural('enquiry', $count) }}</span></div><div class="admin-breakdown-track"><span style="width: {{ $share }}%"></span></div></div>
             @endforeach
           </div>
         @else
           <p class="admin-insight-empty">Service interest analysis will appear as enquiries arrive.</p>
         @endif
-        <div class="admin-insight-foot"><span><i class="fa-regular fa-building"></i> {{ $companyEnquiries }} company enquiries</span><span><i class="fa-regular fa-user"></i> {{ $contacts->count() - $companyEnquiries }} individual / unspecified</span></div>
+        <div class="admin-insight-foot"><span><i class="fa-regular fa-building"></i> {{ $companyEnquiries }} company enquiries</span><span><i class="fa-regular fa-user"></i> {{ $contactsCount - $companyEnquiries }} individual / unspecified</span></div>
       </article>
 
       <article class="admin-insight-panel">
@@ -86,7 +86,6 @@
 
       <article class="admin-insight-panel">
         <div class="admin-insight-heading"><div><span class="admin-section-eyebrow">EDITORIAL QUEUE</span><h2>Drafts to review</h2><p>Saved articles that are not published yet.</p></div><span class="admin-insight-icon is-violet"><i class="fa-regular fa-pen-to-square"></i></span></div>
-        @php($overviewDrafts = $blogs->where('is_published', false)->take(4))
         @if($overviewDrafts->isNotEmpty())
           <div class="admin-activity-list">
             @foreach($overviewDrafts as $draft)
@@ -127,7 +126,7 @@
           <div><span>With message</span><strong>{{ $enquiriesWithMessage }}</strong></div>
         </div>
         <div class="admin-breakdown-list">
-          @php($enrichmentRate = $contacts->count() ? round(($enquiriesWithWebsite + $enquiriesWithMessage) / $contacts->count() * 100) : 0)
+          @php($enrichmentRate = $contactsCount ? round(($enquiriesWithWebsite + $enquiriesWithMessage) / $contactsCount * 100) : 0)
           <div class="admin-breakdown-item">
             <div><strong>Enriched enquiries</strong><span>{{ $enquiriesWithWebsite + $enquiriesWithMessage }} · {{ $enrichmentRate }}%</span></div>
             <div class="admin-breakdown-track"><span style="width: {{ $enrichmentRate }}%; background: #398158;"></span></div>
@@ -147,7 +146,7 @@
         <div class="admin-breakdown-list">
           @php($publicationRate)
           <div class="admin-breakdown-item">
-            <div><strong>Publication rate</strong><span>{{ $publishedBlogs }} of {{ $blogs->count() }} · {{ $publicationRate }}%</span></div>
+            <div><strong>Publication rate</strong><span>{{ $publishedBlogs }} of {{ $blogsCount }} · {{ $publicationRate }}%</span></div>
             <div class="admin-breakdown-track"><span style="width: {{ $publicationRate }}%; background: #16a34a;"></span></div>
           </div>
         </div>
@@ -160,7 +159,7 @@
     <section id="section-contacts" class="admin-dashboard-section" role="tabpanel" aria-label="Contact submissions" hidden>
         <div class="admin-section-heading">
           <div><span class="admin-section-eyebrow">INBOX &amp; ENQUIRIES</span><h2>Contact submissions</h2><p>Review website enquiries, customer service interests, and referral sources.</p></div>
-          <span class="admin-section-total"><i class="fa-solid fa-inbox"></i> {{ $contacts->count() }} total submissions</span>
+          <span class="admin-section-total"><i class="fa-solid fa-inbox"></i> {{ $contactsCount }} total submissions</span>
         </div>
 
         <div class="admin-dashboard-metrics admin-insight-metrics" style="margin-bottom: 1.5rem;">
@@ -177,7 +176,7 @@
             <div>
               <span class="admin-metric-label">Website provided</span>
               <strong>{{ $enquiriesWithWebsite }}</strong>
-              <small>Of {{ $contacts->count() }} submissions</small>
+              <small>Of {{ $contactsCount }} submissions</small>
             </div>
           </article>
           <article class="admin-metric-card">
@@ -224,7 +223,7 @@
         <div class="admin-section-heading admin-blog-section-heading">
           <div><span class="admin-section-eyebrow">CONTENT LIBRARY</span><h2>Blog articles</h2><p>Keep your audience informed with useful insights and company updates.</p></div>
           <div style="display:flex;align-items:center;gap:0.75rem;">
-            <span class="admin-section-total"><i class="fa-regular fa-newspaper"></i> {{ $blogs->count() }} total</span>
+            <span class="admin-section-total"><i class="fa-regular fa-newspaper"></i> {{ $blogsCount }} total</span>
             @can('blogs.create')
             <a href="{{ route('admin.blog.create') }}" class="admin-action-button" aria-label="Create article" title="Create article" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Create article</span></a>
             @endcan
@@ -313,7 +312,7 @@
         @if($blogAuthors->isNotEmpty())
           <article class="admin-insight-panel admin-author-panel" style="margin-top: 1.5rem; max-width: 100%;">
             <div class="admin-insight-heading"><div><span class="admin-section-eyebrow">AUTHOR CONTRIBUTIONS</span><h2>Articles by author</h2><p>Counts include drafts and published articles.</p></div><span class="admin-insight-icon is-violet"><i class="fa-solid fa-pen-nib"></i></span></div>
-            <div class="admin-breakdown-list">@foreach($blogAuthors as $author => $count)@php($share = $blogs->count() ? round($count / $blogs->count() * 100) : 0)<div class="admin-breakdown-item"><div><strong>{{ $author }}</strong><span>{{ $count }} {{ \Illuminate\Support\Str::plural('article', $count) }} · {{ $share }}%</span></div><div class="admin-breakdown-track is-violet"><span style="width: {{ $share }}%"></span></div></div>@endforeach</div>
+            <div class="admin-breakdown-list">@foreach($blogAuthors as $author => $count)@php($share = $blogsCount ? round($count / $blogsCount * 100) : 0)<div class="admin-breakdown-item"><div><strong>{{ $author }}</strong><span>{{ $count }} {{ \Illuminate\Support\Str::plural('article', $count) }} · {{ $share }}%</span></div><div class="admin-breakdown-track is-violet"><span style="width: {{ $share }}%"></span></div></div>@endforeach</div>
           </article>
         @endif
     </section>

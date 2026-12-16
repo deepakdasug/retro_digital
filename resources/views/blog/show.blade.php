@@ -77,7 +77,7 @@
 @endsection
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/blog-post.css') }}">
+<link rel="stylesheet" href="{{ \App\Support\SiteAsset::url('css/blog-post.css') }}">
 @if($isAdminPreview ?? false)
 <style>
   .blog-admin-preview-notice { padding: 10px 20px; background: #fff4d6; color: #644b00; text-align: center; }

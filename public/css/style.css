@@ -2056,11 +2056,6 @@ html.mobile-drawer-open {
 .service-card-btn:hover i {
   transform: translateX(4px);
 }
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  align-self: flex-start;
-  position: relative;
-  overflow: hidden;
-}
 
 .service-card-btn::before {
   content: '';

@@ -688,7 +688,7 @@ function initRetrotech() {
   const indNextBtn = document.getElementById('indNextBtn');
   const indNavDots = document.getElementById('indNavDots');
 
-  if (indViewport && indTrack) {
+  function initIndustryCarousel() {
     const originalCards = Array.from(indTrack.querySelectorAll('.industry-card-pro'));
     const totalOriginals = originalCards.length;
 
@@ -700,6 +700,7 @@ function initRetrotech() {
         const cloneBefore = card.cloneNode(true);
         cloneBefore.classList.add('is-clone');
         cloneBefore.setAttribute('aria-hidden', 'true');
+        cloneBefore.tabIndex = -1;
         cloneBefore.removeAttribute('data-anim');
         cloneBefore.classList.add('is-animated');
         indTrack.insertBefore(cloneBefore, firstOriginal);
@@ -710,6 +711,7 @@ function initRetrotech() {
         const cloneAfter = card.cloneNode(true);
         cloneAfter.classList.add('is-clone');
         cloneAfter.setAttribute('aria-hidden', 'true');
+        cloneAfter.tabIndex = -1;
         cloneAfter.removeAttribute('data-anim');
         cloneAfter.classList.add('is-animated');
         indTrack.appendChild(cloneAfter);
@@ -856,6 +858,20 @@ function initRetrotech() {
     }
   }
 
+
+  // Defer the two sets of cloned cards until the carousel approaches the viewport.
+  if (indViewport && indTrack) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        initIndustryCarousel();
+      }, { rootMargin: '800px 0px' });
+      observer.observe(indViewport);
+    } else {
+      initIndustryCarousel();
+    }
+  }
 
   if ('IntersectionObserver' in window) {
     const statsCounterObserver = new IntersectionObserver((entries) => {

@@ -100,7 +100,9 @@
                 <span class="acred-live-badge"><span class="acred-pulse"></span>Certified</span>
               </div>
               <div class="acred-certificate-frame">
-                <img src="{{ asset('assets/images/certificate.webp') }}"
+                <img src="{{ asset('assets/images/certificate.webp') }}" width="1200" height="901"
+                     srcset="{{ asset('assets/images/responsive/certificate-520.webp') }} 520w, {{ asset('assets/images/responsive/certificate-680.webp') }} 680w, {{ asset('assets/images/certificate.webp') }} 1200w"
+                     sizes="auto, (max-width: 640px) 92vw, 460px"
                   alt="Retrotech Digital Certificate of Excellence for IT Services and Digital Marketing Solutions"
                   loading="lazy" decoding="async">
               </div>
@@ -119,9 +121,9 @@
               <div class="pillar-tile-item" data-anim="right">
                 <div class="pti-thumb-wrap">
                   <picture>
-                    <source srcset="{{ asset('assets/images/tech-development/custom-application.webp') }}"
-                      type="image/webp">
                     <img src="{{ asset('assets/images/tech-development/custom-application.webp') }}"
+                         srcset="{{ asset('assets/images/responsive/custom-application-520.webp') }} 520w, {{ asset('assets/images/responsive/custom-application-680.webp') }} 680w, {{ asset('assets/images/tech-development/custom-application.webp') }} 960w"
+                         sizes="auto, (max-width: 640px) 92vw, 460px"
                       alt="End-to-End Solutions" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
                   <span class="pti-number">01</span>
@@ -141,8 +143,9 @@
               <div class="pillar-tile-item" data-anim="up">
                 <div class="pti-thumb-wrap">
                   <picture>
-                    <source srcset="{{ asset('assets/images/tech-development/ai-automation.webp') }}" type="image/webp">
                     <img src="{{ asset('assets/images/tech-development/ai-automation.webp') }}"
+                         srcset="{{ asset('assets/images/responsive/ai-automation-520.webp') }} 520w, {{ asset('assets/images/responsive/ai-automation-680.webp') }} 680w, {{ asset('assets/images/tech-development/ai-automation.webp') }} 960w"
+                         sizes="auto, (max-width: 640px) 92vw, 460px"
                       alt="AI & Automation Excellence" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
                   <span class="pti-number">02</span>
@@ -162,8 +165,9 @@
               <div class="pillar-tile-item" data-anim="right">
                 <div class="pti-thumb-wrap">
                   <picture>
-                    <source srcset="{{ asset('assets/images/tech-development/business-growth.webp') }}" type="image/webp">
                     <img src="{{ asset('assets/images/tech-development/business-growth.webp') }}"
+                         srcset="{{ asset('assets/images/responsive/business-growth-520.webp') }} 520w, {{ asset('assets/images/responsive/business-growth-680.webp') }} 680w, {{ asset('assets/images/tech-development/business-growth.webp') }} 960w"
+                         sizes="auto, (max-width: 640px) 92vw, 460px"
                       alt="Business Growth Focus" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
                   <span class="pti-number">03</span>
@@ -183,9 +187,9 @@
               <div class="pillar-tile-item" data-anim="up">
                 <div class="pti-thumb-wrap">
                   <picture>
-                    <source srcset="{{ asset('assets/images/tech-development/clients-success-strategies.webp') }}"
-                      type="image/webp">
                     <img src="{{ asset('assets/images/tech-development/clients-success-strategies.webp') }}"
+                         srcset="{{ asset('assets/images/responsive/clients-success-strategies-520.webp') }} 520w, {{ asset('assets/images/responsive/clients-success-strategies-680.webp') }} 680w, {{ asset('assets/images/tech-development/clients-success-strategies.webp') }} 960w"
+                         sizes="auto, (max-width: 640px) 92vw, 460px"
                       alt="Client Success Strategy" width="600" height="400" loading="lazy" decoding="async">
                   </picture>
                   <span class="pti-number">04</span>
@@ -282,7 +286,9 @@
         {{-- Card 1: Web Development & Architecture --}}
         <article class="service-card" data-anim="up" data-category="web-mobile">
           <div class="sc-media">
-            <img src="{{ asset('assets/images/tech-development/web-development.webp') }}"
+            <img src="{{ asset('assets/images/tech-development/web-development.webp') }}" width="1376" height="768"
+                 srcset="{{ asset('assets/images/responsive/web-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/web-development.webp') }} 1376w"
+                 sizes="auto, (max-width: 640px) 92vw, 460px"
               alt="Web Development &amp; Architecture" loading="lazy" decoding="async">
             <div class="sc-media-overlay"></div>
             <span class="sc-floating-badge"><i class="fa-solid fa-code"></i> Web Systems</span>
@@ -315,9 +321,9 @@
         <article class="service-card" data-anim="up" data-category="web-mobile">
           <div class="sc-media">
             <picture>
-              <source srcset="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}"
-                type="image/webp">
-              <img src="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}"
+              <img src="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/mobile-app-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/mobile-app-development.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px"
                 alt="Mobile Application Development" loading="lazy" decoding="async">
             </picture>
             <div class="sc-media-overlay"></div>
@@ -383,8 +389,9 @@
         <article class="service-card" data-anim="up" data-category="enterprise">
           <div class="sc-media">
             <picture>
-              <source srcset="{{ asset('assets/images/tech-development/api-development.webp') }}" type="image/webp">
-              <img src="{{ asset('assets/images/tech-development/api-development.webp') }}"
+              <img src="{{ asset('assets/images/tech-development/api-development.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/api-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/api-development.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px"
                 alt="SaaS Application & Cloud Platform Development" loading="lazy" decoding="async">
             </picture>
             <div class="sc-media-overlay"></div>
@@ -946,7 +953,9 @@
             data-anim="left" data-industry-cat="commerce">
             {{-- Image 19: E-Commerce Storefronts --}}
             <div class="icp-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/web-development.webp') }}" alt="E-Commerce &amp; Retail"
+              <img src="{{ asset('assets/images/tech-development/web-development.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/web-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/web-development.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px" alt="E-Commerce &amp; Retail"
                 loading="lazy" decoding="async">
               <div class="icp-img-overlay"></div>
               <span class="icp-img-tag">E-Commerce</span>
@@ -975,9 +984,9 @@
             {{-- Image 20: Healthcare & Telemedicine --}}
             <div class="icp-img-wrap">
               <picture>
-                <source srcset="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}"
-                  type="image/webp">
-                <img src="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}"
+                <img src="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}" width="1376" height="768"
+                     srcset="{{ asset('assets/images/responsive/mobile-app-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/mobile-app-development.webp') }} 1376w"
+                     sizes="auto, (max-width: 640px) 92vw, 460px"
                   alt="Healthcare &amp; MedTech" loading="lazy" decoding="async">
               </picture>
               <div class="icp-img-overlay"></div>
@@ -1062,7 +1071,9 @@
             data-anim="left" data-industry-cat="enterprise">
             {{-- Image 23: Education & EdTech --}}
             <div class="icp-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/saas-application.webp') }}" alt="Education &amp; EdTech"
+              <img src="{{ asset('assets/images/tech-development/saas-application.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/saas-application-520.webp') }} 520w, {{ asset('assets/images/tech-development/saas-application.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px" alt="Education &amp; EdTech"
                 loading="lazy" decoding="async">
               <div class="icp-img-overlay"></div>
               <span class="icp-img-tag">EdTech</span>
@@ -1090,7 +1101,9 @@
             data-anim="up" data-industry-cat="enterprise">
             {{-- Image 24: SaaS & Tech Startups --}}
             <div class="icp-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/api-development.webp') }}" alt="SaaS &amp; Tech Startups"
+              <img src="{{ asset('assets/images/tech-development/api-development.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/api-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/api-development.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px" alt="SaaS &amp; Tech Startups"
                 loading="lazy" decoding="async">
               <div class="icp-img-overlay"></div>
               <span class="icp-img-tag">Startups</span>
@@ -1282,7 +1295,7 @@
                   <div class="testi-card-top">
                     <div class="testi-author-info">
                       @if(!empty($t->image))
-                        <img src="{{ asset('storage/' . $t->image) }}" alt="{{ $t->name }}" class="testi-avatar-img"
+                        <img src="{{ asset('storage/' . $t->image) }}" alt="{{ $t->name }}" class="testi-avatar-img" width="48" height="48" loading="lazy" decoding="async"
                           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="testi-avatar-initials" style="display: none;">{{ $initial }}</div>
                       @else
@@ -1371,57 +1384,70 @@
         const dots = document.querySelectorAll('#testiNavDots .ind-dot');
         if (!stage || !track) return;
 
-        const originals = Array.from(track.children);
-        const viewport = stage.clientWidth;
-        const setWidth = track.scrollWidth;
-        if (!setWidth) return;
+        function initTestimonials() {
+          const originals = Array.from(track.children);
+          const viewport = stage.clientWidth;
+          const setWidth = track.scrollWidth;
+          if (!setWidth) return;
 
-        const copies = Math.max(1, Math.ceil(viewport / setWidth) + 1);
-        for (let i = 0; i < copies; i++) {
-          originals.forEach(el => {
-            const clone = el.cloneNode(true);
-            clone.setAttribute('aria-hidden', 'true');
-            track.appendChild(clone);
+          const copies = Math.max(1, Math.ceil(viewport / setWidth) + 1);
+          for (let i = 0; i < copies; i++) {
+            originals.forEach(el => {
+              const clone = el.cloneNode(true);
+              clone.setAttribute('aria-hidden', 'true');
+              track.appendChild(clone);
+            });
+          }
+
+          const distance = setWidth;
+          track.style.setProperty('--testi-scroll-distance', distance + 'px');
+          track.style.setProperty('--testi-scroll-duration', Math.max(30, (distance / 42)) + 's');
+          track.classList.add('is-animated');
+
+          let currentTestiDot = 0;
+          const updateTestiDots = (idx) => {
+            if (!dots.length) return;
+            currentTestiDot = Math.max(0, Math.min(idx, dots.length - 1));
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentTestiDot));
+            if (prevBtn) prevBtn.disabled = currentTestiDot === 0;
+            if (nextBtn) nextBtn.disabled = currentTestiDot === dots.length - 1;
+          };
+          updateTestiDots(0);
+
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function () {
+              if (currentTestiDot > 0) {
+                stage.scrollBy({ left: -390, behavior: 'smooth' });
+                updateTestiDots(currentTestiDot - 1);
+              }
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function () {
+              if (currentTestiDot < dots.length - 1) {
+                stage.scrollBy({ left: 390, behavior: 'smooth' });
+                updateTestiDots(currentTestiDot + 1);
+              }
+            });
+          }
+          dots.forEach((dot, idx) => {
+            dot.addEventListener('click', function () {
+              stage.scrollTo({ left: idx * 390, behavior: 'smooth' });
+              updateTestiDots(idx);
+            });
           });
         }
 
-        const distance = setWidth;
-        track.style.setProperty('--testi-scroll-distance', distance + 'px');
-        track.style.setProperty('--testi-scroll-duration', Math.max(30, (distance / 42)) + 's');
-        track.classList.add('is-animated');
-
-        let currentTestiDot = 0;
-        const updateTestiDots = (idx) => {
-          if (!dots.length) return;
-          currentTestiDot = Math.max(0, Math.min(idx, dots.length - 1));
-          dots.forEach((d, i) => d.classList.toggle('active', i === currentTestiDot));
-          if (prevBtn) prevBtn.disabled = currentTestiDot === 0;
-          if (nextBtn) nextBtn.disabled = currentTestiDot === dots.length - 1;
-        };
-        updateTestiDots(0);
-
-        if (prevBtn) {
-          prevBtn.addEventListener('click', function () {
-            if (currentTestiDot > 0) {
-              stage.scrollBy({ left: -390, behavior: 'smooth' });
-              updateTestiDots(currentTestiDot - 1);
-            }
-          });
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            initTestimonials();
+          }, { rootMargin: '800px 0px' });
+          observer.observe(stage);
+        } else {
+          initTestimonials();
         }
-        if (nextBtn) {
-          nextBtn.addEventListener('click', function () {
-            if (currentTestiDot < dots.length - 1) {
-              stage.scrollBy({ left: 390, behavior: 'smooth' });
-              updateTestiDots(currentTestiDot + 1);
-            }
-          });
-        }
-        dots.forEach((dot, idx) => {
-          dot.addEventListener('click', function () {
-            stage.scrollTo({ left: idx * 390, behavior: 'smooth' });
-            updateTestiDots(idx);
-          });
-        });
       });
     </script>
     @endif
@@ -1460,8 +1486,7 @@
         <div class="home-blog-pro-grid">
           @foreach($recentPosts as $post)
             @php
-              $wordCount = str_word_count(strip_tags($post->content ?? ''));
-              $readTime = max(3, ceil($wordCount / 200));
+              $readTime = max(3, (int) $post->reading_time);
               $blogImageFallback = $blogImageFallbacks[$loop->index % count($blogImageFallbacks)];
               $blogImage = $post->image_url;
               if (empty($post->image_path) || in_array($blogImage, $usedBlogImages, true)) {
@@ -1485,7 +1510,7 @@
                 <h3 class="hbcp-title">
                   <a href="{{ route('blog.show', $post->slug) }}">{{ $post->title }}</a>
                 </h3>
-                <p class="hbcp-excerpt">{{ Str::limit($post->excerpt ?: strip_tags($post->content), 120) }}</p>
+                <p class="hbcp-excerpt">{{ Str::limit($post->excerpt ?: strip_tags($post->content_html), 120) }}</p>
                 <div class="hbcp-footer">
                   <a href="{{ route('blog.show', $post->slug) }}" class="hbcp-link">
                     <span>Read Article</span>

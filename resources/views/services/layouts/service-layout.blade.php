@@ -43,5 +43,5 @@
 @endsection
 
 @push('scripts')
-<script defer src="{{ asset('js/service-cinematic.js') }}?v={{ filemtime(public_path('js/service-cinematic.js')) }}"></script>
+<script defer src="{{ \App\Support\SiteAsset::url('js/service-cinematic.js') }}"></script>
 @endpush

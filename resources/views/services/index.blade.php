@@ -38,7 +38,7 @@
 @endpush
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/services-overview.css') }}?v={{ filemtime(public_path('css/services-overview.css')) }}">
+<link rel="stylesheet" href="{{ \App\Support\SiteAsset::url('css/services-overview.css') }}">
 @endpush
 
 @section('content')

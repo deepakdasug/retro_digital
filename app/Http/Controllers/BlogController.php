@@ -32,7 +32,10 @@ class BlogController extends Controller
 
         $allPosts = $query->orderBy('view_order')->latest('published_at')
             ->orderBy('id', 'desc')
-            ->get();
+            ->get([
+                'id', 'slug', 'title', 'category', 'excerpt', 'author_name', 'author_designation',
+                'tags', 'published_at', 'reading_time', 'image_path',
+            ]);
 
         // High-level thematic divisions
         $itadCategories = [
@@ -80,7 +83,7 @@ class BlogController extends Controller
     }
 
     /**
-     * Display a single blog post with attached FAQs and related articles.
+     * Display a single blog post with its page-specific FAQs.
      */
     public function show(string $slug)
     {
@@ -99,16 +102,8 @@ class BlogController extends Controller
 
         $post->setRelation('faqs', \App\Support\PageContent::faqs());
 
-        $relatedPosts = \App\Support\PageContent::postsQuery()
-            ->where('id', '!=', $post->id)
-            ->orderBy('view_order')
-            ->latest('published_at')
-            ->take(3)
-            ->get();
-
         return view('blog.show', [
             'post' => $post,
-            'relatedPosts' => $relatedPosts,
         ]);
     }
 }

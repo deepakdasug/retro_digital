@@ -352,7 +352,9 @@
           {{-- Discipline 1 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/web-development.webp') }}" alt="Web Development" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/web-development.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/web-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/web-development.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px" alt="Web Development" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-code"></i> Web Architecture</span>
             </div>
@@ -368,7 +370,9 @@
           {{-- Discipline 2 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}" alt="Mobile App Development" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/mobile-app-development.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/mobile-app-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/mobile-app-development.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px" alt="Mobile App Development" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-mobile-screen"></i> iOS &amp; Android</span>
             </div>
@@ -384,7 +388,9 @@
           {{-- Discipline 3 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/saas-application.webp') }}" alt="SaaS Application Development" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/saas-application.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/saas-application-520.webp') }} 520w, {{ asset('assets/images/tech-development/saas-application.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px" alt="SaaS Application Development" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-cloud"></i> Multi-Tenant</span>
             </div>
@@ -400,7 +406,9 @@
           {{-- Discipline 4 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/whatsapp-integration.webp') }}" alt="WhatsApp Automation" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/whatsapp-integration.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/whatsapp-integration-520.webp') }} 520w, {{ asset('assets/images/tech-development/whatsapp-integration.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px" alt="WhatsApp Automation" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-brands fa-whatsapp"></i> Conversational AI</span>
             </div>
@@ -416,7 +424,9 @@
           {{-- Discipline 5 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/api-development.webp') }}" alt="API &amp; Microservices" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/api-development.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/api-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/api-development.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px" alt="API &amp; Microservices" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-network-wired"></i> Zero-Trust APIs</span>
             </div>
@@ -432,7 +442,9 @@
           {{-- Discipline 6 --}}
           <div class="cap-card" data-anim="up">
             <div class="cap-img-wrap">
-              <img src="{{ asset('assets/images/tech-development/crm-development.webp') }}" alt="CRM &amp; ERP Workflows" loading="lazy">
+              <img src="{{ asset('assets/images/tech-development/crm-development.webp') }}" width="1376" height="768"
+                   srcset="{{ asset('assets/images/responsive/crm-development-520.webp') }} 520w, {{ asset('assets/images/tech-development/crm-development.webp') }} 1376w"
+                   sizes="auto, (max-width: 640px) 92vw, 460px" alt="CRM &amp; ERP Workflows" loading="lazy">
               <div class="cap-overlay"></div>
               <span class="cap-badge"><i class="fa-solid fa-gears"></i> Business Automation</span>
             </div>

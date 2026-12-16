@@ -22,6 +22,14 @@
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
+    # XAMPP can serve the precompressed public bundles even without mod_deflate.
+    <IfModule mod_headers.c>
+        RewriteCond %{HTTP:Accept-Encoding} \bgzip\b [NC]
+        RewriteCond %{HTTP:Accept-Encoding} !gzip\s*;\s*q=0(\.0*)?(\s*,|$) [NC]
+        RewriteCond %{REQUEST_FILENAME}.gz -f
+        RewriteRule ^(build/site/.*\.(css|js))$ $1.gz [END]
+    </IfModule>
+
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
@@ -33,14 +41,14 @@
 # ---------------------------------------------------------------------------
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
-    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
     AddOutputFilterByType DEFLATE application/xml application/rss+xml
     AddOutputFilterByType DEFLATE image/svg+xml
 </IfModule>
 
 <IfModule mod_brotli.c>
     AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml
-    AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+    AddOutputFilterByType BROTLI_COMPRESS application/javascript text/javascript application/json
     AddOutputFilterByType BROTLI_COMPRESS application/xml application/rss+xml
     AddOutputFilterByType BROTLI_COMPRESS image/svg+xml
 </IfModule>
@@ -57,17 +65,29 @@
     ExpiresByType image/gif  "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
     ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType video/mp4 "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
     ExpiresByType font/woff2 "access plus 1 year"
     ExpiresByType text/css "access plus 1 month"
     ExpiresByType application/javascript "access plus 1 month"
 </IfModule>
 
 <IfModule mod_headers.c>
-    <FilesMatch "\.(webp|avif|jpe?g|png|gif|svg|ico|woff2)$">
+    <FilesMatch "\.(webp|avif|jpe?g|png|gif|svg|ico|woff2|mp4)$">
         Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>
-    <FilesMatch "\.(css|js)$">
+    <FilesMatch "\.(css|js)(\.gz)?$">
         Header set Cache-Control "public, max-age=2592000"
+        Header merge Vary Accept-Encoding
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#/build/(assets/[^/]+-[A-Za-z0-9_-]{8,}\.|site/[a-f0-9]{12}/)#"
+    </FilesMatch>
+    <FilesMatch "\.css\.gz$">
+        ForceType text/css
+        Header set Content-Encoding gzip
+    </FilesMatch>
+    <FilesMatch "\.js\.gz$">
+        ForceType application/javascript
+        Header set Content-Encoding gzip
     </FilesMatch>
     Header set X-Content-Type-Options "nosniff"
     Header set Referrer-Policy "strict-origin-when-cross-origin"

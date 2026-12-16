@@ -116,9 +116,9 @@
                     <div class="flex flex-wrap items-center gap-6 pt-6 border-t border-[#d7e5d9]">
                         <div class="flex items-center gap-4">
                             <div class="flex -space-x-3">
-                                <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://i.pravatar.cc/100?img=1" alt="Client">
-                                <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://i.pravatar.cc/100?img=2" alt="Client">
-                                <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://i.pravatar.cc/100?img=3" alt="Client">
+                                <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://i.pravatar.cc/100?img=1" alt="Client" width="40" height="40" decoding="async">
+                                <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://i.pravatar.cc/100?img=2" alt="Client" width="40" height="40" decoding="async">
+                                <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://i.pravatar.cc/100?img=3" alt="Client" width="40" height="40" decoding="async">
                                 <div class="flex items-center justify-center w-10 h-10 text-xs font-bold text-[#285d3a] bg-[#eaf4eb] border-2 border-white rounded-full shadow-sm">500+</div>
                             </div>
                             <div class="text-sm font-medium text-[#637568]">Trusted by <span class="text-[#1e3326] font-bold">500+</span> businesses</div>
@@ -129,7 +129,7 @@
                 <div class="relative lg:ml-auto w-full max-w-lg">
                     <div class="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(30,51,38,0.12)] border-4 border-white sp-animate-float">
                         <img src="{{ \App\Support\ImageUrl::resolve($webPage->hero_image, 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') }}"
-                             alt="{{ $webPage->title }} Showcase" 
+                             alt="{{ $webPage->title }} Showcase" fetchpriority="high" decoding="async"
                              class="w-full h-auto object-cover block">
                     </div>
                     <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-[0_12px_30px_rgba(30,51,38,0.12)] border border-[#d7e5d9] sp-animate-float-alt">
@@ -505,7 +505,7 @@
                     <div class="bg-gradient-to-br from-[#1e3326] to-[#285d3a] rounded-3xl p-10 md:p-14 text-white shadow-2xl">
                         @if(!empty($c['image']))
                             <div class="mb-6 flex justify-center">
-                                <img src="{{ \App\Support\ImageUrl::resolve($c['image']) }}" alt="{{ $c['heading'] ?? 'CTA' }}" class="max-h-48 rounded-2xl object-cover shadow-lg border-2 border-white/20">
+                                <img src="{{ \App\Support\ImageUrl::resolve($c['image']) }}" alt="{{ $c['heading'] ?? 'CTA' }}" class="max-h-48 rounded-2xl object-cover shadow-lg border-2 border-white/20" loading="lazy" decoding="async">
                             </div>
                         @endif
                         @if(!empty($c['kicker']))
@@ -540,11 +540,11 @@
                 $slugs = is_array($c['slugs'] ?? null) ? $c['slugs'] : (is_string($c['slugs'] ?? null) ? array_filter(array_map('trim', explode(',', $c['slugs']))) : []);
                 
                 $relatedServices = count($slugs) > 0 
-                    ? \App\Models\Service::whereIn('slug', $slugs)->get() 
+                    ? \App\Models\Service::whereIn('slug', $slugs)->get(['slug', 'title', 'short_description', 'meta_description'])
                     : collect();
 
                 if ($relatedServices->isEmpty()) {
-                    $relatedServices = \App\Models\Service::latest()->take(3)->get();
+                    $relatedServices = \App\Models\Service::latest()->take(3)->get(['slug', 'title', 'short_description', 'meta_description']);
                 }
             @endphp
             <section class="py-24 bg-white border-b border-[#d7e5d9]">

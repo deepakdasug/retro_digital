@@ -5,7 +5,9 @@
 
         <div class="footer-brand">
           <a class="footer-logo" href="{{ route('home') }}" aria-label="Retrotech home">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Retrotech Business Solutions Pvt Ltd" width="3769" height="1013" loading="lazy" decoding="async">
+            <img src="{{ asset('assets/images/logo.png') }}"
+                 srcset="{{ $logoSources }}"
+                 sizes="210px" alt="Retrotech Business Solutions Pvt Ltd" width="3769" height="1013" loading="lazy" decoding="async">
           </a>
           <p class="footer-description">Empowering businesses with cutting-edge digital marketing solutions and proven
             SEO strategies.</p>

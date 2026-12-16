@@ -5,6 +5,6 @@
      class="whatsapp-btn"
      aria-label="Chat on WhatsApp"
      title="Chat on WhatsApp">
-    <img src="{{ asset('assets/images/wtsp_logo.svg') }}" alt="" aria-hidden="true">
+    <img src="{{ asset('assets/images/wtsp_logo.svg') }}" alt="" width="48" height="48" aria-hidden="true">
   </a>
 </div>

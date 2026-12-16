@@ -2,7 +2,9 @@
   <div class="header-inner">
 
     <a href="{{ route('home') }}#home" class="brand-logo" aria-label="Retrotech Home">
-      <img id="brandLogoImg" src="{{ asset('assets/images/logo.png') }}" alt="Retrotech Logo" width="3769" height="1013" fetchpriority="high" decoding="async">
+      <img id="brandLogoImg" src="{{ asset('assets/images/logo.png') }}"
+                 srcset="{{ $logoSources }}"
+                 sizes="160px" alt="Retrotech Logo" width="3769" height="1013" fetchpriority="high" decoding="async">
     </a>
 
     <nav class="main-nav" aria-label="Main Navigation">
@@ -65,9 +67,9 @@
               </section>
             </div>
             <div class="services-mega-cards">
-              <a href="{{ route('services.seo') }}" class="services-mega-card"><span class="services-mega-card-copy"><strong>Search Engine Optimization</strong><small>Improve organic visibility with search-focused website and content optimization.</small></span><img class="services-mega-card-art" src="{{ asset('assets/images/enterprise.webp') }}" alt="Search engine optimization services" loading="lazy"></a>
-              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}" class="services-mega-card"><span class="services-mega-card-copy"><strong>Web Development</strong><small>Build responsive websites and web applications around your business requirements.</small></span><img class="services-mega-card-art" src="{{ asset('assets/images/enterprise.webp') }}" alt="Web development services" loading="lazy"></a>
-              <a href="{{ route('services.index') }}#studio-marketing" class="services-mega-card"><span class="services-mega-card-copy"><strong>Digital Marketing Services</strong><small>Grow your online presence with SEO, social media marketing, PPC advertising, content creation, and data-driven digital marketing strategies.</small></span><img class="services-mega-card-art" src="{{ asset('assets/images/enterprise.webp') }}" alt="Digital Marketing Services" loading="lazy" decoding="async"></a>
+              <a href="{{ route('services.seo') }}" class="services-mega-card"><span class="services-mega-card-copy"><strong>Search Engine Optimization</strong><small>Improve organic visibility with search-focused website and content optimization.</small></span><img class="services-mega-card-art" width="328" height="328" src="{{ asset('assets/images/enterprise.webp') }}" alt="Search engine optimization services" loading="lazy"></a>
+              <a href="{{ route('webpages.show', ['section' => 'services', 'slug' => 'web-development']) }}" class="services-mega-card"><span class="services-mega-card-copy"><strong>Web Development</strong><small>Build responsive websites and web applications around your business requirements.</small></span><img class="services-mega-card-art" width="328" height="328" src="{{ asset('assets/images/enterprise.webp') }}" alt="Web development services" loading="lazy"></a>
+              <a href="{{ route('services.index') }}#studio-marketing" class="services-mega-card"><span class="services-mega-card-copy"><strong>Digital Marketing Services</strong><small>Grow your online presence with SEO, social media marketing, PPC advertising, content creation, and data-driven digital marketing strategies.</small></span><img class="services-mega-card-art" width="328" height="328" src="{{ asset('assets/images/enterprise.webp') }}" alt="Digital Marketing Services" loading="lazy" decoding="async"></a>
             </div>
           </div>
         </li>

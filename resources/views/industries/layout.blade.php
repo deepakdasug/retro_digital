@@ -45,11 +45,11 @@
 @endpush
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/industries.css') }}?v={{ filemtime(public_path('css/industries.css')) }}">
+    <link rel="stylesheet" href="{{ \App\Support\SiteAsset::url('css/industries.css') }}">
     @if($industry->sections->isNotEmpty())
-        <link rel="stylesheet" href="{{ asset('css/seo-service.css') }}?v={{ filemtime(public_path('css/seo-service.css')) }}">
-        <link rel="stylesheet" href="{{ asset('css/seo-landing.css') }}?v={{ filemtime(public_path('css/seo-landing.css')) }}">
-        <link rel="stylesheet" href="{{ asset('css/service-page-vibrant.css') }}?v={{ filemtime(public_path('css/service-page-vibrant.css')) }}">
+        <link rel="stylesheet" href="{{ \App\Support\SiteAsset::url('css/seo-service.css') }}">
+        <link rel="stylesheet" href="{{ \App\Support\SiteAsset::url('css/seo-landing.css') }}">
+        <link rel="stylesheet" href="{{ \App\Support\SiteAsset::url('css/service-page-vibrant.css') }}">
     @endif
 @endpush
 
@@ -97,5 +97,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/industries.js') }}?v={{ filemtime(public_path('js/industries.js')) }}"></script>
+    <script defer src="{{ \App\Support\SiteAsset::url('js/industries.js') }}"></script>
 @endpush

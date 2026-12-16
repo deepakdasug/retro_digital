@@ -824,18 +824,6 @@ h6 { font-size: var(--fs-xl); }
   .float { animation: none; }
 }
 
-/* Remove cursor follower entirely - major performance gain */
-/* Use native cursor instead */
-  top: 0;
-  left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--color-green-brand), var(--color-green-bright), var(--color-green-accent));
-  transform-origin: left;
-  transform: scaleX(0);
-  z-index: 9999;
-  pointer-events: none;
-}
-
 /* ==========================================================================
    12. SECTION-SPECIFIC IMMERSIVE DESIGNS
    ========================================================================== */

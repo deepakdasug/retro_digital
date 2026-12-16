@@ -36,7 +36,7 @@
                     <div class="ind-u-hero-stage" data-ind-parallax>
                         <div class="ind-u-hero-media">
                             @if($heroImage)
-                                <img src="{{ $heroImage }}" alt="{{ $industry->hero_title ?: $industry->name }}" loading="eager">
+                                <img src="{{ $heroImage }}" alt="{{ $industry->hero_title ?: $industry->name }}" loading="eager" fetchpriority="high" decoding="async">
                             @else
                                 <div class="ind-u-hero-fallback">
                                     <i class="{{ $industry->icon ?: 'fa-solid fa-layer-group' }}" aria-hidden="true"></i>

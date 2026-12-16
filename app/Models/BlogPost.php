@@ -5,13 +5,31 @@ namespace App\Models;
 use App\Support\ImageUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class BlogPost extends Model
 {
     use HasFactory, Concerns\RegistersSlugs, Concerns\HasPageViewOrder;
 
+    private const FORMATTED_COUNT = 'admin.blogs.formatted-count';
+
+    public static function formattedContentCount(): int
+    {
+        // Rich text can contain empty markup or media only. Preserve the editor's
+        // text check without loading the whole article table into memory.
+        return Cache::remember(self::FORMATTED_COUNT, 300, static fn () => self::query()
+            ->select(['id', 'content_blocks'])->lazyById(100)
+            ->filter(fn (self $post) => filled(strip_tags($post->content_html)))->count());
+    }
+
     protected static function booted(): void
     {
+        static::saved(function (self $post) {
+            if ($post->wasRecentlyCreated || $post->wasChanged('content_blocks')) {
+                Cache::forget(self::FORMATTED_COUNT);
+            }
+        });
+        static::deleted(fn () => Cache::forget(self::FORMATTED_COUNT));
         static::saved(fn () => \App\Support\SitemapCache::flush());
         static::deleted(fn () => \App\Support\SitemapCache::flush());
     }

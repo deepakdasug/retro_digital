@@ -80,7 +80,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="theme-color" content="#f5fbf6">
-  <script src="{{ asset('js/theme.js') }}?v={{ filemtime(public_path('js/theme.js')) }}"></script>
+  {{-- Apply the saved preference before paint, without a blocking round trip. --}}
+  <script>{!! file_get_contents(public_path('js/theme.js')) !!}</script>
 
   {{-- Primary SEO --}}
   <title>{{ $pageTitle }}</title>
@@ -123,28 +124,50 @@
 
   {{-- Icons --}}
   <link rel="icon" type="image/x-icon" href="{{ asset('assets/images/icon.ico') }}">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/retrotech-mark.png') }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/retrotech-mark.png') }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/responsive/mark-32.png') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/responsive/mark-180.png') }}">
+
+  @unless (request()->routeIs('admin.*'))
+    @php
+      $logoSources = collect([240, 480, 660])->map(fn ($width) =>
+          asset("assets/images/responsive/logo-{$width}.webp")." {$width}w")->implode(', ');
+    @endphp
+    <link rel="preload" as="image" imagesrcset="{{ $logoSources }}" imagesizes="160px" fetchpriority="high">
+  @endunless
 
   {{-- Fonts & CDN Hints --}}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  @php
+    $inter = 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap';
+    $icons = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
+    $iconIntegrity = 'sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==';
+    // Keep shared libraries available for editors and pages that accept custom HTML.
+    $staticPage = request()->routeIs('home', 'about', 'careers', 'contact.page', 'faqs', 'blog',
+        'privacy-policy', 'terms', 'services.index', 'industries.index');
+  @endphp
+  <link rel="stylesheet" href="{{ $inter }}" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ $icons }}" integrity="{{ $iconIntegrity }}" crossorigin="anonymous"
+        referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="{{ $inter }}">
+    <link rel="stylesheet" href="{{ $icons }}" integrity="{{ $iconIntegrity }}" crossorigin="anonymous">
+  </noscript>
 
-  @vite(['resources/css/app.css', 'resources/js/app.js'])
+  @if($staticPage && !is_file(public_path('hot')) && is_file(public_path('build/site/marketing.css')))
+    <link rel="stylesheet" href="{{ asset('build/site/marketing.css') }}?v={{ filemtime(public_path('build/site/marketing.css')) }}">
+  @else
+    @vite($staticPage ? ['resources/css/app.css'] : ['resources/css/app.css', 'resources/js/app.js'])
+  @endif
 
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ file_exists(public_path('css/style.css')) ? filemtime(public_path('css/style.css')) : '1.0' }}">
+  <link rel="stylesheet" href="{{ \App\Support\SiteAsset::url('css/style.css') }}">
   @include('partials.smooth-scroll')
 
   {{-- page-specific extras (JSON-LD, preloads, per-page <style>) --}}
   @stack('head')
   @stack('styles')
-  <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v={{ filemtime(public_path('css/theme.css')) }}">
+  <link rel="stylesheet" href="{{ \App\Support\SiteAsset::url('css/theme.css') }}">
 </head>
 
 <body class="{{ request()->routeIs('home') ? 'home-page' : 'inner-page' }}">
@@ -167,11 +190,15 @@
   @endunless
 
   @unless (request()->routeIs('admin.*'))
-    <script defer src="{{ asset('js/main.js') }}?v={{ file_exists(public_path('js/main.js')) ? filemtime(public_path('js/main.js')) : '1.0' }}"></script>
-    <script defer src="{{ asset('js/content-studio.js') }}?v={{ file_exists(public_path('js/content-studio.js')) ? filemtime(public_path('js/content-studio.js')) : '1.0' }}"></script>
+    <script defer src="{{ \App\Support\SiteAsset::url('js/main.js') }}"></script>
+    @unless($staticPage)
+      <script defer src="{{ asset('js/content-studio.js') }}?v={{ filemtime(public_path('js/content-studio.js')) }}"></script>
+    @endunless
   @endunless
 
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  @unless($staticPage)
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  @endunless
   <script>
     window.addEventListener('message', function(e) {
       if (e.data && e.data.type === 'resize-custom-frame' && typeof e.data.height === 'number') {

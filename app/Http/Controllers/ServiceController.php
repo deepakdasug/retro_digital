@@ -10,7 +10,7 @@ class ServiceController extends Controller
     public function index()
     {
         $dbServices = Service::where('page_section', 'services')
-            ->get()
+            ->get(['slug', 'meta_description'])
             ->keyBy('slug');
 
         $studios = collect(config('service_catalog'))->map(function (array $studio) use ($dbServices) {

@@ -26,8 +26,9 @@
     if (!video) return;
     const source = video.dataset[root.dataset.theme + 'Src'];
     if (!source || video.getAttribute('src') === source) return;
+    const poster = video.dataset[root.dataset.theme + 'Poster'];
+    if (poster) video.poster = poster;
     video.src = source;
-    video.load();
     video.play()?.catch(() => {});
   }
 

@@ -37,7 +37,7 @@
                 <div class="ind-u-hero-stage">
                     <div class="ind-u-hero-media">
                         @if($image)
-                            <img src="{{ $image }}" alt="{{ $titleLabel }}" loading="eager">
+                            <img src="{{ $image }}" alt="{{ $titleLabel }}" loading="eager" fetchpriority="high" decoding="async">
                         @else
                             <div class="ind-u-hero-fallback">
                                 <i class="{{ $icon }}" aria-hidden="true"></i>

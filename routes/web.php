@@ -63,7 +63,8 @@ Route::get('/sitemap.xml', function (Request $request) {
 })->name('sitemap');
 
 Route::get('/', function () {
-    $testimonials = \App\Models\Testimonial::latest()->get();
+    $testimonials = \App\Models\Testimonial::latest()
+        ->get(['id', 'name', 'location', 'rating', 'image', 'content']);
     return view('home', compact('testimonials'));
 })->name('home');
 
@@ -77,7 +78,7 @@ Route::get('/blog/{slug}', [PublicBlogController::class, 'show'])->name('blog.sh
 
 // --- CONTACT ROUTES ---
 Route::get('/contact', fn () => view('contact'))->name('contact.page');
-Route::redirect('/contact-us', '/contact', 301);
+Route::any('/contact-us', fn () => redirect()->route('contact.page', [], 301));
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.submit');
 
 // --- LEGAL ROUTES ---
@@ -195,7 +196,7 @@ Route::get('/services/seo-services', [ServiceController::class, 'show'])
     ->defaults('slug', 'seo-services')
     ->name('services.seo');
 
-Route::redirect('/industries', '/who-we-serve', 301);
+Route::any('/industries', fn () => redirect()->route('industries.index', [], 301));
 
 Route::get('/who-we-serve', [IndustryController::class, 'index'])
     ->name('industries.index');
