@@ -12472,18 +12472,19 @@ body.home-page .site-footer,
 /* Homepage: Why choose Retrotech? */
 .why-accordion {
   --reason-indent: clamp(2.3rem, 3.5vw, 3.25rem);
-  --reason-ink: #101c2d;
-  --reason-copy: #374657;
+  --reason-ink: var(--vib-ink);
+  --reason-copy: var(--vib-ink-muted);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   grid-template-rows: auto repeat(var(--reason-count), auto);
   column-gap: clamp(2rem, 4vw, 3.75rem);
   padding: clamp(1.75rem, 3.5vw, 3.25rem);
   margin-bottom: var(--home-section-gap, 2.75rem);
-  background: var(--mode-surface);
-  border: 1px solid var(--mode-border);
+  background: linear-gradient(135deg, var(--mode-surface) 0%, var(--vib-mint-bg) 100%);
+  border: 1px solid var(--vib-line-strong);
   border-radius: 24px;
   color: var(--reason-ink);
+  box-shadow: var(--vib-shadow-sm);
 }
 
 html[data-theme="dark"] .why-accordion {
@@ -12502,7 +12503,14 @@ html[data-theme="dark"] .why-accordion {
   text-wrap: balance;
 }
 
-.why-accordion h2 span,
+.why-accordion h2 span {
+  background: linear-gradient(135deg, var(--vib-emerald) 0%, var(--vib-emerald-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--vib-emerald-deep);
+}
+
 .why-number,
 .why-toggle,
 .why-answer a,
@@ -12512,7 +12520,7 @@ html[data-theme="dark"] .why-accordion {
 
 .why-reason {
   grid-column: 1;
-  border-bottom: 1px solid var(--mode-border);
+  border-bottom: 1px solid var(--vib-line);
 }
 
 .why-reason:last-of-type {
@@ -12527,7 +12535,7 @@ html[data-theme="dark"] .why-accordion {
   padding: clamp(0.9rem, 1.5vw, 1.4rem) 0;
   list-style: none;
   font-size: clamp(1.1rem, 1.7vw, 1.55rem);
-  font-weight: 750;
+  font-weight: var(--fw-regular);
   letter-spacing: -0.025em;
   line-height: 1.3;
   cursor: pointer;
@@ -12606,12 +12614,29 @@ html[data-theme="dark"] .why-accordion {
   opacity: 0;
 }
 
+.why-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(4, 120, 87, 0.12), transparent 48%),
+    linear-gradient(180deg, transparent 62%, rgba(5, 46, 27, 0.16));
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.14);
+}
+
 .why-photo img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.why-photo.why-photo-round img,
+.why-stack-card-round .wsc-bleed-img {
+  filter: brightness(0.78);
 }
 
 :is(.why-reason[open] + .why-photo, .why-accordion:not(:has(.why-reason[open])) > .why-photo:first-of-type) {

@@ -33,7 +33,7 @@
                         $lines = collect(preg_split('/\R/', (string) ($item['deliverables'] ?? '')))->map(fn ($line) => trim($line))->filter()->values();
                         $link = trim((string) ($item['link'] ?? ''));
                     @endphp
-                    <div class="why-stack-card" data-index="{{ $loop->index }}">
+                    <div class="why-stack-card {{ strcasecmp(trim((string) ($item['title'] ?? '')), 'Senior Tech Talent') === 0 ? 'why-stack-card-round' : '' }}" data-index="{{ $loop->index }}">
                         <div class="wsc-grid">
                             <div class="wsc-content">
                                 @if(filled($item['kicker'] ?? null))

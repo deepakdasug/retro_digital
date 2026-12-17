@@ -532,7 +532,7 @@
             'title' => 'Senior Tech Talent',
             'description' => 'Work directly with our in-house engineers and architects, who average over 10 years of experience.',
             'action' => 'Consult Our Senior Engineers',
-            'photo' => '1522071820081-009f0129c71c',
+            'photo' => 'assets/images/Tech Talent.jpg',
             'fallback' => 'custom-application.webp',
             'alt' => 'Engineers collaborating around a shared table',
           ],
@@ -579,7 +579,7 @@
               </a>
             </div>
           </details>
-          <div class="why-photo">
+          <div class="why-photo @if($reason['title'] === 'Senior Tech Talent') why-photo-round @endif">
             <x-home-photo :photo="$reason['photo']" :fallback="'tech-development/'.$reason['fallback']"
               :alt="$reason['alt']" sizes="(max-width: 800px) 92vw, (max-width: 1380px) 45vw, 600px" />
           </div>
