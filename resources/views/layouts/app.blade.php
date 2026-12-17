@@ -129,6 +129,7 @@
 
   @unless (request()->routeIs('admin.*'))
     @php
+      $homeLogoUrl = request()->routeIs('home') ? '#home' : route('home');
       $logoSources = collect([240, 480, 660])->map(fn ($width) =>
           asset("assets/images/responsive/logo-{$width}.webp")." {$width}w")->implode(', ');
     @endphp

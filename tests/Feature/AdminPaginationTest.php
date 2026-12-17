@@ -96,6 +96,7 @@ class AdminPaginationTest extends TestCase
         $result = $this->get(route('admin.dashboard', [
             'tab' => 'webpage', 'record' => 'others', 'webpage_search' => 'Page 12',
         ]))->assertOk();
+        $result->assertSeeInOrder(['Total webpages', '<strong>36</strong>', '12 service pages'], false);
         $this->assertSame(1, $result->viewData('otherPages')->total());
         $this->assertSame('others-12', $result->viewData('otherPages')->first()->slug);
         $this->assertSame(1, $result->viewData('servicePages')->total());

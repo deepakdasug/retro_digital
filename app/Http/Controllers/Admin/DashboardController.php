@@ -5,11 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
 use App\Models\Contact;
-use App\Models\Faq;
 use App\Models\Industry;
 use App\Models\Service;
 use App\Models\Testimonial;
 use App\Models\User;
+use App\Support\AdminFaqList;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -31,8 +31,7 @@ class DashboardController extends Controller
         $blogsCount = $blogRecords->total();
         $testimonials = Testimonial::latest()->orderByDesc('id')
             ->paginate(10, ['*'], 'testimonials_page')->appends(['tab' => 'testimonials']);
-        $faqs = Faq::ordered()->paginate(10, ['*'], 'faqs_page')->appends(['tab' => 'faqs']);
-        $faqsCount = $faqs->total();
+        $faqData = $request->user()->can('faqs.view') ? AdminFaqList::data($request) : [];
         $testimonialsCount = $testimonials->total();
         $averageRating = number_format((float) Testimonial::avg('rating'), 1);
         $fiveStarCount = Testimonial::where('rating', '>=', 5)->count();
@@ -186,8 +185,6 @@ class DashboardController extends Controller
             'testimonialsCount',
             'averageRating',
             'fiveStarCount',
-            'faqs',
-            'faqsCount',
             'roles',
             'roleOptions',
             'permissionsGrouped',
@@ -199,7 +196,7 @@ class DashboardController extends Controller
             'pageSectionLabels',
             'industries',
             'industriesCount',
-        ));
+        ))->with($faqData);
     }
 
     private function authorizeAdmin(): void

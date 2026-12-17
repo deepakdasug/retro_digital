@@ -4,7 +4,7 @@
       <div class="footer-grid">
 
         <div class="footer-brand">
-          <a class="footer-logo" href="{{ route('home') }}" aria-label="Retrotech home">
+          <a class="footer-logo" href="{{ $homeLogoUrl }}" aria-label="Retrotech home">
             <img src="{{ asset('assets/images/logo.png') }}"
                  srcset="{{ $logoSources }}"
                  sizes="210px" alt="Retrotech Business Solutions Pvt Ltd" width="3769" height="1013" loading="lazy" decoding="async">

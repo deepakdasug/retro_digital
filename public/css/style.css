@@ -1335,9 +1335,16 @@ html.mobile-drawer-open {
   margin-bottom: 2.5rem;
 }
 
-.drawer-logo {
-  height: 40px;
+.drawer-home-link {
+  min-width: 0;
   max-width: 70%;
+}
+
+.drawer-logo {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: 100%;
   object-fit: contain;
 }
 
@@ -8770,19 +8777,6 @@ body.contact-page-leaving::after {
   gap: 1rem;
 }
 
-.admin-dashboard-date {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: #607084;
-  font-size: 0.86rem;
-  font-weight: 550;
-}
-
-.admin-dashboard-date i {
-  color: #8290a0;
-}
-
 .admin-dashboard-logout {
   min-height: 2.65rem;
   gap: 0.55rem;
@@ -10839,10 +10833,6 @@ body.contact-page-leaving::after {
 
   .admin-topbar-actions {
     margin-left: auto;
-  }
-
-  .admin-dashboard-date {
-    display: none;
   }
 }
 

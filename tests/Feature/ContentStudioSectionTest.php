@@ -61,6 +61,7 @@ class ContentStudioSectionTest extends TestCase
             ->assertSee('css/service-page-vibrant.css')
             ->assertDontSee('Excluded technical content');
         $this->actingAs($admin)->get(route('admin.webpages.editor', $service))->assertOk()
+            ->assertSee('class="service-editor-brand" href="'.route('admin.dashboard', ['tab' => 'overview']).'"', false)
             ->assertSee('Shared hero heading')
             ->assertSee('css/service-page-vibrant.css')
             ->assertSee('src="' . $liveUrl . '"', false)

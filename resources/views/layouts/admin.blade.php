@@ -111,22 +111,6 @@
     flex-shrink: 0;
   }
 
-  .admin-dashboard-date {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    height: 34px;
-    box-sizing: border-box;
-    padding: 0 0.75rem;
-    border-radius: 8px;
-    background: #f3f9f5;
-    border: 1px solid #d8e8da;
-    color: #275235;
-    font-size: 0.78rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
   .admin-topbar-site-link {
     display: inline-flex;
     align-items: center;
@@ -247,9 +231,6 @@
   @media (max-width: 900px) {
     .admin-mobile-menu-btn {
       display: inline-flex;
-    }
-    .admin-dashboard-date {
-      display: none;
     }
     .admin-topbar-user-info {
       display: none;
@@ -423,7 +404,15 @@
 
 @section('content')
 @php
-  $adminTabs = ['overview', 'contacts', 'blogs', 'webpage', 'testimonials', 'faqs', 'roles'];
+  $adminSections = array_filter([
+    'contacts' => ['label' => 'Contacts', 'icon' => 'fa-regular fa-address-book', 'permission' => 'contacts.view'],
+    'blogs' => ['label' => 'Blog articles', 'icon' => 'fa-regular fa-newspaper', 'permission' => 'blogs.view'],
+    'webpage' => ['label' => 'Webpage', 'icon' => 'fa-solid fa-globe'],
+    'testimonials' => ['label' => 'Testimonials', 'icon' => 'fa-regular fa-star', 'permission' => 'testimonials.view'],
+    'faqs' => ['label' => 'FAQs', 'icon' => 'fa-regular fa-circle-question', 'permission' => 'faqs.view'],
+    'roles' => ['label' => 'Roles & Permissions', 'icon' => 'fa-solid fa-user-shield', 'permission' => 'roles.view'],
+  ], fn ($section) => !isset($section['permission']) || auth()->user()->can($section['permission']));
+  $adminTabs = ['overview', ...array_keys($adminSections)];
   $requestedTab = request()->query('tab') === 'industries' ? 'webpage' : request()->query('tab');
   $routeTab = match (true) {
     request()->routeIs('admin.blog.*') => 'blogs',
@@ -446,7 +435,7 @@
   <!-- ================= SIDEBAR ================= -->
   <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation" data-lenis-prevent>
     <div class="admin-sidebar-header">
-      <a class="admin-brand" href="{{ route('home') }}" aria-label="Retrotech website home">
+      <a class="admin-brand" href="{{ route('admin.dashboard', ['tab' => 'overview']) }}" aria-label="Retrotech admin dashboard">
         <img class="admin-brand-full" src="{{ asset('assets/images/logo.png') }}" alt="Retrotech Digital">
         <img class="admin-brand-mark" src="{{ asset('assets/images/retrotech-mark.png') }}" alt="">
       </a>
@@ -458,30 +447,15 @@
     <span class="admin-sidebar-caption">WORKSPACE</span>
     <nav class="admin-sidebar-nav" data-lenis-prevent>
       @can('dashboard.view')
-      <button class="admin-sidebar-link {{ $currentTab == 'overview' ? 'is-active' : '' }}" type="button" data-admin-tab="overview" aria-label="Overview" title="Overview" onclick="showAdminTab('overview')"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Overview</span></button>
+      <button class="admin-sidebar-link {{ $currentTab == 'overview' ? 'is-active' : '' }}" type="button" data-admin-tab="overview" aria-label="Dashboard" title="Dashboard" onclick="showAdminTab('overview')"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Dashboard</span></button>
       @endcan
       
-      @can('contacts.view')
-      <button class="admin-sidebar-link {{ $currentTab == 'contacts' ? 'is-active' : '' }}" type="button" data-admin-tab="contacts" aria-label="Contacts" title="Contacts" onclick="showAdminTab('contacts')"><i class="fa-regular fa-address-book" aria-hidden="true"></i><span>Contacts</span></button>
-      @endcan
-      
-      @can('blogs.view')
-      <button class="admin-sidebar-link {{ $currentTab == 'blogs' ? 'is-active' : '' }}" type="button" data-admin-tab="blogs" aria-label="Blog articles" title="Blog articles" onclick="showAdminTab('blogs')"><i class="fa-regular fa-newspaper" aria-hidden="true"></i><span>Blog articles</span></button>
-      @endcan
-
-      <button class="admin-sidebar-link {{ $currentTab == 'webpage' ? 'is-active' : '' }}" type="button" data-admin-tab="webpage" aria-label="Webpage" title="Webpage" onclick="showAdminTab('webpage')"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>Webpage</span></button>
-
-@can('testimonials.view')
-      <button class="admin-sidebar-link {{ $currentTab == 'testimonials' ? 'is-active' : '' }}" type="button" data-admin-tab="testimonials" aria-label="Testimonials" title="Testimonials" onclick="showAdminTab('testimonials')"><i class="fa-regular fa-star" aria-hidden="true"></i><span>Testimonials</span></button>
-      @endcan
-
-      @can('faqs.view')
-      <button class="admin-sidebar-link {{ $currentTab == 'faqs' ? 'is-active' : '' }}" type="button" data-admin-tab="faqs" aria-label="FAQs" title="FAQs" onclick="showAdminTab('faqs')"><i class="fa-regular fa-circle-question" aria-hidden="true"></i><span>FAQs</span></button>
-      @endcan
-
-      @can('roles.view')
-      <button class="admin-sidebar-link {{ $currentTab == 'roles' ? 'is-active' : '' }}" type="button" data-admin-tab="roles" aria-label="Roles & Permissions" title="Roles & Permissions" onclick="showAdminTab('roles')"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span>Roles &amp; Permissions</span></button>
-      @endcan
+      @foreach($adminSections as $tab => $section)
+        <button class="admin-sidebar-link {{ $currentTab === $tab ? 'is-active' : '' }}" type="button" data-admin-tab="{{ $tab }}"
+                aria-label="{{ $section['label'] }}" title="{{ $section['label'] }}" onclick="showAdminTab('{{ $tab }}')">
+          <i class="{{ $section['icon'] }}" aria-hidden="true"></i><span>{{ $section['label'] }}</span>
+        </button>
+      @endforeach
     </nav>
     
     <div class="admin-sidebar-bottom">
@@ -517,10 +491,6 @@
       
       <div class="admin-topbar-actions">
         @include('partials.theme-controls')
-        <span class="admin-dashboard-date" title="Current Date">
-          <i class="fa-regular fa-calendar"></i>
-          <span>{{ now()->format('D, M j, Y') }}</span>
-        </span>
 
         <a href="{{ route('home') }}" target="_blank" rel="noopener" class="admin-topbar-site-link" title="Open live website in new tab">
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -547,6 +517,19 @@
       </div>
     </header>
 
+    @if(request()->routeIs('admin.dashboard'))
+      <nav class="admin-section-nav" aria-label="Dashboard sections">
+        @foreach($adminSections as $tab => $section)
+          <a class="nav-link" href="{{ route('admin.dashboard', ['tab' => $tab]) }}"
+             data-admin-tab="{{ $tab }}" aria-controls="section-{{ $tab }}"
+             aria-current="{{ $currentTab === $tab ? 'page' : 'false' }}">
+            <i class="{{ $section['icon'] }}" aria-hidden="true"></i>
+            <span>{{ $section['label'] }}</span>
+          </a>
+        @endforeach
+      </nav>
+    @endif
+
     @if(session('success'))
       <div class="admin-dashboard-success" role="status"><i class="fa-solid fa-circle-check"></i> {{ session('success') }}</div>
     @endif
@@ -564,9 +547,9 @@
 @push('scripts')
 <script>
   // --- 1. TAB SWITCHING LOGIC ---
-  const adminSidebarTabs = ['overview', 'contacts', 'blogs', 'webpage', 'testimonials', 'faqs', 'roles'];
+  const adminSidebarTabs = @json($adminTabs);
   const adminTabTitles = {
-    'overview': 'Dashboard Overview',
+    'overview': 'Dashboard',
     'contacts': 'Contact Submissions',
     'blogs': 'Blog Articles',
     'webpage': 'Webpage',
@@ -593,7 +576,7 @@
       section.hidden = !selected;
     });
 
-    document.querySelectorAll('.admin-sidebar-link').forEach((link) => {
+    document.querySelectorAll('[data-admin-tab]').forEach((link) => {
       const isActive = link.dataset.adminTab === tabName;
       link.classList.toggle('is-active', isActive);
       link.setAttribute('aria-current', isActive ? 'page' : 'false');
@@ -680,6 +663,15 @@
     if (mobileToggle) mobileToggle.addEventListener('click', openMobileDrawer);
     if (mobileClose) mobileClose.addEventListener('click', closeMobileDrawer);
     if (backdrop) backdrop.addEventListener('click', closeMobileDrawer);
+
+    // Keep ordinary clicks in the current dashboard. Modified clicks use the link URL.
+    document.querySelectorAll('.admin-section-nav a').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        showAdminTab(link.dataset.adminTab);
+      });
+    });
 
     // Auto close mobile drawer on tab click
     document.querySelectorAll('.admin-sidebar-link').forEach((link) => {

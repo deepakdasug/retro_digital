@@ -5,14 +5,14 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\FaqRequest;
 use App\Models\Faq;
+use App\Support\AdminFaqList;
+use Illuminate\Http\Request;
 
 class FaqController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $faqs = Faq::ordered()->orderBy('id')->paginate(10);
-
-        return view('admin.faqs.index', compact('faqs'));
+        return view('admin.faqs.index', AdminFaqList::data($request));
     }
 
     public function create()

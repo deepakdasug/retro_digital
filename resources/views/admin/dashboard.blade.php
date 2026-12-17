@@ -1,14 +1,26 @@
 @extends('layouts.admin')
 
 @section('title', 'Admin Dashboard - Retrotech')
-@section('page_heading', 'Admin workspace')
+@section('page_heading', 'Dashboard')
 
 @section('admin-content')
-    <section id="section-overview" class="admin-overview-section" role="tabpanel" aria-label="Dashboard overview">
+    @php
+      $webpagesCount = $pageCounts->sum() + $industriesCount;
+      $servicePageCount = $pageCounts->get('services', 0);
+    @endphp
+    <section id="section-overview" class="admin-overview-section" role="tabpanel" aria-label="Dashboard">
     <section class="admin-dashboard-metrics" aria-label="Website overview">
       <article class="admin-metric-card"><div class="admin-metric-icon is-green"><i class="fa-regular fa-address-card"></i></div><div><span class="admin-metric-label">Total enquiries</span><strong>{{ $contactsCount }}</strong><small>{{ $contactsThisWeek }} received this week</small></div></article>
       <article class="admin-metric-card"><div class="admin-metric-icon is-violet"><i class="fa-regular fa-newspaper"></i></div><div><span class="admin-metric-label">Published articles</span><strong>{{ $publishedBlogs }}</strong><small>{{ $blogsThisMonth }} created this month</small></div></article>
       <article class="admin-metric-card"><div class="admin-metric-icon is-orange"><i class="fa-solid fa-star"></i></div><div><span class="admin-metric-label">Testimonials</span><strong>{{ $testimonialsCount }}</strong><small>{{ $averageRating }} avg rating</small></div></article>
+      <article class="admin-metric-card">
+        <div class="admin-metric-icon is-blue"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+        <div>
+          <span class="admin-metric-label">Total webpages</span>
+          <strong>{{ $webpagesCount }}</strong>
+          <small>{{ $servicePageCount }} {{ \Illuminate\Support\Str::plural('service page', $servicePageCount) }}</small>
+        </div>
+      </article>
     </section>
 
     <section class="admin-traffic-panel" aria-label="Interactive contact and blog activity">
@@ -321,7 +333,7 @@
       <div class="admin-section-heading admin-blog-section-heading">
         <div><span class="admin-section-eyebrow">CONTENT LIBRARY</span><h2>Webpages</h2><p>Manage website pages, their URL sections, and editable content.</p></div>
         <div style="display:flex;align-items:center;gap:0.75rem;">
-          <span class="admin-section-total"><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> {{ $pageCounts->sum() + $industriesCount }} total</span>
+          <span class="admin-section-total"><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> {{ $webpagesCount }} total</span>
           <a href="{{ route('admin.webpages.create') }}" class="admin-action-button" aria-label="Create webpage" title="Create webpage" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Create webpage</span></a>
         </div>
       </div>
@@ -329,7 +341,7 @@
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;" role="tablist" aria-label="Webpage record types">
-          <button type="button" class="admin-inline-link webpage-record-tab is-active" data-webpage-record="services" role="tab" aria-selected="true" aria-controls="webpage-record-services"><i class="fa-solid fa-screwdriver-wrench" style="margin-right:0.4rem;"></i>Services <span>({{ $pageCounts->get('services', 0) }})</span></button>
+          <button type="button" class="admin-inline-link webpage-record-tab is-active" data-webpage-record="services" role="tab" aria-selected="true" aria-controls="webpage-record-services"><i class="fa-solid fa-screwdriver-wrench" style="margin-right:0.4rem;"></i>Services <span>({{ $servicePageCount }})</span></button>
           @can('industries.view')
           <button type="button" class="admin-inline-link webpage-record-tab" data-webpage-record="industries" role="tab" aria-selected="false" aria-controls="webpage-record-industries"><i class="fa-solid fa-industry" style="margin-right:0.4rem;"></i>Industries <span>({{ $industriesCount }})</span></button>
           @endcan
@@ -622,81 +634,11 @@
       {{ $testimonials->onEachSide(1)->links('admin.partials.pagination', ['label' => 'Testimonials']) }}
     </section>
 
+    @can('faqs.view')
     <section id="section-faqs" class="admin-dashboard-section" role="tabpanel" aria-label="FAQs" hidden>
-      <div class="admin-section-heading admin-blog-section-heading">
-        <div>
-          <span class="admin-section-eyebrow">HELP CENTER CONTENT</span>
-          <h2>Frequently Asked Questions</h2>
-          <p>Manage answers to common questions shown to your website visitors.</p>
-        </div>
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <span class="admin-section-total"><i class="fa-regular fa-circle-question"></i> {{ $faqsCount }} total</span>
-          @can('faqs.create')
-          <a href="{{ route('admin.faqs.create') }}" class="admin-action-button" aria-label="Add FAQ" title="Add FAQ" style="min-height:36px;padding:0.42rem 0.85rem;font-size:0.82rem;font-weight:600;border-radius:8px;gap:0.4rem;background:#27623c;border:1px solid #1f5030;box-shadow:0 1px 2px rgba(20,40,26,0.12);"><i class="fa-solid fa-plus" aria-hidden="true" style="margin:0;font-size:0.75rem;"></i><span>Add FAQ</span></a>
-          @endcan
-        </div>
-      </div>
-
-      <div class="admin-table-scroll">
-        <table class="admin-data-table">
-          <thead>
-            <tr>
-              <th>Question</th>
-              <th>Category</th>
-              <th>Status</th>
-              <th>Updated</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            @forelse($faqs as $faq)
-              <tr>
-                <td><strong>{{ $faq->question }}</strong></td>
-                <td><span class="admin-service-tag">{{ $faq->category ?: 'Uncategorized' }}</span></td>
-                <td>
-                  <span class="admin-status-badge {{ $faq->is_published ? '' : 'is-draft' }}">
-                    <span></span>{{ $faq->is_published ? 'Published' : 'Draft' }}
-                  </span>
-                </td>
-                <td>
-                  <strong class="admin-date-primary">{{ $faq->updated_at?->format('M d, Y') ?? '—' }}</strong>
-                  <span class="admin-date-secondary">{{ $faq->updated_at?->diffForHumans() }}</span>
-                </td>
-                <td>
-                  <div class="ind-actions-dropdown" data-ind-actions>
-                    <button type="button" class="ind-actions-trigger" data-ind-actions-toggle aria-haspopup="true" aria-expanded="false" aria-label="Actions for FAQ: {{ $faq->question }}" title="Actions">
-                      <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
-                    </button>
-                    <div class="ind-actions-menu" data-ind-actions-menu role="menu" hidden>
-                      @can('faqs.edit')
-                        <a href="{{ route('admin.faqs.edit', $faq) }}" class="ind-actions-item is-accent" role="menuitem" aria-label="Edit FAQ: {{ $faq->question }}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit</span></a>
-                      @endcan
-                      @can('faqs.delete')
-                        <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" onsubmit="return confirm('Delete this FAQ? This cannot be undone.');" class="ind-actions-form">
-                          @csrf
-                          @method('DELETE')
-                          <button type="submit" class="ind-actions-item is-danger" role="menuitem" aria-label="Delete FAQ: {{ $faq->question }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete</span></button>
-                        </form>
-                      @endcan
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            @empty
-              <tr>
-                <td colspan="5" class="admin-table-empty">
-                  <span class="admin-empty-icon"><i class="fa-regular fa-circle-question"></i></span>
-                  <strong>No FAQs yet</strong>
-                  <span>Select “Add FAQ” to create your first answer.</span>
-                </td>
-              </tr>
-            @endforelse
-          </tbody>
-        </table>
-      </div>
-
-      {{ $faqs->onEachSide(1)->links('admin.partials.pagination', ['label' => 'FAQs']) }}
+      @include('admin.faqs.list')
     </section>
+    @endcan
 
     {{-- ================= ROLES & PERMISSIONS SECTION (SPATIE RBAC) ================= --}}
     @can('roles.view')

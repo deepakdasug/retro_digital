@@ -26,6 +26,7 @@ class IndustrySectionEditorTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.industries.editor', $industry));
 
         $response->assertOk();
+        $response->assertSee('class="service-editor-brand" href="'.route('admin.dashboard', ['tab' => 'overview']).'"', false);
         $response->assertSee('Add a section');
         $response->assertSee('Choose a layout, fill in its fields, preview it, then add it to the page.');
         $response->assertSee('Section layout');

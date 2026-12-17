@@ -192,6 +192,26 @@ html[data-theme="dark"] :is(
   color: var(--mode-text);
   box-shadow: 0 8px 28px -18px rgb(0 0 0 / 50%);
 }
+
+/* Homepage consultation banner */
+html[data-theme="dark"] .services-consult-banner {
+  background: linear-gradient(135deg, var(--mode-surface), var(--mode-raised));
+  border-color: var(--mode-border);
+  box-shadow: var(--vib-shadow-sm);
+}
+html[data-theme="dark"] :is(.scb-kicker, .scb-trust-row i) {
+  color: var(--mode-accent);
+}
+html[data-theme="dark"] .scb-btn-wa {
+  background: var(--mode-surface);
+  border-color: var(--vib-line-strong);
+  color: var(--mode-accent);
+}
+html[data-theme="dark"] .scb-btn-wa:is(:hover, :focus-visible) {
+  background: var(--mode-raised);
+  border-color: var(--mode-accent);
+}
+
 html[data-theme="dark"] :is(.srv-overview, .ind-overview) {
   --so-white: var(--mode-surface);
   --io-white: var(--mode-surface);
@@ -478,7 +498,7 @@ html[data-theme="dark"] .admin-dashboard-page :is(
   .admin-service-tag, .admin-status-badge, .admin-person-avatar, .admin-empty-icon,
   .admin-article-placeholder, .admin-blog-detail-meta span, .admin-pagination-pages > *,
   .admin-insight-empty, .admin-source-chips span, .admin-source-chips b, .admin-activity-item > a,
-  .admin-dashboard-date, .admin-topbar-site-link, .admin-dashboard-logout
+  .admin-topbar-site-link, .admin-dashboard-logout
 ) {
   background: var(--mode-raised) !important;
   color: var(--mode-accent) !important;

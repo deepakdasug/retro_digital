@@ -8,6 +8,23 @@ use Tests\TestCase;
 class ExampleTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_public_logos_link_home_and_return_to_the_top_on_the_homepage(): void
+    {
+        foreach ([route('about') => route('home'), route('home') => '#home'] as $page => $destination) {
+            $html = $this->get($page)->assertOk()->getContent();
+            $document = new \DOMDocument();
+            @$document->loadHTML($html);
+            $xpath = new \DOMXPath($document);
+
+            foreach (['siteHeader', 'mobileNavDrawer', 'siteFooter'] as $id) {
+                $link = $xpath->query("//*[@id='$id']//a[img[contains(@src, '/logo.png')]]")->item(0);
+                $this->assertNotNull($link, "Missing logo link in $id");
+                $this->assertSame($destination, $link->getAttribute('href'));
+            }
+        }
+    }
+
     /**
      * A basic test example.
      */

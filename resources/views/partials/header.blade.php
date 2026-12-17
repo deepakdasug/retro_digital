@@ -1,7 +1,7 @@
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
 
-    <a href="{{ route('home') }}#home" class="brand-logo" aria-label="Retrotech Home">
+    <a href="{{ $homeLogoUrl }}" class="brand-logo" aria-label="Retrotech Home">
       <img id="brandLogoImg" src="{{ asset('assets/images/logo.png') }}"
                  srcset="{{ $logoSources }}"
                  sizes="160px" alt="Retrotech Logo" width="3769" height="1013" fetchpriority="high" decoding="async">

@@ -79,7 +79,7 @@
 @endphp
 
 <header class="service-editor-topbar">
-    <a class="service-editor-brand" href="{{ route('admin.dashboard', ['tab' => 'industries']) }}">
+    <a class="service-editor-brand" href="{{ route('admin.dashboard', ['tab' => 'overview']) }}" aria-label="Retrotech Digital admin dashboard">
         <img src="{{ asset('assets/images/retrotech-mark.png') }}" alt="">
         <span>Retrotech Digital · Admin</span>
     </a>

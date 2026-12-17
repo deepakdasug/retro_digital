@@ -66,7 +66,11 @@ class BlogEditorTest extends TestCase
         $response->assertSee('id="adminSidebar"', false);
         $response->assertSee('id="sidebarToggle"', false);
         $response->assertSee('id="dashboard"', false);
-        $response->assertSee('Dashboard overview');
+        $response->assertSee('class="admin-brand" href="'.route('admin.dashboard', ['tab' => 'overview']).'"', false);
+        $response->assertSee('data-admin-tab="overview" aria-label="Dashboard" title="Dashboard"', false);
+        $response->assertSee('<span>Dashboard</span>', false);
+        $response->assertSee('<h1 id="adminPageHeading">Dashboard</h1>', false);
+        $response->assertSee("'overview': 'Dashboard'", false);
         $response->assertSee('data-admin-tab="blogs"', false);
         $response->assertSee("showAdminTab('blogs')", false);
         $response->assertSee("localStorage.getItem('adminLastTab')", false);

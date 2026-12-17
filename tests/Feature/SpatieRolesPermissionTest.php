@@ -41,6 +41,32 @@ class SpatieRolesPermissionTest extends TestCase
             ->assertSee('Defined Roles &amp; Permissions', false);
     }
 
+    public function test_dashboard_navigation_links_follow_sidebar_permissions(): void
+    {
+        foreach ([
+            'super-admin' => ['contacts', 'blogs', 'webpage', 'testimonials', 'faqs', 'roles'],
+            'author' => ['blogs', 'webpage', 'faqs'],
+        ] as $role => $tabs) {
+            $user = User::factory()->create(['is_admin' => false]);
+            $user->assignRole($role);
+
+            $html = $this->actingAs($user)->get(route('admin.dashboard', ['tab' => 'blogs']))
+                ->assertOk()->getContent();
+            $document = new \DOMDocument();
+            @$document->loadHTML($html);
+            $xpath = new \DOMXPath($document);
+            $links = $xpath->query('//header[@class="admin-topbar"]/following-sibling::*[1][self::nav]/a');
+
+            $this->assertCount(count($tabs), $links);
+            foreach ($links as $index => $link) {
+                $tab = $tabs[$index];
+                $this->assertSame(route('admin.dashboard', ['tab' => $tab]), $link->getAttribute('href'));
+                $this->assertSame('section-'.$tab, $link->getAttribute('aria-controls'));
+                $this->assertSame($tab === 'blogs' ? 'page' : 'false', $link->getAttribute('aria-current'));
+            }
+        }
+    }
+
     public function test_editor_can_create_blogs_but_cannot_delete(): void
     {
         $editor = User::factory()->create(['is_admin' => false]);
