@@ -522,200 +522,68 @@
   </section>
 
   {{-- =========================================================================
-  5. WHY CHOOSE US: Enterprise Advantage Matrix
+  5. WHY CHOOSE US
   ========================================================================= --}}
-  <section class="why-choose-section" id="why-choose-us">
+  <section class="why-choose-section" id="why-choose-us" aria-labelledby="why-heading">
     <div class="bento-container">
-      <div class="why-scroll-pin-track" id="whyScrollTrack">
-        <div class="why-pinned-viewport" id="whyPinnedViewport">
-          <div class="bento-header" data-anim="down">
-            <h2 class="bento-heading" aria-label="Top Reasons to Trust Our IT Expertise">
-              Top Reasons <span class="bento-heading-gradient">to Trust Our IT Expertise</span>
-            </h2>
-            <p class="bento-subtitle">Empower your business with reliable, secure, and scalable IT solutions engineered
-              for performance, velocity, and measurable growth.</p>
+      @php
+        $reasons = [
+          [
+            'title' => 'Senior Tech Talent',
+            'description' => 'Work directly with our in-house engineers and architects, who average over 10 years of experience.',
+            'action' => 'Consult Our Senior Engineers',
+            'photo' => '1522071820081-009f0129c71c',
+            'fallback' => 'custom-application.webp',
+            'alt' => 'Engineers collaborating around a shared table',
+          ],
+          [
+            'title' => 'Code Quality',
+            'description' => 'Senior engineers review each change. Automated deployments let you test updates in staging before they go live.',
+            'action' => 'Discuss Your Project',
+            'photo' => '1555066931-4365d14bab8c',
+            'fallback' => 'software-development.webp',
+            'alt' => 'Source code open in a development environment',
+          ],
+          [
+            'title' => 'Direct Access',
+            'description' => 'Plan each two-week sprint with the engineers building your product. Review progress, ask questions and set priorities together.',
+            'action' => 'Start Your First Sprint',
+            'photo' => '1531482615713-2afd69097998',
+            'fallback' => 'business-growth.webp',
+            'alt' => 'Team members reviewing a project together',
+          ],
+          [
+            'title' => 'Modern Tech Stack',
+            'description' => 'We build custom workflows and modular APIs with Laravel, React and AWS. You own the source code and can change providers freely.',
+            'action' => 'Architect Your Solution',
+            'photo' => '1552664730-d307ca884978',
+            'fallback' => 'api-development.webp',
+            'alt' => 'A team planning the architecture of a new application',
+          ],
+        ];
+      @endphp
+
+      <div class="why-accordion" style="--reason-count: {{ count($reasons) }}">
+        <h2 id="why-heading">Why choose <span>Retrotech?</span></h2>
+        @foreach($reasons as $reason)
+          <details class="why-reason" name="retrotech-reasons" @if($loop->first) open @endif>
+            <summary>
+              <span class="why-number" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
+              {{ $reason['title'] }}
+              <span class="why-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="why-answer">
+              <p>{{ $reason['description'] }}</p>
+              <a href="{{ route('contact.page') }}" class="contact-page-link">
+                {{ $reason['action'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </details>
+          <div class="why-photo">
+            <x-home-photo :photo="$reason['photo']" :fallback="'tech-development/'.$reason['fallback']"
+              :alt="$reason['alt']" sizes="(max-width: 800px) 92vw, (max-width: 1380px) 45vw, 600px" />
           </div>
-
-          {{-- The Cards Stage --}}
-          <div class="why-cards-stage" id="whyCardsStage">
-            {{-- Card 1 --}}
-            <div class="why-stack-card" data-index="0">
-              <div class="wsc-grid">
-                {{-- Left: Structured Content --}}
-                <div class="wsc-content">
-                  <div class="wsc-kicker">
-                    <span class="wsc-kicker-tag"><i class="fa-solid fa-user-tie"></i> Senior Tech Talent</span>
-                  </div>
-                  <h3 class="wsc-title">
-                    Experienced IT Professionals <span class="wsc-title-accent">Built for Scale</span>
-                  </h3>
-                  <div class="wsc-deliverables-grid">
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>10+ Yrs Avg Exp</strong> — Senior developers &amp; architects</span>
-                    </div>
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>Top 1% Talent</strong> — Rigorous code quality &amp; peer review</span>
-                    </div>
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>Zero Junior Handoffs</strong> — Direct senior engineer access</span>
-                    </div>
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>Modern Tech Stack</strong> — Laravel 11, React 19, AWS &amp; AI</span>
-                    </div>
-                  </div>
-
-                  <div class="wsc-footer-bar">
-                    <a href="{{ route('contact.page') }}" class="wsc-action-link contact-page-link">
-                      <span>Consult Our Senior Engineers</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <span class="wsc-badge-trust">
-                      <i class="fa-solid fa-shield-check"></i> 100% In-House Team
-                    </span>
-                  </div>
-                </div>
-
-                {{-- Right: Seamless Bleed Image with Soft Gradient Fade --}}
-                <div class="wsc-media">
-                  <div class="wsc-img-backdrop">
-                    <x-home-photo photo="1522071820081-009f0129c71c" fallback="tech-development/custom-application.webp"
-                      alt="Experienced IT Professionals" class="wsc-bleed-img" sizes="(max-width: 860px) 90vw, 50vw" />
-                    <div class="wsc-floating-pill wsc-pill-top">
-                      <span class="wsc-fp-icon"><i class="fa-solid fa-circle-check"></i></span>
-                      <span>Senior Devs (L5+)</span>
-                    </div>
-                    <div class="wsc-floating-pill wsc-pill-bottom">
-                      <span class="wsc-fp-icon"><i class="fa-solid fa-certificate"></i></span>
-                      <span>Top 1% Talent</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {{-- Card 2 --}}
-            <div class="why-stack-card" data-index="1">
-              <div class="wsc-grid">
-                {{-- Left: Structured Content --}}
-                <div class="wsc-content">
-                  <div class="wsc-kicker">
-                    <span class="wsc-kicker-tag"><i class="fa-solid fa-cubes"></i> Bespoke Architecture</span>
-                  </div>
-                  <h3 class="wsc-title">
-                    Customised Business Solutions <span class="wsc-title-accent">Engineered for You</span>
-                  </h3>
-                  <div class="wsc-deliverables-grid">
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>Tailored Workflows</strong> — Built for your unique operations</span>
-                    </div>
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>Scalable Microservices</strong> — Modular APIs &amp; isolated DBs</span>
-                    </div>
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>Zero Vendor Lock-In</strong> — Complete source code ownership</span>
-                    </div>
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>No Pre-Made Templates</strong> — 100% bespoke architecture</span>
-                    </div>
-                  </div>
-
-                  <div class="wsc-footer-bar">
-                    <a href="{{ route('contact.page') }}" class="wsc-action-link contact-page-link">
-                      <span>Architect Your Solution</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <span class="wsc-badge-trust">
-                      <i class="fa-solid fa-shield-check"></i> Full IP Ownership
-                    </span>
-                  </div>
-                </div>
-
-                {{-- Right: Seamless Bleed Image with Soft Gradient Fade --}}
-                <div class="wsc-media">
-                  <div class="wsc-img-backdrop">
-                    <x-home-photo photo="1552664730-d307ca884978" fallback="tech-development/custom-application.webp"
-                      alt="Customised Business Solutions" class="wsc-bleed-img" sizes="(max-width: 860px) 90vw, 50vw" />
-                    <div class="wsc-floating-pill wsc-pill-top">
-                      <span class="wsc-fp-icon"><i class="fa-solid fa-circle-check"></i></span>
-                      <span>100% Bespoke Code</span>
-                    </div>
-                    <div class="wsc-floating-pill wsc-pill-bottom">
-                      <span class="wsc-fp-icon"><i class="fa-solid fa-shield-halved"></i></span>
-                      <span>Zero Vendor Lock-In</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {{-- Card 3 --}}
-            <div class="why-stack-card" data-index="2">
-              <div class="wsc-grid">
-                {{-- Left: Structured Content --}}
-                <div class="wsc-content">
-                  <div class="wsc-kicker">
-                    <span class="wsc-kicker-tag"><i class="fa-solid fa-bolt-lightning"></i> Agile Velocity</span>
-                  </div>
-                  <h3 class="wsc-title">
-                    On-Time Project Delivery <span class="wsc-title-accent">&amp; Guaranteed SLAs</span>
-                  </h3>
-                  <div class="wsc-deliverables-grid">
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>2-Week Sprints</strong> — Transparent, predictable milestones</span>
-                    </div>
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>Automated CI/CD</strong> — Safe deployments &amp; live staging</span>
-                    </div>
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>Contractual SLAs</strong> — 99.98% guaranteed uptime SLA</span>
-                    </div>
-                    <div class="wsc-deliv-item">
-                      <i class="fa-solid fa-circle-check"></i>
-                      <span><strong>24/7 APM Monitoring</strong> — Proactive system health &amp; alerts</span>
-                    </div>
-                  </div>
-
-                  <div class="wsc-footer-bar">
-                    <a href="{{ route('contact.page') }}" class="wsc-action-link contact-page-link">
-                      <span>Start Your First Sprint</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <span class="wsc-badge-trust">
-                      <i class="fa-solid fa-shield-check"></i> Contractual SLAs
-                    </span>
-                  </div>
-                </div>
-
-                {{-- Right: Seamless Bleed Image with Soft Gradient Fade --}}
-                <div class="wsc-media">
-                  <div class="wsc-img-backdrop">
-                    <x-home-photo photo="1531482615713-2afd69097998" fallback="tech-development/business-growth.webp"
-                      alt="On-Time Project Delivery & SLA" class="wsc-bleed-img" sizes="(max-width: 860px) 90vw, 50vw" />
-                    <div class="wsc-floating-pill wsc-pill-top">
-                      <span class="wsc-fp-icon"><i class="fa-solid fa-circle-check"></i></span>
-                      <span>99.98% Uptime SLA</span>
-                    </div>
-                    <div class="wsc-floating-pill wsc-pill-bottom">
-                      <span class="wsc-fp-icon"><i class="fa-solid fa-bolt"></i></span>
-                      <span>2-Week Sprints</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        @endforeach
       </div>
 
       {{-- Section 5 Feature: The Engineering Comparison Battle Matrix (Single Frame Viewport) --}}
