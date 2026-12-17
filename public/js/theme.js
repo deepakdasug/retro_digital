@@ -4,7 +4,6 @@
 
   const storageKey = 'retrotech-theme';
   const root = document.documentElement;
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const isTheme = (value) => value === 'light' || value === 'dark';
   let preference = null;
 
@@ -37,7 +36,7 @@
     try {
       if (window.parent !== window) inheritedTheme = window.parent.document.documentElement.dataset.theme;
     } catch {}
-    const theme = (isTheme(inheritedTheme) && inheritedTheme) || preference || (systemTheme.matches ? 'dark' : 'light');
+    const theme = (isTheme(inheritedTheme) && inheritedTheme) || preference || 'light';
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b1511' : '#f5fbf6');
@@ -67,10 +66,6 @@
     applyTheme();
   });
 
-  systemTheme.addEventListener('change', () => {
-    if (!preference) applyTheme();
-  });
-
   window.addEventListener('storage', (event) => {
     if (event.key !== storageKey && event.key !== null) return;
     preference = isTheme(event.newValue) ? event.newValue : null;
@@ -87,3 +82,11 @@
     applyTheme();
   });
 })();
+
+
+
+
+
+
+
+
